@@ -1,0 +1,180 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "@/components/icons";
+import { podcastCategories, podcasts, type Podcast } from "@/lib/content";
+
+const categoryOptions = ["All episodes", ...podcastCategories] as const;
+type CategoryFilter = (typeof categoryOptions)[number];
+
+function EpisodeThumbnail({ episode, className = "" }: { episode: Podcast; className?: string }) {
+  return (
+    <div className={`group relative aspect-[16/10] overflow-hidden bg-[#D5C3AD] ${className}`}>
+      {episode.thumbnail ? (
+        <Image
+          src={episode.thumbnail}
+          alt={episode.thumbnailAlt ?? `Thumbnail for ${episode.title}`}
+          fill
+          sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 60vw"
+          className="object-cover transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transition-none"
+        />
+      ) : (
+        <div aria-hidden="true" className="absolute inset-0 grid place-items-center bg-[linear-gradient(145deg,#E2D5C4_0%,#D5C3AD_55%,#C7B197_100%)]">
+          <span className="absolute h-[82%] aspect-square rounded-full border border-[#8E7457]/40" />
+          <span className="absolute h-[62%] aspect-square rounded-full border border-[#8E7457]/50" />
+          <span className="absolute h-[42%] aspect-square rounded-full border border-[#8E7457]/60" />
+          <span className="font-serif text-6xl tracking-[-.12em] text-[#493A2D]">UF</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PodcastCard({ episode }: { episode: Podcast }) {
+  return (
+    <Link
+      href={`/podcasts/${episode.slug}`}
+      className="group flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8E7457]"
+    >
+      <div className="overflow-hidden bg-[#D5C3AD]">
+        <EpisodeThumbnail episode={episode} />
+      </div>
+      <div className="flex flex-1 flex-col border-b border-[#D8D0C4] px-1 pb-6 pt-5 transition-colors group-hover:border-[#B89B7A] motion-reduce:transition-none">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="inline-flex w-fit rounded-full border border-[#C9B594] bg-[#EAE1D4] px-3 py-1 text-[10px] font-semibold uppercase tracking-[.12em] text-[#463626]">{episode.category}</span>
+          {episode.publishedAt ? <span className="text-[10px] uppercase tracking-[.12em] text-[#756E64]">{episode.publishedAt}</span> : null}
+        </div>
+        <h3 className="mt-4 font-serif text-[1.65rem] leading-[1.1] tracking-[-.045em] text-[#1E1D1B] transition-colors group-hover:text-[#594731] sm:text-3xl motion-reduce:transition-none">{episode.title}</h3>
+        {episode.guest ? <p className="mt-2 text-sm font-medium text-[#4F4B45]">With {episode.guest}</p> : null}
+        <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#6D685F]">{episode.summary}</p>
+        <span className="mt-5 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.15em] text-[#80674F]">
+          View episode <ArrowUpRight />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+function FeaturedPodcast({ episode }: { episode: Podcast }) {
+  return (
+    <Link
+      href={`/podcasts/${episode.slug}`}
+      className="group grid overflow-hidden bg-[#1E1D1B] transition-shadow hover:shadow-[0_22px_55px_rgba(30,29,27,0.16)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8E7457] lg:grid-cols-12 motion-reduce:transition-none"
+    >
+      <EpisodeThumbnail episode={episode} className="lg:col-span-7 lg:aspect-auto lg:h-full lg:min-h-[430px]" />
+      <div className="flex flex-col justify-center px-6 py-8 text-[#F6F5F0] sm:px-9 sm:py-10 lg:col-span-5 lg:px-10 lg:py-12">
+        <p className="text-[10px] font-semibold uppercase tracking-[.15em] text-[#D5C3AD]">Featured conversation <span aria-hidden="true" className="px-1 text-[#B89B7A]">/</span> {episode.category}</p>
+        <h3 className="mt-5 font-serif text-3xl leading-[1.04] tracking-[-.055em] sm:text-4xl">{episode.title}</h3>
+        {episode.guest ? <p className="mt-3 text-sm font-medium text-[#E1D9CE]">With {episode.guest}</p> : null}
+        <p className="mt-5 text-sm leading-6 text-[#C8C2B9]">{episode.summary}</p>
+        <span className="mt-8 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.15em] text-[#D5C3AD]">Listen to the conversation <ArrowUpRight /></span>
+      </div>
+    </Link>
+  );
+}
+
+function FeaturedEmptyState() {
+  return (
+    <div className="grid overflow-hidden border border-[#D8D0C4] bg-[#1E1D1B] lg:min-h-[430px] lg:grid-cols-12">
+      <div aria-hidden="true" className="relative grid aspect-[16/10] place-items-center overflow-hidden bg-[linear-gradient(145deg,#E2D5C4_0%,#D5C3AD_55%,#C7B197_100%)] lg:col-span-7 lg:aspect-auto">
+        <span className="absolute h-[88%] aspect-square rounded-full border border-[#8E7457]/35" />
+        <span className="absolute h-[68%] aspect-square rounded-full border border-[#8E7457]/45" />
+        <span className="absolute h-[48%] aspect-square rounded-full border border-[#8E7457]/55" />
+        <span className="font-serif text-[clamp(8rem,20vw,15rem)] leading-none tracking-[-.14em] text-[#493A2D]">UF</span>
+        <span className="absolute bottom-5 left-5 text-[9px] font-semibold uppercase tracking-[.18em] text-[#5E554B] sm:bottom-7 sm:left-7">Umair Farooq <span aria-hidden="true">/</span> Podcast library</span>
+      </div>
+      <div className="flex flex-col justify-center px-6 py-8 text-[#F6F5F0] sm:px-9 sm:py-10 lg:col-span-5 lg:px-10 lg:py-12">
+        <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-[#D5C3AD]">Featured <span aria-hidden="true" className="px-1 text-[#B89B7A]">/</span> 01</p>
+        <h3 className="mt-5 max-w-[13ch] font-serif text-3xl leading-[1.04] tracking-[-.055em] sm:text-4xl">A space for the first conversation.</h3>
+        <p className="mt-5 max-w-md text-sm leading-6 text-[#C8C2B9]">No episodes have been published yet. This feature will highlight a real conversation when one is ready to share.</p>
+        <Link href="/book-me" className="mt-8 inline-flex w-fit items-center gap-2 border-b border-[#B89B7A] pb-2 text-[10px] font-semibold uppercase tracking-[.15em] text-[#E6D8C7] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D5C3AD] motion-reduce:transition-none">
+          Propose a conversation <ArrowUpRight />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function ArchiveEmptyState({ activeCategory }: { activeCategory: CategoryFilter }) {
+  return (
+    <div className="flex flex-col gap-5 border-y border-[#D8D0C4] py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:py-7">
+      <div className="flex items-start gap-4 sm:gap-6">
+        <span aria-hidden="true" className="mt-1 hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#B89B7A]/60 font-serif text-sm tracking-[-.1em] text-[#80674F] sm:flex">UF</span>
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-[.15em] text-[#80674F]">{activeCategory === "All episodes" ? "The archive" : activeCategory}</p>
+          <h3 className="mt-2 font-serif text-2xl leading-tight tracking-[-.04em] text-[#1E1D1B]">
+            {activeCategory === "All episodes" ? "The library is taking shape." : "No episodes in this category yet."}
+          </h3>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#6D685F]">
+            {activeCategory === "All episodes" ? "There are no published conversations to browse just yet. New episodes will appear here when they are ready to share." : `There are no published episodes in ${activeCategory} yet. Browse all topics to see the complete library.`}
+          </p>
+        </div>
+      </div>
+      <Link href="/book-me" className="inline-flex w-fit shrink-0 items-center gap-2 text-[10px] font-semibold uppercase tracking-[.15em] text-[#594731] transition-colors hover:text-[#1E1D1B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8E7457] motion-reduce:transition-none">
+        Propose a conversation <ArrowUpRight />
+      </Link>
+    </div>
+  );
+}
+
+export function PodcastLibrary() {
+  const [activeCategory, setActiveCategory] = useState<CategoryFilter>("All episodes");
+  const featured = podcasts.find((episode) => episode.featured);
+  const filteredEpisodes = podcasts.filter((episode) =>
+    activeCategory === "All episodes" ? true : episode.category === activeCategory,
+  );
+
+  return (
+    <div className="space-y-16 sm:space-y-20 lg:space-y-24">
+      <section aria-labelledby="featured-podcast-heading">
+        <div className="mb-6 flex items-end justify-between gap-4 border-b border-[#D8D0C4] pb-4 sm:mb-7 sm:pb-5">
+          <div>
+            <p className="eyebrow mb-2 text-[#80674F]">01 <span aria-hidden="true" className="px-1 text-[#B89B7A]">/</span> In focus</p>
+            <h2 id="featured-podcast-heading" className="font-serif text-3xl tracking-[-.05em] text-[#1E1D1B] sm:text-4xl">Featured conversation</h2>
+          </div>
+          <span className="hidden pb-1 text-[10px] font-medium uppercase tracking-[.14em] text-[#756E64] sm:block">A closer listen</span>
+        </div>
+        {featured ? <FeaturedPodcast episode={featured} /> : <FeaturedEmptyState />}
+      </section>
+
+      <section aria-labelledby="podcast-library-heading">
+        <div className="mb-7 border-y border-[#D8D0C4] py-5 sm:mb-9 sm:py-6">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="eyebrow mb-2 text-[#80674F]">02 <span aria-hidden="true" className="px-1 text-[#B89B7A]">/</span> Browse by theme</p>
+              <h2 id="podcast-library-heading" className="font-serif text-3xl tracking-[-.05em] text-[#1E1D1B] sm:text-4xl">Podcast library</h2>
+            </div>
+            <nav aria-label="Filter podcasts by category" className="flex flex-wrap gap-2">
+              {categoryOptions.map((category) => {
+                const isActive = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setActiveCategory(category)}
+                    className={`rounded-full border px-4 py-2 text-[11px] font-medium tracking-[.01em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8E7457] motion-reduce:transition-none ${isActive ? "border-[#1E1D1B] bg-[#1E1D1B] text-[#F6F5F0]" : "border-transparent bg-transparent text-[#514D46] hover:border-[#D5C3AD] hover:bg-[#EEEAE2]"}`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+        </div>
+
+        <div aria-live="polite" aria-atomic="true">
+          {filteredEpisodes.length ? (
+            <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3 xl:gap-x-9 xl:gap-y-14">
+              {filteredEpisodes.map((episode) => <PodcastCard key={episode.slug} episode={episode} />)}
+            </div>
+          ) : (
+            <ArchiveEmptyState activeCategory={activeCategory} />
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}

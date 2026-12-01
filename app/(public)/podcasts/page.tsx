@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight } from "@/components/icons";
-import { EmptyState } from "@/components/empty-state";
-import { PageIntro } from "@/components/page-intro";
-import { podcasts } from "@/lib/content";
+import { PodcastLibrary } from "@/components/podcast-library";
 
 export const metadata: Metadata = {
   title: "Podcasts",
@@ -14,32 +10,23 @@ export default function PodcastsPage() {
   return (
     <main className="page-main">
       <div className="page-shell">
-        <PageIntro
-          eyebrow="Listen · Explore"
-          title="Good questions make for better conversations."
-          description="A home for unhurried conversations with people and ideas that invite a closer listen."
-        />
-        <section aria-label="Podcast library" className="page-content">
-          {podcasts.length ? (
-            <div className="content-list">
-              {podcasts.map((podcast) => (
-                <Link key={podcast.slug} href={`/podcasts/${podcast.slug}`} className="content-card group">
-                  <span className="eyebrow text-[#80674F]">Podcast{podcast.publishedAt ? ` · ${podcast.publishedAt}` : ""}</span>
-                  <span className="mt-3 flex items-center justify-between gap-4 font-serif text-2xl tracking-[-.04em] sm:text-3xl">{podcast.title}<ArrowUpRight /></span>
-                  {podcast.guest ? <span className="mt-2 block text-sm text-[#6D685F]">With {podcast.guest}</span> : null}
-                  <span className="mt-3 block max-w-2xl text-sm leading-6 text-[#6D685F]">{podcast.summary}</span>
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <EmptyState
-              title="The podcast library is taking shape."
-              description="No episodes have been added yet. Check back when new conversations are ready to share."
-              href="/book-me"
-              linkLabel="Suggest a conversation"
-            />
-          )}
-        </section>
+        <header className="grid items-end gap-8 border-b border-[#D8D0C4] pb-10 sm:pb-12 lg:grid-cols-12 lg:gap-10 lg:pb-14">
+          <div className="lg:col-span-7">
+            <p className="eyebrow mb-5 text-[#80674F]">Listen <span aria-hidden="true" className="px-2 text-[#B89B7A]">/</span> Explore</p>
+            <h1 className="max-w-[14ch] font-serif text-[clamp(3.25rem,7vw,6.75rem)] leading-[.94] tracking-[-.07em] text-[#1E1D1B]">
+              Good questions <span className="text-[#80674F]">make for better conversations.</span>
+            </h1>
+          </div>
+          <div className="lg:col-span-4 lg:col-start-9 lg:pb-2">
+            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[.16em] text-[#80674F]">A listening room for ideas</p>
+            <p className="max-w-md border-l border-[#B89B7A] pl-5 text-base leading-7 text-[#5C5852] sm:text-lg sm:leading-8">
+              A home for unhurried conversations with people and ideas that invite a closer listen.
+            </p>
+          </div>
+        </header>
+        <div className="mt-14 sm:mt-16 lg:mt-20">
+          <PodcastLibrary />
+        </div>
       </div>
     </main>
   );
