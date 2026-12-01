@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Umair Farooq — Conversations & Ideas",
+  title: {
+    default: "Umair Farooq | Conversations & Ideas",
+    template: "%s | Umair Farooq",
+  },
   description:
     "Thoughtful conversations, podcasts, and writing from Umair Farooq.",
 };
