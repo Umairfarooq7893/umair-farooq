@@ -3,8 +3,7 @@ import { ArrowUpRight } from "@/components/icons";
 
 const navigation = [
   { label: "Podcasts", href: "/podcasts" },
-  { label: "Writings", href: "/writings" },
-  { label: "Thoughts", href: "/thoughts" },
+  { label: "Writings & Thoughts", href: "/writings" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];

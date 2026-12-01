@@ -7,7 +7,7 @@ import { podcasts, writings } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Home",
-  description: "Thoughtful conversations, podcasts, and writing from Umair Farooq.",
+  description: "Thoughtful conversations, podcasts, and perspectives from Umair Farooq.",
 };
 
 const pathways = [
@@ -28,8 +28,8 @@ const pathways = [
   {
     number: "03",
     eyebrow: "Read",
-    title: "Thoughts & writings",
-    description: "Notes and reflections on the ideas that linger after the conversation ends.",
+    title: "Writings & Thoughts",
+    description: "Essays, reflections and perspectives on the ideas that linger after a conversation.",
     href: "/writings",
   },
 ];
@@ -46,8 +46,8 @@ export default function HomePage() {
             <span aria-hidden="true" className="mr-3 inline-block h-px w-8 bg-[#B89B7A] align-middle" />
             A space for good questions
           </p>
-          <h1 id="hero-title" className="hero-title max-w-[900px] font-serif">
-            Umair<br />Farooq<span aria-hidden="true" className="text-[#B89B7A]">.</span>
+          <h1 id="hero-title" className="max-w-[12ch] font-serif text-[clamp(3.5rem,7.2vw,7.5rem)] leading-[.9] tracking-[-.07em]">
+            Good questions make for better conversations.
           </h1>
           <div className="hero-intro mt-9 max-w-[470px] border-l border-[#D5C3AD] pl-5 sm:mt-11 sm:pl-7">
             <p>I’m a host, writer, and curious mind drawn to the stories behind the people and ideas shaping our world.</p>
@@ -121,8 +121,8 @@ export default function HomePage() {
 
           <section aria-labelledby="featured-writings-title">
             <div className="mb-5 flex items-center justify-between border-b border-[#E4DED5] pb-3">
-              <h3 id="featured-writings-title" className="font-serif text-2xl tracking-[-.04em]">Writings</h3>
-              <Link href="/writings" className="text-link inline-flex items-center gap-2">All writings <ArrowUpRight /></Link>
+              <h3 id="featured-writings-title" className="font-serif text-2xl tracking-[-.04em]">Writings &amp; Thoughts</h3>
+              <Link href="/writings" className="text-link inline-flex items-center gap-2">Explore the journal <ArrowUpRight /></Link>
             </div>
             {selectedWritings.length ? (
               <div className="grid gap-3">
@@ -135,7 +135,7 @@ export default function HomePage() {
                 ))}
               </div>
             ) : (
-              <EmptyState title="Writing previews will appear here." description="There are no published articles to feature yet. Visit the writing library to see when new work is added." href="/writings" linkLabel="Visit writing library" />
+              <EmptyState title="Writing previews will appear here." description="There are no published pieces to feature yet. Visit Writings & Thoughts to see when new work is added." href="/writings" linkLabel="Visit Writings & Thoughts" />
             )}
           </section>
         </div>

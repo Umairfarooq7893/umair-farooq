@@ -1,32 +1,67 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
-import { EmptyState } from "@/components/empty-state";
-import { PageIntro } from "@/components/page-intro";
+import { ContactEnquiryForm } from "@/components/contact-enquiry-form";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact information for Umair Farooq.",
+  description: "Get in touch with Umair Farooq about conversations, collaborations, and enquiries.",
 };
+
+const contactChannels = [
+  { name: "Email", detail: "Email address to be added", marker: "01" },
+  { name: "Instagram", detail: "Instagram profile to be added", marker: "02" },
+  { name: "LinkedIn", detail: "LinkedIn profile to be added", marker: "03" },
+  { name: "YouTube", detail: "YouTube channel to be added", marker: "04" },
+];
 
 export default function ContactPage() {
   return (
     <main className="page-main">
       <div className="page-shell">
-        <PageIntro
-          eyebrow="Contact"
-          title="Let’s start a conversation."
-          description="For podcast invitations, thoughtful ideas, and other enquiries."
-        />
-        <section aria-label="Contact information" className="page-content">
-          <EmptyState
-            title="Contact details are not configured yet."
-            description="No email address or social contact channel has been provided for this site."
-          />
-          <Link href="/book-me" className="text-link mt-6 inline-flex items-center gap-3">
-            View booking request page <ArrowUpRight />
-          </Link>
-        </section>
+        <header className="grid gap-8 border-b border-[#D5C3AD]/75 pb-10 sm:pb-14 lg:grid-cols-[1.05fr_.95fr] lg:items-end lg:gap-16">
+          <div>
+            <p className="eyebrow mb-5 text-[#80674F]">Contact <span className="px-2">/</span> Open conversation</p>
+            <h1 className="max-w-[11ch] font-serif text-[clamp(3.25rem,7.2vw,6.8rem)] leading-[.96] tracking-[-.065em] text-[#1E1D1B]">
+              Let’s start a conversation.
+            </h1>
+          </div>
+          <div className="max-w-xl lg:justify-self-end lg:pb-2">
+            <p className="text-base leading-7 text-[#5D5851] sm:text-lg sm:leading-8">
+              For visitors, organisations, podcast guests, and potential collaborators, this is a place to get in touch and share what you have in mind.
+            </p>
+            <Link href="/book-me" className="text-link mt-6 inline-flex items-center gap-3">
+              Making a booking request? Visit Book Me <ArrowUpRight />
+            </Link>
+          </div>
+        </header>
+
+        <div className="grid gap-12 pt-10 sm:pt-14 lg:grid-cols-[.78fr_1.22fr] lg:gap-16 lg:pt-16">
+          <aside aria-label="Contact channels" className="min-w-0 lg:pt-2">
+            <div className="mb-5 flex items-center justify-between border-b border-[#D5C3AD] pb-3">
+              <h2 className="eyebrow text-[#80674F]">Find me here</h2>
+              <span className="text-[0.65rem] uppercase tracking-[.16em] text-[#8A8176]">Direct channels</span>
+            </div>
+            <ul className="divide-y divide-[#D5C3AD]/75">
+              {contactChannels.map((channel) => (
+                <li key={channel.name} className="grid grid-cols-[2.5rem_1fr] gap-3 py-5 sm:grid-cols-[3rem_1fr] sm:gap-4">
+                  <span aria-hidden="true" className="pt-1 font-serif text-lg text-[#B89B7A]">{channel.marker}</span>
+                  <div>
+                    <h3 className="font-serif text-xl tracking-[-.025em] text-[#1E1D1B]">{channel.name}</h3>
+                    <p className="mt-1 text-sm leading-6 text-[#777067]">{channel.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 border-l border-[#B89B7A] bg-[#EEEAE1]/70 px-4 py-3 text-xs leading-6 text-[#6D685F]">
+              These contact details are editable placeholders until the correct addresses and profiles are provided.
+            </p>
+          </aside>
+
+          <section aria-labelledby="enquiry-title" className="min-w-0">
+            <ContactEnquiryForm />
+          </section>
+        </div>
       </div>
     </main>
   );
