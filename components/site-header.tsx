@@ -10,8 +10,8 @@ const navigation = [
 
 export function SiteHeader() {
   return (
-    <header className="site-header mx-auto w-full max-w-[1440px] px-5 py-5 sm:px-10 sm:py-6 lg:px-16">
-      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 md:flex-nowrap">
+    <header className="site-header w-full px-5 py-3 sm:px-10 sm:py-4 lg:px-16">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-x-8 gap-y-3 md:flex-nowrap">
         <Link href="/" aria-label="Umair Farooq, home" className="brand-mark font-serif">
           umair<span aria-hidden="true">.</span>
         </Link>

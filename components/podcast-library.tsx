@@ -11,7 +11,7 @@ type CategoryFilter = (typeof categoryOptions)[number];
 
 function EpisodeThumbnail({ episode, className = "" }: { episode: Podcast; className?: string }) {
   return (
-    <div className={`group relative aspect-[16/10] overflow-hidden bg-[#D5C3AD] ${className}`}>
+    <div className={`group relative aspect-square overflow-hidden bg-[#D5C3AD] ${className}`}>
       {episode.thumbnail ? (
         <Image
           src={episode.thumbnail}

@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { ContactEnquiryForm } from "@/components/contact-enquiry-form";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with Umair Farooq about conversations, collaborations, and enquiries.",
-};
+export const metadata = pageMetadata("Contact", "Get in touch with Umair Farooq about conversations, collaborations, and enquiries.", "/contact");
 
 const contactChannels = [
   { name: "Email", detail: "Email address to be added", marker: "01" },
@@ -22,7 +19,7 @@ export default function ContactPage() {
         <header className="grid gap-8 border-b border-[#D5C3AD]/75 pb-10 sm:pb-14 lg:grid-cols-[1.05fr_.95fr] lg:items-end lg:gap-16">
           <div>
             <p className="eyebrow mb-5 text-[#80674F]">Contact <span className="px-2">/</span> Open conversation</p>
-            <h1 className="max-w-[11ch] font-serif text-[clamp(3.25rem,7.2vw,6.8rem)] leading-[.96] tracking-[-.065em] text-[#1E1D1B]">
+            <h1 className="max-w-[11ch] font-serif text-[clamp(2.7rem,7.2vw,6.8rem)] leading-[.98] tracking-[-.065em] text-[#1E1D1B]">
               Let’s start a conversation.
             </h1>
           </div>
@@ -36,7 +33,7 @@ export default function ContactPage() {
           </div>
         </header>
 
-        <div className="grid gap-12 pt-10 sm:pt-14 lg:grid-cols-[.78fr_1.22fr] lg:gap-16 lg:pt-16">
+        <div className="reveal-on-scroll concentric-section grid gap-12 pt-10 sm:pt-14 lg:grid-cols-[.78fr_1.22fr] lg:gap-16 lg:pt-16">
           <aside aria-label="Contact channels" className="min-w-0 lg:pt-2">
             <div className="mb-5 flex items-center justify-between border-b border-[#D5C3AD] pb-3">
               <h2 className="eyebrow text-[#80674F]">Find me here</h2>

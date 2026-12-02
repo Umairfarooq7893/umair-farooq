@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ShareWritingButton } from "@/components/share-writing-button";
 import { EmptyState } from "@/components/empty-state";
 import { getWriting, type WritingLanguage } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
 type WritingPageProps = { params: Promise<{ slug: string }> };
 
@@ -14,12 +14,12 @@ function languageProps(language?: WritingLanguage) {
   return { lang: "en", dir: "ltr" as const };
 }
 
-export async function generateMetadata({ params }: WritingPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: WritingPageProps) {
   const { slug } = await params;
   const writing = getWriting(slug);
   return writing
-    ? { title: writing.title, description: writing.summary }
-    : { title: "Writing not found" };
+    ? pageMetadata(writing.title, writing.summary, `/writings/${writing.slug}`)
+    : { title: "Writing not found", robots: { index: false, follow: false } };
 }
 
 export default function WritingDetailPage({ params }: WritingPageProps) {
@@ -55,7 +55,7 @@ async function WritingDetail({ params }: WritingPageProps) {
         <div className="mt-8"><ShareWritingButton title={writing.title} /></div>
       </header>
 
-      <div className="mx-auto max-w-[68ch] pt-10 sm:pt-14">
+      <div className="article-reading mx-auto max-w-[68ch] pt-10 sm:pt-14">
         {hasBody ? (
           <div className="space-y-7 text-base leading-8 text-[#393631] sm:text-lg sm:leading-9">
             {writing.sections?.length

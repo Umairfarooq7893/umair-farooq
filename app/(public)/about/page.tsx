@@ -1,17 +1,14 @@
-import type { Metadata } from "next";
 import Image from "next/image";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "About Umair Farooq and the conversations, ideas, and writing collected here.",
-};
+export const metadata = pageMetadata("About", "About Umair Farooq and the conversations, ideas, and writing collected here.", "/about");
 
 export default function AboutPage() {
   return (
     <main className="page-main">
       <div className="page-shell">
-        <section aria-labelledby="about-title" className="grid items-center gap-10 lg:grid-cols-[1.06fr_.94fr] lg:gap-16">
+        <section aria-labelledby="about-title" className="reveal-on-scroll grid items-center gap-10 lg:grid-cols-[1.06fr_.94fr] lg:gap-16">
           <div>
             <p className="eyebrow mb-5 text-[#80674F]">About Umair</p>
             <h1 id="about-title" className="page-title max-w-[12ch] font-serif">Curiosity is where it begins.</h1>

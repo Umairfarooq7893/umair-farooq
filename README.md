@@ -16,6 +16,10 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Public site URL
+
+Set `NEXT_PUBLIC_SITE_URL` to the confirmed production origin in the deployment environment. The sitemap, canonical links, and absolute social preview image URLs use this value. It can remain unset during local development until a production domain is confirmed.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

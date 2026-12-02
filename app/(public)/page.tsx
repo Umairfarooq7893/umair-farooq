@@ -1,14 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { EmptyState } from "@/components/empty-state";
 import { UfMonogram } from "@/components/uf-monogram";
 import { podcasts, writings } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Home",
-  description: "Thoughtful conversations, podcasts, and perspectives from Umair Farooq.",
-};
+export const metadata = pageMetadata("Home", "Thoughtful conversations, podcasts, and perspectives from Umair Farooq.", "/");
 
 const pathways = [
   {
@@ -46,7 +43,7 @@ export default function HomePage() {
             <span aria-hidden="true" className="mr-3 inline-block h-px w-8 bg-[#B89B7A] align-middle" />
             A space for good questions
           </p>
-          <h1 id="hero-title" className="max-w-[12ch] font-serif text-[clamp(3.5rem,7.2vw,7.5rem)] leading-[.9] tracking-[-.07em]">
+          <h1 id="hero-title" className="max-w-[12ch] font-serif text-[clamp(2.75rem,10.5vw,7.5rem)] leading-[.9] tracking-[-.07em]">
             Good questions make for better conversations.
           </h1>
           <div className="hero-intro mt-9 max-w-[470px] border-l border-[#D5C3AD] pl-5 sm:mt-11 sm:pl-7">
@@ -61,7 +58,7 @@ export default function HomePage() {
         <UfMonogram />
       </section>
 
-      <section aria-labelledby="pathways-title" className="border-y border-[#E4DED5] bg-[#EEEAE2]">
+      <section aria-labelledby="pathways-title" className="reveal-on-scroll border-y border-[#E4DED5] bg-[#EEEAE2]">
         <div className="section-shell mx-auto w-full max-w-[1440px] px-5 py-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
           <div className="mb-8 flex items-end justify-between gap-6 sm:mb-10">
             <div>
@@ -89,7 +86,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="selected-work-title" className="mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+      <section aria-labelledby="selected-work-title" className="reveal-on-scroll concentric-section mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
         <div className="mb-9 flex flex-wrap items-end justify-between gap-5 sm:mb-12">
           <div>
             <p className="eyebrow mb-3 text-[#80674F]">A place to begin</p>

@@ -1,22 +1,23 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "@/components/icons";
 import { EmptyState } from "@/components/empty-state";
+import { PodcastVideo } from "@/components/podcast-video";
 import { getPodcast, getRelatedPodcasts } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
 type PodcastPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateMetadata({ params }: PodcastPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PodcastPageProps) {
   const { slug } = await params;
   const podcast = getPodcast(slug);
 
   return podcast
-    ? { title: podcast.title, description: podcast.summary }
-    : { title: "Podcast not found" };
+    ? pageMetadata(podcast.title, podcast.summary, `/podcasts/${podcast.slug}`)
+    : { title: "Podcast not found", robots: { index: false, follow: false } };
 }
 
 export default function PodcastDetailPage({ params }: PodcastPageProps) {
@@ -52,17 +53,7 @@ async function PodcastDetail({ params }: PodcastPageProps) {
 
       <section aria-label="Podcast video" className="mt-10">
         {podcast.youtubeVideoId ? (
-          <div className="relative aspect-video overflow-hidden bg-[#1E1D1B]">
-            <iframe
-              className="absolute inset-0 h-full w-full"
-              src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(podcast.youtubeVideoId)}`}
-              title={`YouTube video: ${podcast.title}`}
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          </div>
+          <PodcastVideo videoId={podcast.youtubeVideoId} title={podcast.title} poster={podcast.thumbnail} />
         ) : (
           <EmptyState
             title="The episode video will appear here."

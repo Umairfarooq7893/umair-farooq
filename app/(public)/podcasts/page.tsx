@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
 import { PodcastLibrary } from "@/components/podcast-library";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Podcasts",
-  description: "Explore podcasts and conversations from Umair Farooq.",
-};
+export const metadata = pageMetadata("Podcasts", "Explore podcasts and conversations from Umair Farooq.", "/podcasts");
 
 export default function PodcastsPage() {
   return (
@@ -13,7 +10,7 @@ export default function PodcastsPage() {
         <header className="grid items-end gap-8 border-b border-[#D8D0C4] pb-10 sm:pb-12 lg:grid-cols-12 lg:gap-10 lg:pb-14">
           <div className="lg:col-span-7">
             <p className="eyebrow mb-5 text-[#80674F]">Listen <span aria-hidden="true" className="px-2 text-[#B89B7A]">/</span> Explore</p>
-            <h1 className="max-w-[14ch] font-serif text-[clamp(3.25rem,7vw,6.75rem)] leading-[.94] tracking-[-.07em] text-[#1E1D1B]">
+            <h1 className="max-w-[14ch] font-serif text-[clamp(2.75rem,7vw,6.75rem)] leading-[.98] tracking-[-.07em] text-[#1E1D1B]">
               Good questions <span className="text-[#80674F]">make for better conversations.</span>
             </h1>
           </div>
