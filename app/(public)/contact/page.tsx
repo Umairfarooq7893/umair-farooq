@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { ContactEnquiryForm } from "@/components/contact-enquiry-form";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with Umair Farooq about conversations, collaborations, and enquiries.",
-};
+export const metadata = pageMetadata("Contact", "Get in touch with Umair Farooq about conversations, collaborations, and enquiries.");
 
 const contactChannels = [
   { name: "Email", detail: "Email address to be added", marker: "01" },

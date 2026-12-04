@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ShareWritingButton } from "@/components/share-writing-button";
 import { EmptyState } from "@/components/empty-state";
-import { getWriting, type WritingLanguage } from "@/lib/content";
+import { getWriting, type WritingLanguage } from "@/lib/writings";
+import { pageMetadata } from "@/lib/seo";
 
 type WritingPageProps = { params: Promise<{ slug: string }> };
 
@@ -17,9 +18,7 @@ function languageProps(language?: WritingLanguage) {
 export async function generateMetadata({ params }: WritingPageProps): Promise<Metadata> {
   const { slug } = await params;
   const writing = getWriting(slug);
-  return writing
-    ? { title: writing.title, description: writing.summary }
-    : { title: "Writing not found" };
+  return writing ? pageMetadata(writing.title, writing.summary) : pageMetadata("Writing not found", "This writing could not be found.");
 }
 
 export default function WritingDetailPage({ params }: WritingPageProps) {

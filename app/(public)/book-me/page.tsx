@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
 import { BookingRequestForm } from "@/components/booking-request-form";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Book Me",
-  description: "Request a podcast guest appearance, collaboration, or institutional conversation with Umair Farooq.",
-};
+export const metadata = pageMetadata("Book Me", "Request a podcast guest appearance, collaboration, or institutional conversation with Umair Farooq.");
 
 export default function BookMePage() {
   return (

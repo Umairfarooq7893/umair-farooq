@@ -14,7 +14,7 @@ export function EmptyState({ title, description, href, linkLabel }: EmptyStatePr
       <h2 className="font-serif text-2xl tracking-[-.04em]">{title}</h2>
       <p className="mt-3 max-w-xl text-sm leading-6 text-[#6D685F]">{description}</p>
       {href && linkLabel ? (
-        <Link href={href} className="text-link mt-6 inline-flex items-center gap-3">
+        <Link href={href} className="empty-state-link mt-6 inline-flex items-center justify-center gap-3">
           {linkLabel}<span aria-hidden="true">↗</span>
         </Link>
       ) : null}

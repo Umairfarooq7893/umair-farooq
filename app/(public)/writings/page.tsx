@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
 import { WritingLibrary } from "@/components/writing-library";
-import { writings } from "@/lib/content";
+import { writings } from "@/lib/writings";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Writings & Thoughts",
-  description: "Essays, reflections, opinions and short thoughts by Umair Farooq.",
-};
+export const metadata = pageMetadata("Writings & Thoughts", "Essays, reflections, opinions and short thoughts by Umair Farooq.");
 
 export default function WritingsPage() {
   return (

@@ -45,9 +45,8 @@ export type Writing = {
   sections?: WritingSection[];
 };
 
-// Add verified episodes and writing here when details are provided.
+// Add verified podcast episodes here when details are provided.
 export const podcasts: Podcast[] = [];
-export const writings: Writing[] = [];
 
 export function getPodcast(slug: string) {
   return podcasts.find((podcast) => podcast.slug === slug);
@@ -59,6 +58,3 @@ export function getRelatedPodcasts(podcast: Podcast) {
     .filter((related): related is Podcast => Boolean(related));
 }
 
-export function getWriting(slug: string) {
-  return writings.find((writing) => writing.slug === slug);
-}

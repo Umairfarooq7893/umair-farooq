@@ -1,35 +1,33 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { EmptyState } from "@/components/empty-state";
-import { UfMonogram } from "@/components/uf-monogram";
-import { podcasts, writings } from "@/lib/content";
+import { HeroPortrait } from "@/components/uf-monogram";
+import { podcasts } from "@/lib/content";
+import { writings } from "@/lib/writings";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Home",
-  description: "Thoughtful conversations, podcasts, and perspectives from Umair Farooq.",
-};
+export const metadata = pageMetadata("Home", "Thoughtful conversations, podcasts, and perspectives from Umair Farooq.");
 
 const pathways = [
   {
     number: "01",
     eyebrow: "Listen",
     title: "Explore podcasts",
-    description: "Unhurried conversations about people, ideas, and the things that matter.",
+    description: "“Every meaningful conversation begins with a question worth asking.”",
     href: "/podcasts",
   },
   {
     number: "02",
     eyebrow: "Connect",
     title: "Book a podcast",
-    description: "Have a thoughtful conversation or guest invitation in mind? Let’s talk.",
+    description: "“A good conversation can change how we see a story.”",
     href: "/book-me",
   },
   {
     number: "03",
     eyebrow: "Read",
     title: "Writings & Thoughts",
-    description: "Essays, reflections and perspectives on the ideas that linger after a conversation.",
+    description: "“Some ideas stay with us long after the page is turned.”",
     href: "/writings",
   },
 ];
@@ -40,48 +38,41 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#F6F5F0] text-[#1E1D1B]">
-      <section aria-labelledby="hero-title" className="hero-section mx-auto grid w-full max-w-[1440px] grid-cols-1 px-5 pb-14 sm:px-10 sm:pb-20 lg:min-h-[680px] lg:grid-cols-[1.06fr_.94fr] lg:items-center lg:px-16 lg:pb-20">
-        <div className="hero-copy relative z-[1] pt-9 sm:pt-12 lg:py-20">
-          <p className="eyebrow mb-8 sm:mb-10">
-            <span aria-hidden="true" className="mr-3 inline-block h-px w-8 bg-[#B89B7A] align-middle" />
-            A space for good questions
-          </p>
-          <h1 id="hero-title" className="max-w-[12ch] font-serif text-[clamp(3.5rem,7.2vw,7.5rem)] leading-[.9] tracking-[-.07em]">
-            Good questions make for better conversations.
+      <section aria-labelledby="hero-title" className="hero-section mx-auto grid w-full max-w-[1440px] grid-cols-1 px-5 pb-14 sm:px-10 sm:pb-20 lg:min-h-[680px] lg:grid-cols-[minmax(0,1.06fr)_minmax(0,.94fr)] lg:items-center lg:px-16 lg:pb-20">
+        <div className="hero-copy relative z-[1] min-w-0 pt-9 sm:pt-12 lg:py-20">
+          <h1 id="hero-title" className="hero-heading max-w-[20ch] font-serif">
+            <span className="block">We are all <em>stories</em> in the</span>
+            <span className="block">end. Let’s take the time to</span>
+            <span className="block">read them.</span>
           </h1>
-          <div className="hero-intro mt-9 max-w-[470px] border-l border-[#D5C3AD] pl-5 sm:mt-11 sm:pl-7">
+          <div className="hero-intro mt-8 max-w-[470px] border-l border-[#D5C3AD] pl-5 sm:mt-10 sm:pl-7">
             <p>I’m a host, writer, and curious mind drawn to the stories behind the people and ideas shaping our world.</p>
             <p className="mt-2">Here, thoughtful conversations find room to breathe.</p>
           </div>
-          <Link href="/podcasts" className="text-link mt-8 inline-flex items-center gap-3">
-            Explore the podcasts <ArrowUpRight />
-          </Link>
         </div>
 
-        <UfMonogram />
+        <HeroPortrait />
       </section>
 
       <section aria-labelledby="pathways-title" className="border-y border-[#E4DED5] bg-[#EEEAE2]">
         <div className="section-shell mx-auto w-full max-w-[1440px] px-5 py-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
           <div className="mb-8 flex items-end justify-between gap-6 sm:mb-10">
             <div>
-              <p className="eyebrow mb-3">A few ways in</p>
               <h2 id="pathways-title" className="section-title font-serif">Stay a while.</h2>
             </div>
           </div>
-          <div className="pathway-grid grid grid-cols-1 gap-px bg-[#D5CFC5] sm:grid-cols-2 lg:grid-cols-3">
+          <div className="pathway-grid grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
             {pathways.map((pathway) => (
-              <Link key={pathway.number} href={pathway.href} className="pathway-card group flex min-h-[210px] flex-col justify-between bg-[#F6F5F0] p-6 sm:min-h-[235px] sm:p-8">
-                <span className="flex items-center justify-between text-[10px] tracking-[.15em] text-[#81796E]">
+              <Link key={pathway.number} href={pathway.href} className="pathway-card group flex min-h-[210px] flex-col justify-between px-6 pt-6 pb-8 sm:min-h-[235px] sm:px-8 sm:pt-8 sm:pb-10">
+                <span className="pathway-number text-[9px] tracking-[.15em] text-[#928B82]">
                   <span>{pathway.number} / 03</span>
-                  <span className="pathway-arrow opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"><ArrowUpRight /></span>
                 </span>
                 <span>
-                  <span className="eyebrow mb-3 block text-[#80674F]">{pathway.eyebrow}</span>
-                  <span className="flex items-end justify-between gap-3 font-serif text-[1.65rem] leading-tight tracking-[-.045em] sm:text-[1.8rem]">
-                    {pathway.title}<span aria-hidden="true" className="pathway-arrow translate-y-1 text-[#B89B7A] opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"><ArrowUpRight /></span>
+                  <span className="pathway-eyebrow eyebrow mb-3 block text-[#80674F]">{pathway.eyebrow}</span>
+                  <span className="pathway-title block font-serif text-[1.8rem] leading-tight tracking-[-.045em] sm:text-[1.95rem]">
+                    {pathway.title}
                   </span>
-                  <span className="mt-3 block max-w-[300px] text-sm leading-6 text-[#6D685F]">{pathway.description}</span>
+                  <span className="pathway-description mt-3 block max-w-[300px] text-sm leading-6 text-[#6D685F]">{pathway.description}</span>
                 </span>
               </Link>
             ))}
@@ -95,14 +86,12 @@ export default function HomePage() {
             <p className="eyebrow mb-3 text-[#80674F]">A place to begin</p>
             <h2 id="selected-work-title" className="section-title font-serif">Selected work.</h2>
           </div>
-          <p className="max-w-sm text-sm leading-6 text-[#6D685F]">A small selection of conversations and writing. Visit each library to explore more.</p>
         </div>
 
         <div className="grid gap-10 md:grid-cols-2 md:gap-8">
           <section aria-labelledby="featured-podcasts-title">
             <div className="mb-5 flex items-center justify-between border-b border-[#E4DED5] pb-3">
               <h3 id="featured-podcasts-title" className="font-serif text-2xl tracking-[-.04em]">Podcasts</h3>
-              <Link href="/podcasts" className="text-link inline-flex items-center gap-2">All podcasts <ArrowUpRight /></Link>
             </div>
             {selectedPodcasts.length ? (
               <div className="grid gap-3">
@@ -122,7 +111,6 @@ export default function HomePage() {
           <section aria-labelledby="featured-writings-title">
             <div className="mb-5 flex items-center justify-between border-b border-[#E4DED5] pb-3">
               <h3 id="featured-writings-title" className="font-serif text-2xl tracking-[-.04em]">Writings &amp; Thoughts</h3>
-              <Link href="/writings" className="text-link inline-flex items-center gap-2">Explore the journal <ArrowUpRight /></Link>
             </div>
             {selectedWritings.length ? (
               <div className="grid gap-3">
@@ -141,21 +129,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="about-preview-title" className="border-t border-[#E4DED5] bg-[#1E1D1B] text-[#F6F5F0]">
-        <div className="mx-auto grid max-w-[1440px] gap-7 px-5 py-14 sm:px-10 sm:py-16 md:grid-cols-[.55fr_1fr] md:items-start lg:px-16 lg:py-20">
-          <p className="eyebrow pt-2 text-[#D5C3AD]">A little about me</p>
-          <div>
-            <h2 id="about-preview-title" className="section-heading max-w-3xl font-serif">Curiosity is where it begins.</h2>
-            <p className="mt-5 max-w-xl text-base leading-7 text-[#C8C2B9]">This is a space for the conversations I host, the ideas I explore, and the writing that grows from both.</p>
-            <Link href="/about" className="dark-text-link mt-7 inline-flex items-center gap-3">More about Umair <ArrowUpRight /></Link>
-          </div>
-        </div>
-      </section>
-
-      <section aria-label="Booking invitation" className="mx-auto flex max-w-[1440px] flex-col gap-5 px-5 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
-        <p className="font-serif text-2xl tracking-[-.04em] sm:text-3xl">Have a conversation in mind?</p>
-        <Link href="/book-me" className="nav-contact self-start sm:self-auto">Book a conversation <ArrowUpRight /></Link>
-      </section>
     </main>
   );
 }

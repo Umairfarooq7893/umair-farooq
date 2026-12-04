@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight } from "@/components/icons";
 import { EmptyState } from "@/components/empty-state";
 import { getPodcast, getRelatedPodcasts } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
 type PodcastPageProps = {
   params: Promise<{ slug: string }>;
@@ -14,9 +15,7 @@ export async function generateMetadata({ params }: PodcastPageProps): Promise<Me
   const { slug } = await params;
   const podcast = getPodcast(slug);
 
-  return podcast
-    ? { title: podcast.title, description: podcast.summary }
-    : { title: "Podcast not found" };
+  return podcast ? pageMetadata(podcast.title, podcast.summary) : pageMetadata("Podcast not found", "This podcast episode could not be found.");
 }
 
 export default function PodcastDetailPage({ params }: PodcastPageProps) {

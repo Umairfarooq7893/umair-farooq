@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
-import type { Writing, WritingLanguage } from "@/lib/content";
+import type { Writing, WritingLanguage } from "@/lib/writings";
 
 type WritingLibraryProps = { writings: Writing[] };
 
