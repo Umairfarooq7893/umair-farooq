@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { validateForm, type FormErrors } from "@/lib/form-validation";
+import { submitBookingRequest } from "@/app/book-me/actions";
 
 const requestTypes = [
   {
@@ -32,20 +33,40 @@ const inputClass = "min-h-[3.2rem] w-full rounded-none border border-[#555047] b
 const optionCardClass = "flex min-h-[6.25rem] w-full flex-col justify-between gap-3 border border-[#555047] bg-[#201F1D] p-4 transition-colors hover:border-[#B89B7A] peer-checked:border-[#D5C3AD] peer-checked:bg-[#35312B] peer-checked:ring-1 peer-checked:ring-[#B89B7A] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#D5C3AD] motion-reduce:transition-none";
 
 export function BookingRequestForm() {
-  const [status, setStatus] = useState("Frontend preview only. Nothing is sent or stored.");
+  const [status, setStatus] = useState("");
+  const [submissionState, setSubmissionState] = useState<"idle" | "pending" | "success" | "error">("idle");
   const [errors, setErrors] = useState<FormErrors>({});
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submissionState === "pending") return;
+
     const form = event.currentTarget;
     const nextErrors = validateForm(form, { fullName: "Full name", email: "Email address", requestType: "Request type", preferredLocation: "Preferred location", topic: "Topic / Purpose" });
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) {
-      setStatus("Please correct the highlighted fields. Nothing has been sent or stored.");
+      setSubmissionState("error");
+      setStatus("Please correct the highlighted fields before sending your request.");
       form.querySelector<HTMLElement>(`[name="${Object.keys(nextErrors)[0]}"]`)?.focus();
       return;
     }
-    setStatus("Your details look valid. This frontend preview does not send or store requests.");
+
+    setSubmissionState("pending");
+    setStatus("Sending your booking request…");
+
+    try {
+      const result = await submitBookingRequest(new FormData(form));
+      setStatus(result.message);
+      setSubmissionState(result.ok ? "success" : "error");
+
+      if (result.ok) {
+        form.reset();
+        setErrors({});
+      }
+    } catch {
+      setSubmissionState("error");
+      setStatus("We could not send your booking request. Please try again later.");
+    }
   }
 
   function clearError(name: string) {
@@ -62,7 +83,7 @@ export function BookingRequestForm() {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="min-w-0 border border-[#423E37] bg-[#252421] p-5 shadow-2xl shadow-black/20 sm:p-8 lg:p-10">
+    <form noValidate onSubmit={handleSubmit} aria-busy={submissionState === "pending"} className="min-w-0 border border-[#423E37] bg-[#252421] p-5 shadow-2xl shadow-black/20 sm:p-8 lg:p-10">
       <div className="mb-8 flex flex-col gap-3 border-b border-[#423E37] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-[9px] font-semibold uppercase leading-relaxed tracking-[.15em] text-[#D5C3AD]">Booking request</p>
@@ -140,13 +161,13 @@ export function BookingRequestForm() {
       </div>
 
       <div className="mt-7 flex flex-wrap items-center gap-4">
-        <button type="submit" className="inline-flex min-h-[3.1rem] items-center justify-center gap-6 border border-[#D5C3AD] bg-[#D5C3AD] px-5 py-3 text-xs font-semibold uppercase tracking-[.08em] text-[#1E1D1B] transition-colors hover:border-[#E5D7C5] hover:bg-[#E5D7C5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6F5F0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#252421] motion-reduce:transition-none">
-          Review request <span aria-hidden="true">↗</span>
+        <button type="submit" disabled={submissionState === "pending"} className="inline-flex min-h-[3.1rem] items-center justify-center gap-6 border border-[#D5C3AD] bg-[#D5C3AD] px-5 py-3 text-xs font-semibold uppercase tracking-[.08em] text-[#1E1D1B] transition-colors hover:border-[#E5D7C5] hover:bg-[#E5D7C5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6F5F0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#252421] motion-reduce:transition-none">
+          {submissionState === "pending" ? "Sending..." : "Send booking request"} <span aria-hidden="true">↗</span>
         </button>
         <p className="text-xs leading-relaxed text-[#C8C2B9]">All requests are subject to confirmation.</p>
       </div>
 
-      <p className="mt-6 border-t border-[#423E37] pt-4 text-xs leading-relaxed text-[#D0CBC2]" role="status" aria-live="polite">{status}</p>
+      <p className={`mt-6 min-h-5 border-t border-[#423E37] pt-4 text-xs leading-relaxed ${submissionState === "success" ? "text-emerald-300" : submissionState === "error" ? "text-red-300" : "text-[#D0CBC2]"}`} role={submissionState === "error" ? "alert" : "status"} aria-live="polite">{status}</p>
     </form>
   );
 }

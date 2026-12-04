@@ -20,7 +20,7 @@ export default function BookMePage() {
           </aside>
 
           <p className="mt-5 max-w-[28rem] text-sm leading-7 text-[#AAA49A]">
-            This page is a frontend preview. Your details will not be sent or stored.
+            This form sends your request for review. Submitting it does not confirm a booking.
           </p>
         </section>
 

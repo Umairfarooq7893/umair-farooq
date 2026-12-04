@@ -2,25 +2,46 @@
 
 import { useState, type FormEvent } from "react";
 import { validateForm, type FormErrors } from "@/lib/form-validation";
+import { submitContactEnquiry } from "@/app/contact/actions";
 
 const fieldClass = "grid min-w-0 gap-2 text-xs font-semibold tracking-[.02em] text-[#514D46]";
 const controlClass = "min-h-12 w-full rounded-none border border-[#D8D1C7] bg-[#FBFAF7] px-4 py-3 text-base font-normal text-[#1E1D1B] placeholder:text-[#81796E] transition-colors hover:border-[#B89B7A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#80674F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F5F0] motion-reduce:transition-none";
 
 export function ContactEnquiryForm() {
-  const [status, setStatus] = useState("Frontend preview only. Messages are not sent or stored.");
+  const [status, setStatus] = useState("");
+  const [submissionState, setSubmissionState] = useState<"idle" | "pending" | "success" | "error">("idle");
   const [errors, setErrors] = useState<FormErrors>({});
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submissionState === "pending") return;
+
     const form = event.currentTarget;
     const nextErrors = validateForm(form, { name: "Name", email: "Email address", subject: "Subject", enquiryType: "Enquiry type", message: "Message" });
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) {
-      setStatus("Please correct the highlighted fields. Nothing has been sent or stored.");
+      setSubmissionState("error");
+      setStatus("Please correct the highlighted fields before sending your enquiry.");
       form.querySelector<HTMLElement>(`[name="${Object.keys(nextErrors)[0]}"]`)?.focus();
       return;
     }
-    setStatus("Your details look valid. This frontend preview does not send or store messages.");
+
+    setSubmissionState("pending");
+    setStatus("Sending your enquiry…");
+
+    try {
+      const result = await submitContactEnquiry(new FormData(form));
+      setStatus(result.message);
+      setSubmissionState(result.ok ? "success" : "error");
+
+      if (result.ok) {
+        form.reset();
+        setErrors({});
+      }
+    } catch {
+      setSubmissionState("error");
+      setStatus("We could not send your enquiry. Please try again later.");
+    }
   }
 
   function clearError(name: string) {
@@ -37,7 +58,7 @@ export function ContactEnquiryForm() {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} aria-describedby="form-preview-note" className="border border-[#D8D1C7] bg-[#EEEAE2] p-5 sm:p-8 lg:p-10">
+    <form noValidate onSubmit={handleSubmit} aria-busy={submissionState === "pending"} className="border border-[#D8D1C7] bg-[#EEEAE2] p-5 sm:p-8 lg:p-10">
       <div className="mb-7 flex flex-col gap-3 border-b border-[#D8D1C7] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="eyebrow text-[#80674F]">A note to Umair</p>
@@ -85,13 +106,13 @@ export function ContactEnquiryForm() {
       </div>
 
       <div className="mt-7 flex flex-col items-start gap-4 border-t border-[#D8D1C7] pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <button type="submit" className="inline-flex min-h-12 items-center justify-center gap-5 border border-[#1E1D1B] bg-[#1E1D1B] px-5 py-3 text-xs font-semibold uppercase tracking-[.12em] text-[#F6F5F0] transition-colors hover:border-[#494238] hover:bg-[#494238] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#80674F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EEEAE2] motion-reduce:transition-none">
-          Review enquiry <span aria-hidden="true">↗</span>
+        <button type="submit" disabled={submissionState === "pending"} className="inline-flex min-h-12 items-center justify-center gap-5 border border-[#1E1D1B] bg-[#1E1D1B] px-5 py-3 text-xs font-semibold uppercase tracking-[.12em] text-[#F6F5F0] transition-colors hover:border-[#494238] hover:bg-[#494238] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#80674F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EEEAE2] motion-reduce:transition-none">
+          {submissionState === "pending" ? "Sending..." : "Send enquiry"} <span aria-hidden="true">↗</span>
         </button>
-        <p id="form-preview-note" className="max-w-sm text-xs leading-6 text-[#6D685F]">This form is a frontend preview and does not send or store messages.</p>
+        <p className="max-w-sm text-xs leading-6 text-[#6D685F]">Fields marked with an asterisk are required.</p>
       </div>
 
-      <p className="mt-4 min-h-5 text-xs leading-5 text-[#6D685F]" role="status" aria-live="polite">{status}</p>
+      <p className={`mt-4 min-h-5 text-xs leading-5 ${submissionState === "success" ? "text-emerald-800" : submissionState === "error" ? "text-red-900" : "text-[#6D685F]"}`} role={submissionState === "error" ? "alert" : "status"} aria-live="polite">{status}</p>
     </form>
   );
 }
