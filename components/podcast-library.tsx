@@ -108,9 +108,7 @@ function FeaturedEmptyState() {
   );
 }
 
-function ArchiveEmptyState({ activeCategory, featured }: { activeCategory: CategoryFilter; featured?: Podcast }) {
-  const featuredInView = featured && (activeCategory === "All episodes" || featured.category === activeCategory);
-
+function ArchiveEmptyState({ activeCategory }: { activeCategory: CategoryFilter }) {
   return (
     <div className="flex flex-col gap-5 border-y border-[#D8D0C4] py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:py-7">
       <div className="flex items-start gap-4 sm:gap-6">
@@ -118,10 +116,10 @@ function ArchiveEmptyState({ activeCategory, featured }: { activeCategory: Categ
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[.15em] text-[#80674F]">{activeCategory === "All episodes" ? "The archive" : activeCategory}</p>
           <h3 className="mt-2 font-serif text-2xl leading-tight tracking-[-.04em] text-[#1E1D1B]">
-            {featuredInView ? "More conversations are on their way." : activeCategory === "All episodes" ? "The library is taking shape." : "No episodes found in this category."}
+            {activeCategory === "All episodes" ? "The library is taking shape." : "No episodes found in this category."}
           </h3>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[#6D685F]">
-            {featuredInView ? "The featured conversation is above. More published episodes will appear here when they are ready to share." : activeCategory === "All episodes" ? "There are no published conversations to browse just yet. New episodes will appear here when they are ready to share." : `There are no published episodes in ${activeCategory} yet. Browse all topics to see the complete library.`}
+            {activeCategory === "All episodes" ? "There are no published conversations to browse just yet. New episodes will appear here when they are ready to share." : `There are no published episodes in ${activeCategory} yet. Browse all topics to see the complete library.`}
           </p>
         </div>
       </div>
@@ -187,8 +185,8 @@ export function PodcastLibrary({ podcasts }: PodcastLibraryProps) {
             <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3 xl:gap-x-9 xl:gap-y-14">
               {filteredEpisodes.map((episode) => <PodcastCard key={episode.slug} episode={episode} />)}
             </div>
-          ) : (
-            <ArchiveEmptyState activeCategory={activeCategory} featured={showFeatured ? featured : undefined} />
+          ) : showFeatured && featured ? null : (
+            <ArchiveEmptyState activeCategory={activeCategory} />
           )}
         </div>
       </section>
