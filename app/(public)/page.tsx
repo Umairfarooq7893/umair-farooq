@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { EmptyState } from "@/components/empty-state";
+import { InstagramHighlights } from "@/components/instagram-highlights";
 import { UfMonogram } from "@/components/uf-monogram";
 import { podcasts, type Podcast } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
@@ -53,6 +54,11 @@ export default function HomePage() {
       </section>
 
       <section id="about" aria-labelledby="about-preview-title" className="border-y border-[#E4DED5] bg-[#1E1D1B] text-[#F6F5F0]"><div className="mx-auto grid max-w-[1440px] gap-7 px-5 py-14 sm:px-10 sm:py-16 md:grid-cols-[.55fr_1fr] lg:px-16 lg:py-20"><p className="eyebrow pt-2 text-[#D5C3AD]">A little about me</p><div><h2 id="about-preview-title" className="section-heading max-w-3xl font-serif">Curiosity is where it begins.</h2><p className="mt-5 max-w-xl text-base leading-7 text-[#C8C2B9]">This is a space for the conversations I host, the ideas I explore, and the writing that grows from both.</p><Link href="/about" className="dark-text-link mt-7 inline-flex items-center gap-3">More about Umair <ArrowUpRight /></Link></div></div></section>
+      <div className="border-y border-[#E4DED5] bg-[#EEEAE2]">
+        <div className="mx-auto w-full max-w-[1440px] px-5 py-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+          <InstagramHighlights />
+        </div>
+      </div>
       <section id="contact" aria-label="Booking invitation" className="mx-auto flex max-w-[1440px] flex-col gap-5 px-5 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16"><p className="font-serif text-2xl tracking-[-.04em] sm:text-3xl">Have a conversation in mind?</p><Link href="/book-me" className="nav-contact self-start sm:self-auto">Let’s talk <ArrowUpRight /></Link></section>
     </main>
   );
