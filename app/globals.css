@@ -303,6 +303,15 @@ a:focus-visible {
   margin-inline: auto;
   padding: clamp(3.5rem, 8vw, 7.5rem) clamp(1.25rem, 4.5vw, 4rem) clamp(5rem, 9vw, 8rem);
 }
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.instagram-reel-dialog:not([open]) {
+  display: none;
+}
 .page-intro { padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
 .page-title {
   font-size: clamp(3rem, 7.2vw, 7rem);
