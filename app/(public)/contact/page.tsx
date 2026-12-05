@@ -49,7 +49,7 @@ export default function ContactPage() {
                     <span aria-hidden="true" className="pt-1 font-serif text-lg text-[#B89B7A]">{channel.marker}</span>
                     <div className="min-w-0">
                       <h3 className="flex items-center gap-4 font-serif text-xl tracking-[-.025em] text-[#1E1D1B]">
-                        <Icon aria-hidden="true" className="size-4 shrink-0 text-[#b89c7a]" focusable="false" />
+                        <Icon aria-hidden="true" className="size-4 shrink-0 text-[#80674F]" focusable="false" />
                         {channel.name}
                       </h3>
                       <a
