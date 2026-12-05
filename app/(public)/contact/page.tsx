@@ -7,10 +7,10 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata("Contact", "Get in touch with Umair Farooq about conversations, collaborations, and enquiries.", "/contact");
 
 const contactChannels = [
-  { name: "Email", detail: "mirumair7275@gmail.com", href: "mailto:mirumair7275@gmail.com", external: false, marker: "01", icon: FaEnvelope },
-  { name: "Instagram", detail: "https://www.instagram.com/mir_umair_farooq/", href: "https://www.instagram.com/mir_umair_farooq/", external: true, marker: "02", icon: FaInstagram },
-  { name: "LinkedIn", detail: "https://www.linkedin.com/in/umair-farooq-5b9580380/", href: "https://www.linkedin.com/in/umair-farooq-5b9580380/", external: true, marker: "03", icon: FaLinkedin },
-  { name: "YouTube", detail: "https://www.youtube.com/@umairf313", href: "https://www.youtube.com/@umairf313", external: true, marker: "04", icon: FaYoutube },
+  { name: "Email", detail: "mirumair7275@gmail.com", href: "mailto:mirumair7275@gmail.com", external: false, icon: FaEnvelope, iconColor: "#80674F", iconBackground: "#EEEAE1" },
+  { name: "Instagram", detail: "https://www.instagram.com/mir_umair_farooq/", href: "https://www.instagram.com/mir_umair_farooq/", external: true, icon: FaInstagram, iconColor: "#FFFFFF", iconBackground: "linear-gradient(45deg, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%)" },
+  { name: "LinkedIn", detail: "https://www.linkedin.com/in/umair-farooq-5b9580380/", href: "https://www.linkedin.com/in/umair-farooq-5b9580380/", external: true, icon: FaLinkedin, iconColor: "#0A66C2", iconBackground: "#EAF2FA" },
+  { name: "YouTube", detail: "https://www.youtube.com/@umairf313", href: "https://www.youtube.com/@umairf313", external: true, icon: FaYoutube, iconColor: "#FF0000", iconBackground: "#FCECEC" },
 ];
 
 export default function ContactPage() {
@@ -40,27 +40,30 @@ export default function ContactPage() {
               <h2 className="eyebrow text-[#80674F]">Find me here</h2>
               <span className="text-[0.65rem] uppercase tracking-[.16em] text-[#8A8176]">Direct channels</span>
             </div>
-            <ul className="divide-y divide-[#D5C3AD]/75">
+            <ul className="grid gap-3">
               {contactChannels.map((channel) => {
                 const Icon = channel.icon;
 
                 return (
-                  <li key={channel.name} className="grid grid-cols-[2.5rem_1fr] gap-3 py-5 sm:grid-cols-[3rem_1fr] sm:gap-4">
-                    <span aria-hidden="true" className="pt-1 font-serif text-lg text-[#B89B7A]">{channel.marker}</span>
-                    <div className="min-w-0">
-                      <h3 className="flex items-center gap-4 font-serif text-xl tracking-[-.025em] text-[#1E1D1B]">
-                        <Icon aria-hidden="true" className="size-4 shrink-0 text-[#80674F]" focusable="false" />
-                        {channel.name}
-                      </h3>
-                      <a
-                        className="mt-1 block w-full break-all text-sm leading-6 text-[#777067] underline decoration-[#B89B7A] underline-offset-4 transition-colors hover:text-[#80674F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80674F]"
-                        href={channel.href}
-                        target={channel.external ? "_blank" : undefined}
-                        rel={channel.external ? "noopener noreferrer" : undefined}
+                  <li key={channel.name}>
+                    <a
+                      className="group grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-1 rounded-xl border border-[#D5C3AD]/80 bg-[#F8F6F1] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#B89B7A] hover:bg-[#F0ECE4] hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80674F] motion-reduce:transition-none sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1.5fr)] sm:gap-x-5 sm:p-5"
+                      href={channel.href}
+                      target={channel.external ? "_blank" : undefined}
+                      rel={channel.external ? "noopener noreferrer" : undefined}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="row-span-2 flex size-11 shrink-0 items-center justify-center rounded-full sm:row-span-1"
+                        style={{ background: channel.iconBackground }}
                       >
+                        <Icon aria-hidden="true" className="size-5" focusable="false" style={{ color: channel.iconColor }} />
+                      </span>
+                      <span className="font-semibold text-[#1E1D1B]">{channel.name}</span>
+                      <span className="col-start-2 min-w-0 break-all text-sm leading-6 text-[#777067] sm:col-start-3 sm:text-right">
                         {channel.detail}
-                      </a>
-                    </div>
+                      </span>
+                    </a>
                   </li>
                 );
               })}
