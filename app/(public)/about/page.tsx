@@ -10,7 +10,7 @@ export default function AboutPage() {
       <div className="page-shell">
         <section aria-labelledby="about-title" className="grid items-center gap-10 lg:grid-cols-[1.06fr_.94fr] lg:gap-16">
           <div>
-            <p className="eyebrow mb-5 text-[#80674F]">About Umair</p>
+            <p className="eyebrow mb-5 text-[#80674F]">About Umair Farooq</p>
             <h1 id="about-title" className="page-title max-w-[12ch] font-serif">Curiosity is where it begins.</h1>
             <p className="page-description mt-6 max-w-2xl">I’m a host, writer, and curious mind drawn to the stories behind the people and ideas shaping our world.</p>
             <div aria-label="About Umair Farooq" className="about-content mt-10 grid gap-5">
