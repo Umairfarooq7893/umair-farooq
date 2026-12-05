@@ -118,7 +118,7 @@ function ArchiveEmptyState({ activeCategory, featured }: { activeCategory: Categ
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[.15em] text-[#80674F]">{activeCategory === "All episodes" ? "The archive" : activeCategory}</p>
           <h3 className="mt-2 font-serif text-2xl leading-tight tracking-[-.04em] text-[#1E1D1B]">
-            {featuredInView ? "More conversations are on their way." : activeCategory === "All episodes" ? "The library is taking shape." : "No episodes in this category yet."}
+            {featuredInView ? "More conversations are on their way." : activeCategory === "All episodes" ? "The library is taking shape." : "No episodes found in this category."}
           </h3>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[#6D685F]">
             {featuredInView ? "The featured conversation is above. More published episodes will appear here when they are ready to share." : activeCategory === "All episodes" ? "There are no published conversations to browse just yet. New episodes will appear here when they are ready to share." : `There are no published episodes in ${activeCategory} yet. Browse all topics to see the complete library.`}
@@ -135,22 +135,26 @@ function ArchiveEmptyState({ activeCategory, featured }: { activeCategory: Categ
 export function PodcastLibrary({ podcasts }: PodcastLibraryProps) {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("All episodes");
   const featured = podcasts.find((episode) => episode.featured);
+  const showFeatured = activeCategory === "All episodes" || featured?.category === activeCategory;
   const filteredEpisodes = podcasts.filter((episode) =>
-    episode.slug !== featured?.slug && (activeCategory === "All episodes" || episode.category === activeCategory),
+    (activeCategory === "All episodes" || episode.category === activeCategory) &&
+    (!showFeatured || episode.slug !== featured?.slug),
   );
 
   return (
     <div className="space-y-16 sm:space-y-20 lg:space-y-24">
-      <section aria-labelledby="featured-podcast-heading">
-        <div className="mb-6 flex items-end justify-between gap-4 border-b border-[#D8D0C4] pb-4 sm:mb-7 sm:pb-5">
-          <div>
-            <p className="eyebrow mb-2 text-[#80674F]">01 <span aria-hidden="true" className="px-1 text-[#B89B7A]">/</span> In focus</p>
-            <h2 id="featured-podcast-heading" className="font-serif text-3xl tracking-[-.05em] text-[#1E1D1B] sm:text-4xl">Featured conversation</h2>
+      {showFeatured ? (
+        <section aria-labelledby="featured-podcast-heading">
+          <div className="mb-6 flex items-end justify-between gap-4 border-b border-[#D8D0C4] pb-4 sm:mb-7 sm:pb-5">
+            <div>
+              <p className="eyebrow mb-2 text-[#80674F]">01 <span aria-hidden="true" className="px-1 text-[#B89B7A]">/</span> In focus</p>
+              <h2 id="featured-podcast-heading" className="font-serif text-3xl tracking-[-.05em] text-[#1E1D1B] sm:text-4xl">Featured conversation</h2>
+            </div>
+            <span className="hidden pb-1 text-[10px] font-medium uppercase tracking-[.14em] text-[#756E64] sm:block">A closer listen</span>
           </div>
-          <span className="hidden pb-1 text-[10px] font-medium uppercase tracking-[.14em] text-[#756E64] sm:block">A closer listen</span>
-        </div>
-        {featured ? <FeaturedPodcast episode={featured} /> : <FeaturedEmptyState />}
-      </section>
+          {featured ? <FeaturedPodcast episode={featured} /> : <FeaturedEmptyState />}
+        </section>
+      ) : null}
 
       <section aria-labelledby="podcast-library-heading">
         <div className="mb-7 border-y border-[#D8D0C4] py-5 sm:mb-9 sm:py-6">
@@ -184,7 +188,7 @@ export function PodcastLibrary({ podcasts }: PodcastLibraryProps) {
               {filteredEpisodes.map((episode) => <PodcastCard key={episode.slug} episode={episode} />)}
             </div>
           ) : (
-            <ArchiveEmptyState activeCategory={activeCategory} featured={featured} />
+            <ArchiveEmptyState activeCategory={activeCategory} featured={showFeatured ? featured : undefined} />
           )}
         </div>
       </section>

@@ -50,7 +50,7 @@ export const podcasts: Podcast[] = [
     slug: "from-ibm-to-quantum-with-dr-l-venkata-subramaniam",
     title: "From IBM to Quantum: Building India’s Deep-Tech Future with Dr. L. Venkata Subramaniam",
     summary: "Dr. L. Venkata Subramaniam reflects on leaving IBM to launch Qbit Force and help shift India from a technology consumer to a deep-tech creator. The conversation explores building domestic design–fabricate–test ecosystems inspired by India's 1980s auto-industry growth, moving past qubit-count hype toward full-stack and supply-chain strength, going beyond textbooks through hands-on engineering, and embracing failure as an essential part of research and innovation.",
-    category: "Technology & Innovation",
+    category: "CEOs & Entrepreneurs",
     guest: "Dr. L. Venkata Subramaniam",
     guestIntroduction: "CEO of Qbit Force, CTO of Qkrishi, former IBM Master Inventor, holder of 34 international patents, and author of Quantum Nation",
     youtubeVideoId: "pm0gvJWfBE4",
