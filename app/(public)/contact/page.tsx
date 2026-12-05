@@ -6,10 +6,10 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata("Contact", "Get in touch with Umair Farooq about conversations, collaborations, and enquiries.", "/contact");
 
 const contactChannels = [
-  { name: "Email", detail: "Email address to be added", marker: "01" },
-  { name: "Instagram", detail: "Instagram profile to be added", marker: "02" },
-  { name: "LinkedIn", detail: "LinkedIn profile to be added", marker: "03" },
-  { name: "YouTube", detail: "YouTube channel to be added", marker: "04" },
+  { name: "Email", detail: "mirumair7275@gmail.com", href: "mailto:mirumair7275@gmail.com", external: false, marker: "01" },
+  { name: "Instagram", detail: "https://www.instagram.com/mir_umair_farooq/", href: "https://www.instagram.com/mir_umair_farooq/", external: true, marker: "02" },
+  { name: "LinkedIn", detail: "https://www.linkedin.com/in/umair-farooq-5b9580380/", href: "https://www.linkedin.com/in/umair-farooq-5b9580380/", external: true, marker: "03" },
+  { name: "YouTube", detail: "https://www.youtube.com/@umairf313", href: "https://www.youtube.com/@umairf313", external: true, marker: "04" },
 ];
 
 export default function ContactPage() {
@@ -45,14 +45,18 @@ export default function ContactPage() {
                   <span aria-hidden="true" className="pt-1 font-serif text-lg text-[#B89B7A]">{channel.marker}</span>
                   <div>
                     <h3 className="font-serif text-xl tracking-[-.025em] text-[#1E1D1B]">{channel.name}</h3>
-                    <p className="mt-1 text-sm leading-6 text-[#777067]">{channel.detail}</p>
+                    <a
+                      className="mt-1 inline-block break-all text-sm leading-6 text-[#777067] underline decoration-[#B89B7A] underline-offset-4 transition-colors hover:text-[#80674F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80674F]"
+                      href={channel.href}
+                      target={channel.external ? "_blank" : undefined}
+                      rel={channel.external ? "noopener noreferrer" : undefined}
+                    >
+                      {channel.detail}
+                    </a>
                   </div>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 border-l border-[#B89B7A] bg-[#EEEAE1]/70 px-4 py-3 text-xs leading-6 text-[#6D685F]">
-              These contact details are editable placeholders until the correct addresses and profiles are provided.
-            </p>
           </aside>
 
           <section aria-labelledby="enquiry-title" className="min-w-0">
