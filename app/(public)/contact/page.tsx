@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FaEnvelope, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa6";
 import { ArrowUpRight } from "@/components/icons";
 import { ContactEnquiryForm } from "@/components/contact-enquiry-form";
 import { pageMetadata } from "@/lib/seo";
@@ -6,10 +7,10 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata("Contact", "Get in touch with Umair Farooq about conversations, collaborations, and enquiries.", "/contact");
 
 const contactChannels = [
-  { name: "Email", detail: "mirumair7275@gmail.com", href: "mailto:mirumair7275@gmail.com", external: false, marker: "01" },
-  { name: "Instagram", detail: "https://www.instagram.com/mir_umair_farooq/", href: "https://www.instagram.com/mir_umair_farooq/", external: true, marker: "02" },
-  { name: "LinkedIn", detail: "https://www.linkedin.com/in/umair-farooq-5b9580380/", href: "https://www.linkedin.com/in/umair-farooq-5b9580380/", external: true, marker: "03" },
-  { name: "YouTube", detail: "https://www.youtube.com/@umairf313", href: "https://www.youtube.com/@umairf313", external: true, marker: "04" },
+  { name: "Email", detail: "mirumair7275@gmail.com", href: "mailto:mirumair7275@gmail.com", external: false, marker: "01", icon: FaEnvelope },
+  { name: "Instagram", detail: "https://www.instagram.com/mir_umair_farooq/", href: "https://www.instagram.com/mir_umair_farooq/", external: true, marker: "02", icon: FaInstagram },
+  { name: "LinkedIn", detail: "https://www.linkedin.com/in/umair-farooq-5b9580380/", href: "https://www.linkedin.com/in/umair-farooq-5b9580380/", external: true, marker: "03", icon: FaLinkedin },
+  { name: "YouTube", detail: "https://www.youtube.com/@umairf313", href: "https://www.youtube.com/@umairf313", external: true, marker: "04", icon: FaYoutube },
 ];
 
 export default function ContactPage() {
@@ -40,22 +41,29 @@ export default function ContactPage() {
               <span className="text-[0.65rem] uppercase tracking-[.16em] text-[#8A8176]">Direct channels</span>
             </div>
             <ul className="divide-y divide-[#D5C3AD]/75">
-              {contactChannels.map((channel) => (
-                <li key={channel.name} className="grid grid-cols-[2.5rem_1fr] gap-3 py-5 sm:grid-cols-[3rem_1fr] sm:gap-4">
-                  <span aria-hidden="true" className="pt-1 font-serif text-lg text-[#B89B7A]">{channel.marker}</span>
-                  <div>
-                    <h3 className="font-serif text-xl tracking-[-.025em] text-[#1E1D1B]">{channel.name}</h3>
-                    <a
-                      className="mt-1 inline-block break-all text-sm leading-6 text-[#777067] underline decoration-[#B89B7A] underline-offset-4 transition-colors hover:text-[#80674F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80674F]"
-                      href={channel.href}
-                      target={channel.external ? "_blank" : undefined}
-                      rel={channel.external ? "noopener noreferrer" : undefined}
-                    >
-                      {channel.detail}
-                    </a>
-                  </div>
-                </li>
-              ))}
+              {contactChannels.map((channel) => {
+                const Icon = channel.icon;
+
+                return (
+                  <li key={channel.name} className="grid grid-cols-[2.5rem_1fr] gap-3 py-5 sm:grid-cols-[3rem_1fr] sm:gap-4">
+                    <span aria-hidden="true" className="pt-1 font-serif text-lg text-[#B89B7A]">{channel.marker}</span>
+                    <div>
+                      <h3 className="inline-flex items-center gap-2 font-serif text-xl tracking-[-.025em] text-[#1E1D1B]">
+                        <Icon aria-hidden="true" className="size-4 shrink-0 text-[#80674F]" focusable="false" />
+                        {channel.name}
+                      </h3>
+                      <a
+                        className="mt-1 inline-block break-all text-sm leading-6 text-[#777067] underline decoration-[#B89B7A] underline-offset-4 transition-colors hover:text-[#80674F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80674F]"
+                        href={channel.href}
+                        target={channel.external ? "_blank" : undefined}
+                        rel={channel.external ? "noopener noreferrer" : undefined}
+                      >
+                        {channel.detail}
+                      </a>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </aside>
 
