@@ -15,7 +15,7 @@ type WritingRecord = {
   created_at: string;
 };
 
-const getPublishedWriting = cache(async (id: string) => {
+const getPublishedWriting = cache(async (id: string): Promise<WritingRecord | null> => {
   await connection();
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -25,18 +25,8 @@ const getPublishedWriting = cache(async (id: string) => {
     .eq("published", true)
     .maybeSingle();
 
-  if (error) {
-    throw new Error("Unable to load writing details.");
-  }
-
-  if (!data) return null;
-
-  return {
-    id: data.id,
-    title: data.title,
-    content: data.content,
-    created_at: data.created_at,
-  } satisfies WritingRecord;
+  if (error) throw new Error("Unable to load writing details.");
+  return data;
 });
 
 function formatPublishedDate(value: string) {
@@ -45,14 +35,14 @@ function formatPublishedDate(value: string) {
   return new Intl.DateTimeFormat("en", { dateStyle: "long" }).format(date);
 }
 
-export async function generateMetadata({
-  params,
-}: WritingPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: WritingPageProps): Promise<Metadata> {
   const { slug } = await params;
   const writing = await getPublishedWriting(slug);
+  const summary = writing?.content.trim().split(/\n\s*\n/, 1)[0]?.slice(0, 160) ?? "";
+
   return writing
-    ? pageMetadata(writing.title, writing.content.slice(0, 160))
-    : pageMetadata("Writing not found", "This writing could not be found.");
+    ? pageMetadata(writing.title, summary, `/writings/${writing.id}`)
+    : { title: "Writing not found", robots: { index: false, follow: false } };
 }
 
 export default function WritingDetailPage({ params }: WritingPageProps) {
@@ -70,29 +60,29 @@ async function WritingDetail({ params }: WritingPageProps) {
   const writing = await getPublishedWriting(slug);
   if (!writing) notFound();
 
+  const paragraphs = writing.content.trim().split(/\n\s*\n/).filter(Boolean);
+
   return (
     <article className="page-shell pb-16 sm:pb-24">
       <Link href="/writings" className="back-link">← All writings</Link>
       <header className="mx-auto mt-12 max-w-3xl border-b border-[#D5C3AD]/80 pb-10 sm:mt-16 sm:pb-14">
-        <p className="eyebrow mb-5 text-[#80674F]">
-          {formatPublishedDate(writing.created_at)}
+        <p className="eyebrow mb-5 text-[#80674F]">{formatPublishedDate(writing.created_at)}</p>
+        <h1 className="font-serif text-4xl leading-[1.08] tracking-[-.05em] text-[#1E1D1B] sm:text-5xl md:text-6xl">{writing.title}</h1>
+        <p className="mt-6 max-w-2xl text-base leading-7 text-[#6D685F] sm:text-lg sm:leading-8">
+          {paragraphs[0]?.slice(0, 240) ?? ""}
         </p>
-        <h1 className="font-serif text-4xl leading-[1.08] tracking-[-.05em] text-[#1E1D1B] sm:text-5xl md:text-6xl">
-          {writing.title}
-        </h1>
-        <div className="mt-8">
-          <ShareWritingButton title={writing.title} />
-        </div>
+        <div className="mt-8"><ShareWritingButton title={writing.title} /></div>
       </header>
 
-      <div className="article-body mx-auto max-w-[68ch] space-y-7 pt-10 text-base leading-8 text-[#393631] sm:pt-14 sm:text-lg sm:leading-9">
-        <p className="whitespace-pre-line">{writing.content}</p>
-      </div>
-
-      <div className="mx-auto mt-12 max-w-[68ch] border-t border-[#D5C3AD]/80 pt-7 sm:mt-16">
-        <Link href="/writings" className="text-link inline-flex min-h-11 items-center">
-          ← Return to the journal
-        </Link>
+      <div className="article-reading mx-auto max-w-[68ch] pt-10 sm:pt-14">
+        <div className="space-y-7 text-base leading-8 text-[#393631] sm:text-lg sm:leading-9">
+          {paragraphs.map((paragraph, index) => (
+            <p key={`${writing.id}-paragraph-${index}`} className="whitespace-pre-line">{paragraph}</p>
+          ))}
+        </div>
+        <div className="mt-12 border-t border-[#D5C3AD]/80 pt-7 sm:mt-16">
+          <Link href="/writings" className="text-link inline-flex min-h-11 items-center">← Return to the journal</Link>
+        </div>
       </div>
     </article>
   );

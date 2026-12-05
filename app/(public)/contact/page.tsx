@@ -1,15 +1,16 @@
 import Link from "next/link";
+import { FaEnvelope, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa6";
 import { ArrowUpRight } from "@/components/icons";
 import { ContactEnquiryForm } from "@/components/contact-enquiry-form";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("Contact", "Get in touch with Umair Farooq about conversations, collaborations, and enquiries.");
+export const metadata = pageMetadata("Contact", "Get in touch with Umair Farooq about conversations, collaborations, and enquiries.", "/contact");
 
 const contactChannels = [
-  { name: "Email", detail: "Email address to be added", marker: "01" },
-  { name: "Instagram", detail: "Instagram profile to be added", marker: "02" },
-  { name: "LinkedIn", detail: "LinkedIn profile to be added", marker: "03" },
-  { name: "YouTube", detail: "YouTube channel to be added", marker: "04" },
+  { name: "Email", href: "mailto:mirumair7275@gmail.com", external: false, icon: FaEnvelope, iconColor: "#80674F", iconBackground: "#EEEAE1" },
+  { name: "Instagram", href: "https://www.instagram.com/mir_umair_farooq/", external: true, icon: FaInstagram, iconColor: "#FFFFFF", iconBackground: "linear-gradient(45deg, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%)" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/umair-farooq-5b9580380/", external: true, icon: FaLinkedin, iconColor: "#0A66C2", iconBackground: "#EAF2FA" },
+  { name: "YouTube", href: "https://www.youtube.com/@umairf313", external: true, icon: FaYoutube, iconColor: "#FF0000", iconBackground: "#FCECEC" },
 ];
 
 export default function ContactPage() {
@@ -19,7 +20,7 @@ export default function ContactPage() {
         <header className="grid gap-8 border-b border-[#D5C3AD]/75 pb-10 sm:pb-14 lg:grid-cols-[1.05fr_.95fr] lg:items-end lg:gap-16">
           <div>
             <p className="eyebrow mb-5 text-[#80674F]">Contact <span className="px-2">/</span> Open conversation</p>
-            <h1 className="max-w-[11ch] font-serif text-[clamp(3.25rem,7.2vw,6.8rem)] leading-[.96] tracking-[-.065em] text-[#1E1D1B]">
+            <h1 className="max-w-[11ch] font-serif text-[clamp(2.7rem,7.2vw,6.8rem)] leading-[.98] tracking-[-.065em] text-[#1E1D1B]">
               Let’s start a conversation.
             </h1>
           </div>
@@ -39,20 +40,31 @@ export default function ContactPage() {
               <h2 className="eyebrow text-[#80674F]">Find me here</h2>
               <span className="text-[0.65rem] uppercase tracking-[.16em] text-[#8A8176]">Direct channels</span>
             </div>
-            <ul className="divide-y divide-[#D5C3AD]/75">
-              {contactChannels.map((channel) => (
-                <li key={channel.name} className="grid grid-cols-[2.5rem_1fr] gap-3 py-5 sm:grid-cols-[3rem_1fr] sm:gap-4">
-                  <span aria-hidden="true" className="pt-1 font-serif text-lg text-[#B89B7A]">{channel.marker}</span>
-                  <div>
-                    <h3 className="font-serif text-xl tracking-[-.025em] text-[#1E1D1B]">{channel.name}</h3>
-                    <p className="mt-1 text-sm leading-6 text-[#777067]">{channel.detail}</p>
-                  </div>
-                </li>
-              ))}
+            <ul className="grid gap-3">
+              {contactChannels.map((channel) => {
+                const Icon = channel.icon;
+
+                return (
+                  <li key={channel.name}>
+                    <a
+                      className="group grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 rounded-xl border border-[#D5C3AD]/80 bg-[#F8F6F1] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#B89B7A] hover:bg-[#F0ECE4] hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80674F] motion-reduce:transition-none sm:gap-x-5 sm:p-5"
+                      href={channel.href}
+                      target={channel.external ? "_blank" : undefined}
+                      rel={channel.external ? "noopener noreferrer" : undefined}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex size-11 shrink-0 items-center justify-center rounded-full"
+                        style={{ background: channel.iconBackground }}
+                      >
+                        <Icon aria-hidden="true" className="size-5" focusable="false" style={{ color: channel.iconColor }} />
+                      </span>
+                      <span className="font-semibold text-[#1E1D1B]">{channel.name}</span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
-            <p className="mt-5 border-l border-[#B89B7A] bg-[#EEEAE1]/70 px-4 py-3 text-xs leading-6 text-[#6D685F]">
-              These contact details are editable placeholders until the correct addresses and profiles are provided.
-            </p>
           </aside>
 
           <section aria-labelledby="enquiry-title" className="min-w-0">
