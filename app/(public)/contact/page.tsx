@@ -7,10 +7,10 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata("Contact", "Get in touch with Umair Farooq about conversations, collaborations, and enquiries.", "/contact");
 
 const contactChannels = [
-  { name: "Email", detail: "mirumair7275@gmail.com", href: "mailto:mirumair7275@gmail.com", external: false, icon: FaEnvelope, iconColor: "#80674F", iconBackground: "#EEEAE1" },
-  { name: "Instagram", detail: "https://www.instagram.com/mir_umair_farooq/", href: "https://www.instagram.com/mir_umair_farooq/", external: true, icon: FaInstagram, iconColor: "#FFFFFF", iconBackground: "linear-gradient(45deg, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%)" },
-  { name: "LinkedIn", detail: "https://www.linkedin.com/in/umair-farooq-5b9580380/", href: "https://www.linkedin.com/in/umair-farooq-5b9580380/", external: true, icon: FaLinkedin, iconColor: "#0A66C2", iconBackground: "#EAF2FA" },
-  { name: "YouTube", detail: "https://www.youtube.com/@umairf313", href: "https://www.youtube.com/@umairf313", external: true, icon: FaYoutube, iconColor: "#FF0000", iconBackground: "#FCECEC" },
+  { name: "Email", href: "mailto:mirumair7275@gmail.com", external: false, icon: FaEnvelope, iconColor: "#80674F", iconBackground: "#EEEAE1" },
+  { name: "Instagram", href: "https://www.instagram.com/mir_umair_farooq/", external: true, icon: FaInstagram, iconColor: "#FFFFFF", iconBackground: "linear-gradient(45deg, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%)" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/umair-farooq-5b9580380/", external: true, icon: FaLinkedin, iconColor: "#0A66C2", iconBackground: "#EAF2FA" },
+  { name: "YouTube", href: "https://www.youtube.com/@umairf313", external: true, icon: FaYoutube, iconColor: "#FF0000", iconBackground: "#FCECEC" },
 ];
 
 export default function ContactPage() {
@@ -47,22 +47,19 @@ export default function ContactPage() {
                 return (
                   <li key={channel.name}>
                     <a
-                      className="group grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-1 rounded-xl border border-[#D5C3AD]/80 bg-[#F8F6F1] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#B89B7A] hover:bg-[#F0ECE4] hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80674F] motion-reduce:transition-none sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1.5fr)] sm:gap-x-5 sm:p-5"
+                      className="group grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 rounded-xl border border-[#D5C3AD]/80 bg-[#F8F6F1] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#B89B7A] hover:bg-[#F0ECE4] hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80674F] motion-reduce:transition-none sm:gap-x-5 sm:p-5"
                       href={channel.href}
                       target={channel.external ? "_blank" : undefined}
                       rel={channel.external ? "noopener noreferrer" : undefined}
                     >
                       <span
                         aria-hidden="true"
-                        className="row-span-2 flex size-11 shrink-0 items-center justify-center rounded-full sm:row-span-1"
+                        className="flex size-11 shrink-0 items-center justify-center rounded-full"
                         style={{ background: channel.iconBackground }}
                       >
                         <Icon aria-hidden="true" className="size-5" focusable="false" style={{ color: channel.iconColor }} />
                       </span>
                       <span className="font-semibold text-[#1E1D1B]">{channel.name}</span>
-                      <span className="col-start-2 min-w-0 break-all text-sm leading-6 text-[#777067] sm:col-start-3 sm:text-right">
-                        {channel.detail}
-                      </span>
                     </a>
                   </li>
                 );
