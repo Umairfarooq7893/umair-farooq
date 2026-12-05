@@ -8,7 +8,7 @@ export default function AboutPage() {
   return (
     <main className="page-main">
       <div className="page-shell">
-        <section aria-labelledby="about-title" className="reveal-on-scroll grid items-center gap-10 lg:grid-cols-[1.06fr_.94fr] lg:gap-16">
+        <section aria-labelledby="about-title" className="grid items-center gap-10 lg:grid-cols-[1.06fr_.94fr] lg:gap-16">
           <div>
             <p className="eyebrow mb-5 text-[#80674F]">About Umair</p>
             <h1 id="about-title" className="page-title max-w-[12ch] font-serif">Curiosity is where it begins.</h1>
@@ -47,10 +47,6 @@ export default function AboutPage() {
               </div>
               <div className="max-w-2xl space-y-5">
                 <p className="text-base leading-7 text-[#514D46] sm:text-lg sm:leading-8">I’m a host and writer, drawn to the stories behind the people and ideas shaping our world.</p>
-                <p className="border-l border-[#B89B7A] bg-[#EEEAE1]/70 px-5 py-4 text-sm leading-6 text-[#6D685F] sm:px-6">
-                  <span className="mb-1 block text-[0.62rem] font-medium uppercase tracking-[.16em] text-[#80674F]">Editable placeholder</span>
-                  Add a brief account of your personal journey and the experiences that brought you to this work.
-                </p>
               </div>
             </section>
 
@@ -62,10 +58,6 @@ export default function AboutPage() {
               <div className="max-w-2xl space-y-5">
                 <p className="font-serif text-2xl leading-snug tracking-[-.025em] text-[#302D29] sm:text-3xl">Thoughtful conversations find room to breathe.</p>
                 <p className="text-sm leading-7 text-[#6D685F] sm:text-base sm:leading-8">I host conversations about the people and ideas shaping our world, making space for the stories behind them.</p>
-                <p className="border-l border-[#B89B7A] bg-[#EEEAE1]/70 px-5 py-4 text-sm leading-6 text-[#6D685F] sm:px-6">
-                  <span className="mb-1 block text-[0.62rem] font-medium uppercase tracking-[.16em] text-[#80674F]">Editable placeholder</span>
-                  Add what first drew you to podcasting or a meaningful detail about how you approach a conversation.
-                </p>
               </div>
             </section>
 
@@ -76,10 +68,6 @@ export default function AboutPage() {
               </div>
               <div className="max-w-2xl space-y-5">
                 <p className="text-base leading-7 text-[#514D46] sm:text-lg sm:leading-8">I’m interested in the stories behind people and ideas, and in the questions that help us see them more clearly.</p>
-                <p className="border-l border-[#B89B7A] bg-[#EEEAE1]/70 px-5 py-4 text-sm leading-6 text-[#6D685F] sm:px-6">
-                  <span className="mb-1 block text-[0.62rem] font-medium uppercase tracking-[.16em] text-[#80674F]">Editable placeholder</span>
-                  Add the subjects, questions, and fields you find yourself returning to.
-                </p>
               </div>
             </section>
 
@@ -89,10 +77,7 @@ export default function AboutPage() {
                 <h2 id="initiatives-title" className="mt-3 font-serif text-3xl tracking-[-.045em] text-[#1E1D1B] sm:text-4xl">Initiatives &amp; collaborations</h2>
               </div>
               <div className="max-w-2xl">
-                <p className="border-l border-[#B89B7A] bg-[#EEEAE1]/70 px-5 py-4 text-sm leading-6 text-[#6D685F] sm:px-6">
-                  <span className="mb-1 block text-[0.62rem] font-medium uppercase tracking-[.16em] text-[#80674F]">Editable placeholder</span>
-                  Add verified initiatives, projects, or collaborations here when you’re ready to share them.
-                </p>
+                <p className="text-sm leading-7 text-[#6D685F]">I’m interested in thoughtful conversations, the stories behind people and ideas, and the questions that help us see them more clearly.</p>
               </div>
             </section>
 
@@ -104,10 +89,6 @@ export default function AboutPage() {
               <div className="max-w-2xl space-y-5">
                 <p className="font-serif text-2xl leading-snug tracking-[-.025em] text-[#F6F5F0] sm:text-3xl">Curiosity is where it begins.</p>
                 <p className="text-sm leading-7 text-[#D4CEC5] sm:text-base sm:leading-8">This is a space for the conversations I host, the ideas I explore, and the writing that grows from both.</p>
-                <p className="border-l border-[#B89B7A] bg-white/[.06] px-5 py-4 text-sm leading-6 text-[#D4CEC5] sm:px-6">
-                  <span className="mb-1 block text-[0.62rem] font-medium uppercase tracking-[.16em] text-[#D5C3AD]">Editable placeholder</span>
-                  Add what motivates you and what you hope to contribute through this work.
-                </p>
               </div>
             </section>
           </div>

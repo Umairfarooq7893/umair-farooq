@@ -7,7 +7,7 @@ export const metadata = pageMetadata("Writings & Thoughts", "Essays, reflections
 export default function WritingsPage() {
   return (
     <main className="page-main">
-      <div className="page-shell concentric-section">
+      <div className="page-shell">
         <header className="grid gap-8 border-b border-[#D5C3AD]/70 pb-12 pt-4 md:grid-cols-[1.2fr_.8fr] md:items-end md:gap-16 md:pb-16">
           <div>
             <p className="eyebrow mb-5 text-[#80674F]">Writings & Thoughts</p>

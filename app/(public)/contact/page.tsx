@@ -33,7 +33,7 @@ export default function ContactPage() {
           </div>
         </header>
 
-        <div className="reveal-on-scroll concentric-section grid gap-12 pt-10 sm:pt-14 lg:grid-cols-[.78fr_1.22fr] lg:gap-16 lg:pt-16">
+        <div className="grid gap-12 pt-10 sm:pt-14 lg:grid-cols-[.78fr_1.22fr] lg:gap-16 lg:pt-16">
           <aside aria-label="Contact channels" className="min-w-0 lg:pt-2">
             <div className="mb-5 flex items-center justify-between border-b border-[#D5C3AD] pb-3">
               <h2 className="eyebrow text-[#80674F]">Find me here</h2>
