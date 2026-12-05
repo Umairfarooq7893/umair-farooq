@@ -3,7 +3,17 @@
 import { useState } from "react";
 import Image from "next/image";
 
-export function PodcastVideo({ videoId, title, poster }: { videoId: string; title: string; poster?: string }) {
+export function PodcastVideo({
+  videoId,
+  title,
+  poster,
+  sizes = "(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw",
+}: {
+  videoId: string;
+  title: string;
+  poster?: string;
+  sizes?: string;
+}) {
   const [play, setPlay] = useState(false);
 
   if (play) {
@@ -22,10 +32,15 @@ export function PodcastVideo({ videoId, title, poster }: { videoId: string; titl
   }
 
   return (
-    <div className="relative grid aspect-video place-items-center overflow-hidden bg-[#292724]">
-      {poster ? <Image src={poster} alt={`Cover image for ${title}`} fill sizes="(max-width: 767px) 100vw, 90vw" className="object-cover opacity-70" /> : null}
-      <button type="button" onClick={() => setPlay(true)} aria-label={`Play video: ${title}`} className="relative z-[1] inline-flex min-h-14 items-center gap-3 border border-[#F6F5F0]/70 bg-[#1E1D1B]/90 px-6 py-4 text-sm font-medium text-[#F6F5F0] transition-colors hover:bg-[#1E1D1B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D5C3AD] motion-reduce:transition-none">
-        <span aria-hidden="true" className="text-lg">▶</span> Play conversation
+    <div className="group relative grid aspect-video place-items-center overflow-hidden bg-[#292724]">
+      {poster ? <Image src={poster} alt={`Cover image for ${title}`} fill sizes={sizes} className="object-cover transition-[filter] duration-300 group-hover:brightness-90 motion-reduce:transition-none" /> : null}
+      <button
+        type="button"
+        onClick={() => setPlay(true)}
+        aria-label={`Play video: ${title}`}
+        className="absolute inset-0 z-[1] grid place-items-center focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D5C3AD]"
+      >
+        <span aria-hidden="true" className="grid size-14 place-items-center rounded-full border border-white/80 bg-[#1E1D1B]/70 pl-1 text-xl text-white transition-transform group-hover:scale-105 motion-reduce:transition-none">▶</span>
       </button>
     </div>
   );

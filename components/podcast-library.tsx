@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
+import { PodcastVideo } from "@/components/podcast-video";
 import { podcastCategories, type Podcast } from "@/lib/content";
 
 type PodcastLibraryProps = { podcasts: Podcast[] };
@@ -41,19 +42,12 @@ function EpisodeVideoThumbnail({ episode, sizes }: { episode: Podcast; sizes: st
 
   return (
     <div>
-      <Link
-        href={`/podcasts/${episode.slug}`}
-        aria-label={`View episode: ${episode.title}`}
-        className="group relative block aspect-video overflow-hidden bg-[#1E1D1B]"
-      >
-        <Image
-          src={`https://img.youtube.com/vi/${encodeURIComponent(episode.youtubeVideoId)}/hqdefault.jpg`}
-          alt=""
-          fill
-          sizes={sizes}
-          className="object-cover transition-[filter] duration-300 group-hover:brightness-90 motion-reduce:transition-none"
-        />
-      </Link>
+      <PodcastVideo
+        videoId={episode.youtubeVideoId}
+        title={episode.title}
+        poster={`https://img.youtube.com/vi/${encodeURIComponent(episode.youtubeVideoId)}/hqdefault.jpg`}
+        sizes={sizes}
+      />
       <a
         className="mt-4 inline-flex min-h-11 items-center gap-3 rounded-full bg-[#80674F] px-5 py-3 text-xs font-semibold uppercase tracking-[.12em] text-[#F6F5F0] transition-colors hover:bg-[#1E1D1B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8E7457] motion-reduce:transition-none"
         href={watchUrl}
