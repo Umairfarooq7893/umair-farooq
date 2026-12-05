@@ -12,11 +12,7 @@ export default function AboutPage() {
           <div>
             <p className="eyebrow mb-5 text-[#80674F]">About Umair</p>
             <h1 id="about-title" className="page-title max-w-[12ch] font-serif">Curiosity is where it begins.</h1>
-            <p className="page-description mt-6 max-w-2xl">I’m a host, writer, and curious mind drawn to the stories behind the people and ideas shaping our world.</p>
-            <div aria-label="About Umair Farooq" className="about-content mt-10 grid gap-5">
-              <p className="about-lead font-serif">Here, thoughtful conversations find room to breathe.</p>
-              <p className="page-description max-w-2xl">This is a space for the conversations I host, the ideas I explore, and the writing that grows from both.</p>
-            </div>
+            <p className="page-description mt-6 max-w-2xl">I’m Umair Farooq — a host, writer, and curious mind driven by a deep interest in people, ideas, and the stories that shape our world.</p>
           </div>
 
           <figure className="relative mx-auto mt-2 aspect-[3/4] w-full max-w-[560px] overflow-hidden rounded-2xl border border-[#B89B7A]/50 bg-[#D5C3AD] p-2 shadow-[0_24px_60px_rgba(54,43,32,0.12)] lg:mt-0 lg:justify-self-end">
@@ -46,7 +42,7 @@ export default function AboutPage() {
                 <h2 id="journey-title" className="mt-3 font-serif text-3xl tracking-[-.045em] text-[#1E1D1B] sm:text-4xl">The journey so far</h2>
               </div>
               <div className="max-w-2xl space-y-5">
-                <p className="text-base leading-7 text-[#514D46] sm:text-lg sm:leading-8">I’m a host and writer, drawn to the stories behind the people and ideas shaping our world.</p>
+                <p className="text-base leading-7 text-[#514D46] sm:text-lg sm:leading-8">Through podcasts, writing, and creative initiatives, I explore ideas across leadership, education, technology, entrepreneurship, and society, bringing different voices and perspectives into meaningful conversations.</p>
               </div>
             </section>
 
@@ -56,8 +52,7 @@ export default function AboutPage() {
                 <h2 id="podcasting-title" className="mt-3 font-serif text-3xl tracking-[-.045em] text-[#1E1D1B] sm:text-4xl">Making room to listen</h2>
               </div>
               <div className="max-w-2xl space-y-5">
-                <p className="font-serif text-2xl leading-snug tracking-[-.025em] text-[#302D29] sm:text-3xl">Thoughtful conversations find room to breathe.</p>
-                <p className="text-sm leading-7 text-[#6D685F] sm:text-base sm:leading-8">I host conversations about the people and ideas shaping our world, making space for the stories behind them.</p>
+                <p className="font-serif text-2xl leading-snug tracking-[-.025em] text-[#302D29] sm:text-3xl">I believe every person has a story worth hearing and every meaningful conversation has the potential to change a perspective.</p>
               </div>
             </section>
 
@@ -67,7 +62,7 @@ export default function AboutPage() {
                 <h2 id="curiosity-title" className="mt-3 font-serif text-3xl tracking-[-.045em] text-[#1E1D1B] sm:text-4xl">What I’m curious about</h2>
               </div>
               <div className="max-w-2xl space-y-5">
-                <p className="text-base leading-7 text-[#514D46] sm:text-lg sm:leading-8">I’m interested in the stories behind people and ideas, and in the questions that help us see them more clearly.</p>
+                <p className="text-base leading-7 text-[#514D46] sm:text-lg sm:leading-8">I’m constantly learning, questioning, and seeking opportunities to turn curiosity into something meaningful.</p>
               </div>
             </section>
 
@@ -77,7 +72,7 @@ export default function AboutPage() {
                 <h2 id="initiatives-title" className="mt-3 font-serif text-3xl tracking-[-.045em] text-[#1E1D1B] sm:text-4xl">Initiatives &amp; collaborations</h2>
               </div>
               <div className="max-w-2xl">
-                <p className="text-sm leading-7 text-[#6D685F]">I’m interested in thoughtful conversations, the stories behind people and ideas, and the questions that help us see them more clearly.</p>
+                <p className="text-sm leading-7 text-[#6D685F]">Beyond storytelling, I’m passionate about building ideas, exploring new possibilities, and creating things that make a difference.</p>
               </div>
             </section>
 
@@ -87,8 +82,7 @@ export default function AboutPage() {
                 <h2 id="motivation-title" className="mt-3 font-serif text-3xl tracking-[-.045em] text-[#F6F5F0] sm:text-4xl">What keeps me asking</h2>
               </div>
               <div className="max-w-2xl space-y-5">
-                <p className="font-serif text-2xl leading-snug tracking-[-.025em] text-[#F6F5F0] sm:text-3xl">Curiosity is where it begins.</p>
-                <p className="text-sm leading-7 text-[#D4CEC5] sm:text-base sm:leading-8">This is a space for the conversations I host, the ideas I explore, and the writing that grows from both.</p>
+                <p className="font-serif text-2xl leading-snug tracking-[-.025em] text-[#F6F5F0] sm:text-3xl">I&apos;m here to listen, learn, create, and contribute — one conversation, one idea, and one story at a time.</p>
               </div>
             </section>
           </div>
