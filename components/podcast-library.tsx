@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { podcastCategories, type Podcast } from "@/lib/content";
+import { PodcastEpisodeVideo } from "@/components/podcast-episode-video";
 
 type PodcastLibraryProps = { podcasts: Podcast[] };
 
@@ -36,13 +37,12 @@ function EpisodeThumbnail({ episode, className = "" }: { episode: Podcast; class
 
 function PodcastCard({ episode }: { episode: Podcast }) {
   return (
-    <Link
-      href={`/podcasts/${episode.slug}`}
-      className="group flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8E7457]"
-    >
-      <div className="overflow-hidden bg-[#D5C3AD]">
+    <article className="group flex h-full flex-col">
+      {episode.youtubeVideoId ? (
+        <PodcastEpisodeVideo videoId={episode.youtubeVideoId} title={episode.title} />
+      ) : (
         <EpisodeThumbnail episode={episode} />
-      </div>
+      )}
       <div className="flex flex-1 flex-col border-b border-[#D8D0C4] px-1 pb-6 pt-5 transition-colors group-hover:border-[#B89B7A] motion-reduce:transition-none">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {episode.category ? <span className="inline-flex w-fit rounded-full border border-[#C9B594] bg-[#EAE1D4] px-3 py-1 text-[10px] font-semibold uppercase tracking-[.12em] text-[#463626]">{episode.category}</span> : null}
@@ -51,29 +51,36 @@ function PodcastCard({ episode }: { episode: Podcast }) {
         <h3 className="mt-4 font-serif text-[1.65rem] leading-[1.1] tracking-[-.045em] text-[#1E1D1B] transition-colors group-hover:text-[#594731] sm:text-3xl motion-reduce:transition-none">{episode.title}</h3>
         {episode.guest ? <p className="mt-2 text-sm font-medium text-[#4F4B45]">With {episode.guest}</p> : null}
         <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#6D685F]">{episode.summary}</p>
-        <span className="mt-5 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.15em] text-[#80674F]">
-          View episode <ArrowUpRight />
-        </span>
+        <Link href={`/podcasts/${episode.slug}`} className="text-link mt-5 inline-flex w-fit items-center gap-2">
+          Episode details <ArrowUpRight />
+        </Link>
       </div>
-    </Link>
+    </article>
   );
 }
 
 function FeaturedPodcast({ episode }: { episode: Podcast }) {
   return (
-    <Link
-      href={`/podcasts/${episode.slug}`}
-      className="group grid overflow-hidden bg-[#1E1D1B] transition-shadow hover:shadow-[0_22px_55px_rgba(30,29,27,0.16)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8E7457] lg:grid-cols-12 motion-reduce:transition-none"
-    >
-      <EpisodeThumbnail episode={episode} className="lg:col-span-7 lg:aspect-auto lg:h-full lg:min-h-[430px]" />
-      <div className="flex flex-col justify-center px-6 py-8 text-[#F6F5F0] sm:px-9 sm:py-10 lg:col-span-5 lg:px-10 lg:py-12">
+    <article className="grid overflow-hidden bg-[#1E1D1B] lg:grid-cols-12">
+      <div className="p-4 sm:p-6 lg:col-span-7">
+        {episode.youtubeVideoId ? (
+          <PodcastEpisodeVideo videoId={episode.youtubeVideoId} title={episode.title} />
+        ) : (
+          <EpisodeThumbnail episode={episode} />
+        )}
+      </div>
+      <div className="flex flex-col justify-center px-6 pb-8 text-[#F6F5F0] sm:px-9 sm:pb-10 lg:col-span-5 lg:px-10 lg:py-12">
         <p className="text-[10px] font-semibold uppercase tracking-[.15em] text-[#D5C3AD]">Featured conversation{episode.category ? <> <span aria-hidden="true" className="px-1 text-[#B89B7A]">/</span> {episode.category}</> : null}</p>
-        <h3 className="mt-5 font-serif text-3xl leading-[1.04] tracking-[-.055em] sm:text-4xl">{episode.title}</h3>
+        <h3 className="mt-5 font-serif text-3xl leading-[1.04] tracking-[-.055em] sm:text-4xl">
+          <Link className="transition-colors hover:text-[#D5C3AD]" href={`/podcasts/${episode.slug}`}>{episode.title}</Link>
+        </h3>
         {episode.guest ? <p className="mt-3 text-sm font-medium text-[#E1D9CE]">With {episode.guest}</p> : null}
         <p className="mt-5 text-sm leading-6 text-[#C8C2B9]">{episode.summary}</p>
-        <span className="mt-8 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.15em] text-[#D5C3AD]">Listen to the conversation <ArrowUpRight /></span>
+        <Link href={`/podcasts/${episode.slug}`} className="mt-8 inline-flex w-fit items-center gap-2 text-[10px] font-semibold uppercase tracking-[.15em] text-[#D5C3AD] transition-colors hover:text-white">
+          Episode details <ArrowUpRight />
+        </Link>
       </div>
-    </Link>
+    </article>
   );
 }
 

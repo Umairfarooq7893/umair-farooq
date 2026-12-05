@@ -1,34 +1,30 @@
 import { PodcastLibrary } from "@/components/podcast-library";
 import { pageMetadata } from "@/lib/seo";
-import { createClient } from "@/lib/supabase/server";
-import { connection } from "next/server";
 import type { Podcast } from "@/lib/content";
 
 export const metadata = pageMetadata("Podcasts", "Explore podcasts and conversations from Umair Farooq.", "/podcasts");
 
-function formatPublishedDate(value: string) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Recently published";
-  return new Intl.DateTimeFormat("en", { dateStyle: "long" }).format(date);
-}
+const sampleEpisodes: Podcast[] = [
+  {
+    slug: "sample-episode-1",
+    title: "Sample Episode 1",
+    summary: "A placeholder episode entry showing how guest conversations and their key ideas will appear in the library.",
+    category: "Education & Career",
+    guest: "John Doe",
+    youtubeVideoId: "dQw4w9WgXcQ",
+    featured: true,
+  },
+  {
+    slug: "sample-episode-2",
+    title: "Sample Episode 2",
+    summary: "A sample description for an upcoming conversation, ready to be replaced with episode details.",
+    category: "Technology & Innovation",
+    guest: "Jane Smith",
+    youtubeVideoId: "9bZkp7q19f0",
+  },
+];
 
-export default async function PodcastsPage() {
-  await connection();
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("podcasts")
-    .select("id, title, description, created_at")
-    .eq("published", true)
-    .order("created_at", { ascending: false });
-
-  const podcasts: Podcast[] = (data ?? []).map((podcast, index) => ({
-    slug: podcast.id,
-    title: podcast.title,
-    summary: podcast.description,
-    publishedAt: formatPublishedDate(podcast.created_at),
-    featured: index === 0,
-  }));
-
+export default function PodcastsPage() {
   return (
     <main className="page-main">
       <div className="page-shell">
@@ -47,13 +43,7 @@ export default async function PodcastsPage() {
           </div>
         </header>
         <div className="mt-14 sm:mt-16 lg:mt-20">
-          {error ? (
-            <p className="border-y border-[#D8D0C4] py-8 text-sm leading-7 text-[#6D685F]" role="alert">
-              Podcasts could not be loaded right now. Please try again later.
-            </p>
-          ) : (
-            <PodcastLibrary podcasts={podcasts} />
-          )}
+          <PodcastLibrary podcasts={sampleEpisodes} />
         </div>
       </div>
     </main>
