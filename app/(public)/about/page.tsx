@@ -182,7 +182,7 @@ export default function AboutPage() {
                     <span className="text-[10px] font-semibold uppercase tracking-[.18em] text-white/80">Reel / {highlight.number}</span>
                     <span>
                       <span className="mb-3 block h-px w-10 bg-white/70" />
-                      <span className="block max-w-[12ch] font-serif text-3xl leading-tight tracking-[-.04em]">{highlight.title}</span>
+                      <span className="block max-w-[12ch] font-serif text-3xl leading-tight tracking-[-.04em] text-[#F6F5F0]">{highlight.title}</span>
                       <span className="mt-4 block text-[10px] font-semibold uppercase tracking-[.16em] text-white/75">View on Instagram</span>
                     </span>
                   </span>
