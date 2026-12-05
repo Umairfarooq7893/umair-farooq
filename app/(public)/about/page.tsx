@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { InstagramHighlights } from "@/components/instagram-highlights";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("About", "About Umair Farooq and the conversations, ideas, and writing collected here.");
@@ -111,6 +112,8 @@ export default function AboutPage() {
               </div>
             </section>
           </div>
+
+          <InstagramHighlights />
 
           <section aria-labelledby="connect-title" className="mt-12 flex flex-col gap-6 border-t border-[#D5C3AD] py-10 sm:mt-16 sm:flex-row sm:items-end sm:justify-between sm:py-14">
             <div className="max-w-2xl">
