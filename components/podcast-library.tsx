@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { podcastCategories, type Podcast } from "@/lib/content";
-import { PodcastEpisodeVideo } from "@/components/podcast-episode-video";
 
 type PodcastLibraryProps = { podcasts: Podcast[] };
 
@@ -35,14 +34,42 @@ function EpisodeThumbnail({ episode, className = "" }: { episode: Podcast; class
   );
 }
 
+function EpisodeVideoThumbnail({ episode, sizes }: { episode: Podcast; sizes: string }) {
+  if (!episode.youtubeVideoId) return <EpisodeThumbnail episode={episode} />;
+
+  const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(episode.youtubeVideoId)}`;
+
+  return (
+    <div>
+      <Link
+        href={`/podcasts/${episode.slug}`}
+        aria-label={`View episode: ${episode.title}`}
+        className="group relative block aspect-video overflow-hidden bg-[#1E1D1B]"
+      >
+        <Image
+          src={`https://img.youtube.com/vi/${encodeURIComponent(episode.youtubeVideoId)}/hqdefault.jpg`}
+          alt=""
+          fill
+          sizes={sizes}
+          className="object-cover transition-[filter] duration-300 group-hover:brightness-90 motion-reduce:transition-none"
+        />
+      </Link>
+      <a
+        className="mt-4 inline-flex min-h-11 items-center gap-3 rounded-full bg-[#80674F] px-5 py-3 text-xs font-semibold uppercase tracking-[.12em] text-[#F6F5F0] transition-colors hover:bg-[#1E1D1B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8E7457] motion-reduce:transition-none"
+        href={watchUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Watch on YouTube <ArrowUpRight />
+      </a>
+    </div>
+  );
+}
+
 function PodcastCard({ episode }: { episode: Podcast }) {
   return (
     <article className="group flex h-full flex-col">
-      {episode.youtubeVideoId ? (
-        <PodcastEpisodeVideo videoId={episode.youtubeVideoId} title={episode.title} />
-      ) : (
-        <EpisodeThumbnail episode={episode} />
-      )}
+      <EpisodeVideoThumbnail episode={episode} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw" />
       <div className="flex flex-1 flex-col border-b border-[#D8D0C4] px-1 pb-6 pt-5 transition-colors group-hover:border-[#B89B7A] motion-reduce:transition-none">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {episode.category ? <span className="inline-flex w-fit rounded-full border border-[#C9B594] bg-[#EAE1D4] px-3 py-1 text-[10px] font-semibold uppercase tracking-[.12em] text-[#463626]">{episode.category}</span> : null}
@@ -64,11 +91,7 @@ function FeaturedPodcast({ episode }: { episode: Podcast }) {
   return (
     <article className="grid overflow-hidden bg-[#1E1D1B] lg:grid-cols-12">
       <div className="p-4 sm:p-6 lg:col-span-7">
-        {episode.youtubeVideoId ? (
-          <PodcastEpisodeVideo videoId={episode.youtubeVideoId} title={episode.title} />
-        ) : (
-          <EpisodeThumbnail episode={episode} />
-        )}
+        <EpisodeVideoThumbnail episode={episode} sizes="(max-width: 767px) 100vw, 60vw" />
       </div>
       <div className="flex flex-col justify-center px-6 pb-8 text-[#F6F5F0] sm:px-9 sm:pb-10 lg:col-span-5 lg:px-10 lg:py-12">
         <p className="text-[10px] font-semibold uppercase tracking-[.15em] text-[#D5C3AD]">Featured conversation{episode.category ? <> <span aria-hidden="true" className="px-1 text-[#B89B7A]">/</span> {episode.category}</> : null}</p>
