@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import {
   FaGraduationCap,
   FaGlobe,
@@ -16,11 +15,11 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata("About", "Discover why Umair Farooq built a platform for meaningful stories, ideas, and conversations.", "/about");
 
 const focusAreas = [
-  { name: "Leadership", icon: FaUserTie },
-  { name: "Technology", icon: FaMicrochip },
-  { name: "Society", icon: FaGlobe },
-  { name: "Education", icon: FaGraduationCap },
-  { name: "Entrepreneurship", icon: FaRocket },
+  { name: "Leadership", icon: FaUserTie, className: "border-[#EBC7D1] bg-[#F9E4EA] text-[#803248]" },
+  { name: "Technology", icon: FaMicrochip, className: "border-[#BDD7F4] bg-[#E3F0FF] text-[#1E4F91]" },
+  { name: "Society", icon: FaGlobe, className: "border-[#B8DEC8] bg-[#E2F3E8] text-[#286344]" },
+  { name: "Education", icon: FaGraduationCap, className: "border-[#D5C4EF] bg-[#F0E8FC] text-[#5E3B91]" },
+  { name: "Entrepreneurship", icon: FaRocket, className: "border-[#F0CF9F] bg-[#FFF0D8] text-[#8D4F13]" },
 ];
 
 const socialLinks = [
@@ -55,7 +54,18 @@ export default function AboutPage() {
     <main className="page-main">
       <div className="page-shell">
         <section aria-labelledby="about-title" className="grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-20">
-          <figure className="relative mx-auto aspect-[3/4] w-full max-w-[620px] overflow-hidden rounded-2xl border border-[#B89B7A]/50 bg-[#D5C3AD] p-2 shadow-[0_24px_60px_rgba(54,43,32,0.12)] lg:mx-0">
+          <div className="flex flex-col justify-center py-4 lg:py-10">
+            <p className="eyebrow mb-6 text-[#80674F]">About Umair <span className="px-2">/</span> Stories &amp; ideas</p>
+            <h1 id="about-title" className="max-w-[10ch] font-serif text-[clamp(3.5rem,6.8vw,7rem)] leading-[.92] tracking-[-.07em] text-[#1E1D1B]">
+              Curiosity is where it begins.
+            </h1>
+            <p className="mt-7 max-w-xl text-base leading-7 text-[#5D5851] sm:text-lg sm:leading-8">
+              I’m Umair Farooq — a host, writer, and curious mind driven by a deep interest in people, ideas, and the stories that shape our world.
+            </p>
+            <p className="mt-8 font-serif text-lg italic text-[#80674F]">Host <span className="px-2 text-[#B89B7A]">/</span> Writer <span className="px-2 text-[#B89B7A]">/</span> Curious mind</p>
+          </div>
+
+          <figure className="relative mx-auto aspect-[3/4] w-full max-w-[620px] overflow-hidden rounded-2xl border border-[#B89B7A]/50 bg-[#D5C3AD] p-2 shadow-[0_24px_60px_rgba(54,43,32,0.12)] lg:mx-0 lg:justify-self-end">
             <div className="relative h-full w-full overflow-hidden rounded-xl bg-[#D5C3AD]">
               <Image
                 src="/mypotrait2.jpg.jpeg"
@@ -67,17 +77,6 @@ export default function AboutPage() {
               />
             </div>
           </figure>
-
-          <div className="flex flex-col justify-center py-4 lg:py-10">
-            <p className="eyebrow mb-6 text-[#80674F]">About Umair <span className="px-2">/</span> Stories &amp; ideas</p>
-            <h1 id="about-title" className="max-w-[10ch] font-serif text-[clamp(3.5rem,6.8vw,7rem)] leading-[.92] tracking-[-.07em] text-[#1E1D1B]">
-              Curiosity is where it begins.
-            </h1>
-            <p className="mt-7 max-w-xl text-base leading-7 text-[#5D5851] sm:text-lg sm:leading-8">
-              I’m Umair Farooq — a host, writer, and curious mind driven by a deep interest in people, ideas, and the stories that shape our world.
-            </p>
-            <p className="mt-8 font-serif text-lg italic text-[#80674F]">Host <span className="px-2 text-[#B89B7A]">/</span> Writer <span className="px-2 text-[#B89B7A]">/</span> Curious mind</p>
-          </div>
         </section>
 
         <section aria-labelledby="focus-title" className="mt-24 rounded-3xl border border-[#D5C3AD]/80 bg-[#EEEAE1] p-6 sm:mt-32 sm:p-10 lg:mt-40 lg:p-12">
@@ -93,9 +92,9 @@ export default function AboutPage() {
               const Icon = area.icon;
 
               return (
-                <li key={area.name} className="flex min-h-16 items-center gap-3 rounded-full border border-[#D5C3AD]/75 bg-[#F8F6F1] px-4 py-3">
-                  <Icon aria-hidden="true" className="size-5 shrink-0 text-[#80674F]" />
-                  <span className="text-sm font-medium text-[#302D29]">{area.name}</span>
+                <li key={area.name} className={`flex min-h-16 items-center gap-3 rounded-full border px-4 py-3 ${area.className}`}>
+                  <Icon aria-hidden="true" className="size-5 shrink-0" />
+                  <span className="text-sm font-medium">{area.name}</span>
                 </li>
               );
             })}
@@ -116,7 +115,7 @@ export default function AboutPage() {
           </blockquote>
         </section>
 
-        <section aria-labelledby="mission-title" className="mt-24 grid gap-8 rounded-3xl bg-[#1E1D1B] px-6 py-10 sm:mt-32 sm:px-10 sm:py-14 lg:mt-40 lg:grid-cols-[.55fr_1.45fr] lg:gap-16 lg:px-16 lg:py-20">
+        <section aria-labelledby="mission-title" className="mt-24 grid gap-8 rounded-3xl bg-[#172A46] px-6 py-10 sm:mt-32 sm:px-10 sm:py-14 lg:mt-40 lg:grid-cols-[.55fr_1.45fr] lg:gap-16 lg:px-16 lg:py-20">
           <div>
             <p className="eyebrow text-[#D5C3AD]">02 <span className="px-2">/</span> The mission</p>
             <h2 id="mission-title" className="mt-4 font-serif text-4xl tracking-[-.05em] text-[#F6F5F0] sm:text-5xl">Meaningful voices, closer to people.</h2>
@@ -144,12 +143,6 @@ export default function AboutPage() {
             <p className="mt-6 text-base leading-7 text-[#5D5851] sm:text-lg sm:leading-8">
               I&apos;m still learning, building, and figuring things out along the way. But the purpose remains simple: to give meaningful stories a voice and meaningful ideas a place to grow.
             </p>
-            <Link
-              href="/contact"
-              className="mt-8 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#80674F] px-6 py-3 text-sm font-medium text-[#F6F5F0] transition-colors hover:bg-[#1E1D1B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F] motion-reduce:transition-none"
-            >
-              Collaborate with me <ArrowUpRight />
-            </Link>
           </div>
         </section>
 
