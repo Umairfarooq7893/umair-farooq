@@ -1,28 +1,8 @@
 import { PodcastLibrary } from "@/components/podcast-library";
+import { podcasts } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
-import type { Podcast } from "@/lib/content";
 
 export const metadata = pageMetadata("Podcasts", "Explore podcasts and conversations from Umair Farooq.", "/podcasts");
-
-const sampleEpisodes: Podcast[] = [
-  {
-    slug: "sample-episode-1",
-    title: "Sample Episode 1",
-    summary: "A placeholder episode entry showing how guest conversations and their key ideas will appear in the library.",
-    category: "Education & Career",
-    guest: "John Doe",
-    youtubeVideoId: "dQw4w9WgXcQ",
-    featured: true,
-  },
-  {
-    slug: "sample-episode-2",
-    title: "Sample Episode 2",
-    summary: "A sample description for an upcoming conversation, ready to be replaced with episode details.",
-    category: "Technology & Innovation",
-    guest: "Jane Smith",
-    youtubeVideoId: "9bZkp7q19f0",
-  },
-];
 
 export default function PodcastsPage() {
   return (
@@ -43,7 +23,7 @@ export default function PodcastsPage() {
           </div>
         </header>
         <div className="mt-14 sm:mt-16 lg:mt-20">
-          <PodcastLibrary podcasts={sampleEpisodes} />
+          <PodcastLibrary podcasts={podcasts} />
         </div>
       </div>
     </main>

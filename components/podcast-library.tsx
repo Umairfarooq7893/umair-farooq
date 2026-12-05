@@ -50,6 +50,7 @@ function PodcastCard({ episode }: { episode: Podcast }) {
         </div>
         <h3 className="mt-4 font-serif text-[1.65rem] leading-[1.1] tracking-[-.045em] text-[#1E1D1B] transition-colors group-hover:text-[#594731] sm:text-3xl motion-reduce:transition-none">{episode.title}</h3>
         {episode.guest ? <p className="mt-2 text-sm font-medium text-[#4F4B45]">With {episode.guest}</p> : null}
+        {episode.guestIntroduction ? <p className="mt-1 text-xs leading-5 text-[#6D685F]">{episode.guestIntroduction}</p> : null}
         <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#6D685F]">{episode.summary}</p>
         <Link href={`/podcasts/${episode.slug}`} className="text-link mt-5 inline-flex w-fit items-center gap-2">
           Episode details <ArrowUpRight />
@@ -75,6 +76,7 @@ function FeaturedPodcast({ episode }: { episode: Podcast }) {
           <Link className="transition-colors hover:text-[#D5C3AD]" href={`/podcasts/${episode.slug}`}>{episode.title}</Link>
         </h3>
         {episode.guest ? <p className="mt-3 text-sm font-medium text-[#E1D9CE]">With {episode.guest}</p> : null}
+        {episode.guestIntroduction ? <p className="mt-1 text-xs leading-5 text-[#C8C2B9]">{episode.guestIntroduction}</p> : null}
         <p className="mt-5 text-sm leading-6 text-[#C8C2B9]">{episode.summary}</p>
         <Link href={`/podcasts/${episode.slug}`} className="mt-8 inline-flex w-fit items-center gap-2 text-[10px] font-semibold uppercase tracking-[.15em] text-[#D5C3AD] transition-colors hover:text-white">
           Episode details <ArrowUpRight />
