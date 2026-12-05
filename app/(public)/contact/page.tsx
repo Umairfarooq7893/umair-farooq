@@ -47,13 +47,13 @@ export default function ContactPage() {
                 return (
                   <li key={channel.name} className="grid grid-cols-[2.5rem_1fr] gap-3 py-5 sm:grid-cols-[3rem_1fr] sm:gap-4">
                     <span aria-hidden="true" className="pt-1 font-serif text-lg text-[#B89B7A]">{channel.marker}</span>
-                    <div>
-                      <h3 className="inline-flex items-center gap-2 font-serif text-xl tracking-[-.025em] text-[#1E1D1B]">
-                        <Icon aria-hidden="true" className="size-4 shrink-0 text-[#80674F]" focusable="false" />
+                    <div className="min-w-0">
+                      <h3 className="flex items-center gap-4 font-serif text-xl tracking-[-.025em] text-[#1E1D1B]">
+                        <Icon aria-hidden="true" className="size-4 shrink-0 text-[#b89c7a]" focusable="false" />
                         {channel.name}
                       </h3>
                       <a
-                        className="mt-1 inline-block break-all text-sm leading-6 text-[#777067] underline decoration-[#B89B7A] underline-offset-4 transition-colors hover:text-[#80674F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80674F]"
+                        className="mt-1 block w-full break-all text-sm leading-6 text-[#777067] underline decoration-[#B89B7A] underline-offset-4 transition-colors hover:text-[#80674F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80674F]"
                         href={channel.href}
                         target={channel.external ? "_blank" : undefined}
                         rel={channel.external ? "noopener noreferrer" : undefined}
