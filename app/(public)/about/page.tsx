@@ -14,6 +14,8 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("About", "Discover why Umair Farooq built a platform for meaningful stories, ideas, and conversations.", "/about");
 
+const instagramProfileUrl = "https://www.instagram.com/mir_umair_farooq/";
+
 const focusAreas = [
   { name: "Leadership", icon: FaUserTie, className: "border-[#EBC7D1] bg-[#F9E4EA] text-[#803248]", labelClass: "font-semibold tracking-tight" },
   { name: "Technology", icon: FaMicrochip, className: "border-[#BDD7F4] bg-[#E3F0FF] text-[#1E4F91]", labelClass: "font-bold uppercase tracking-[.08em]" },
@@ -22,11 +24,18 @@ const focusAreas = [
   { name: "Entrepreneurship", icon: FaRocket, className: "border-[#F0CF9F] bg-[#FFF0D8] text-[#8D4F13]", labelClass: "font-extrabold tracking-tight" },
 ];
 
+const instagramHighlights = [
+  { number: "01", title: "A moment from the mic", gradient: "from-[#172A46] via-[#37576D] to-[#B89B7A]" },
+  { number: "02", title: "Ideas in motion", gradient: "from-[#5B3246] via-[#A45A70] to-[#E3A978]" },
+  { number: "03", title: "Stories worth sharing", gradient: "from-[#164A3A] via-[#478069] to-[#C7B197]" },
+  { number: "04", title: "Behind the conversation", gradient: "from-[#38304A] via-[#645783] to-[#CE9D70]" },
+];
+
 const socialLinks = [
   {
     name: "Instagram",
     detail: "@mir_umair_farooq",
-    href: "https://www.instagram.com/mir_umair_farooq/",
+    href: instagramProfileUrl,
     icon: FaInstagram,
     iconColor: "#FFFFFF",
     iconBackground: "linear-gradient(45deg, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%)",
@@ -144,6 +153,43 @@ export default function AboutPage() {
               I&apos;m still learning, building, and figuring things out along the way. But the purpose remains simple: to give meaningful stories a voice and meaningful ideas a place to grow.
             </p>
           </div>
+        </section>
+
+        <section aria-labelledby="instagram-highlights-title" className="mt-24 sm:mt-32 lg:mt-40">
+          <div className="mb-8 flex flex-col gap-3 border-b border-[#D5C3AD] pb-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="eyebrow text-[#80674F]">A little more in motion</p>
+              <h2 id="instagram-highlights-title" className="mt-3 font-serif text-3xl tracking-[-.045em] text-[#1E1D1B] sm:text-4xl">Instagram highlights</h2>
+            </div>
+            <p className="max-w-sm text-sm leading-6 text-[#6D685F] sm:text-right">Reel preview placeholders for now. Each card opens Instagram until you add its Reel link.</p>
+          </div>
+          <ul aria-label="Instagram Reel highlights" className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-5">
+            {instagramHighlights.map((highlight) => (
+              <li key={highlight.number} className="w-[min(76vw,260px)] shrink-0 snap-start">
+                <a
+                  aria-label={`Open Instagram for ${highlight.title}`}
+                  className={`group relative block aspect-[9/16] overflow-hidden rounded-2xl bg-gradient-to-br ${highlight.gradient} p-6 text-[#F6F5F0] shadow-[0_18px_45px_rgba(54,43,32,0.14)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_24px_55px_rgba(54,43,32,0.22)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F] motion-reduce:transition-none`}
+                  href={instagramProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span aria-hidden="true" className="absolute -right-10 -top-10 size-48 rounded-full bg-white/10 blur-2xl transition-transform duration-500 group-hover:scale-125 motion-reduce:transition-none" />
+                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/5" />
+                  <span className="absolute right-5 top-5 flex size-11 items-center justify-center rounded-full bg-white/15 text-white opacity-100 backdrop-blur-sm transition-opacity md:opacity-0 md:group-hover:opacity-100">
+                    <FaInstagram aria-hidden="true" className="size-5" />
+                  </span>
+                  <span className="relative flex h-full flex-col justify-between">
+                    <span className="text-[10px] font-semibold uppercase tracking-[.18em] text-white/80">Reel / {highlight.number}</span>
+                    <span>
+                      <span className="mb-3 block h-px w-10 bg-white/70" />
+                      <span className="block max-w-[12ch] font-serif text-3xl leading-tight tracking-[-.04em]">{highlight.title}</span>
+                      <span className="mt-4 block text-[10px] font-semibold uppercase tracking-[.16em] text-white/75">View on Instagram</span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section aria-labelledby="social-title" className="mt-24 sm:mt-32 lg:mt-40">
