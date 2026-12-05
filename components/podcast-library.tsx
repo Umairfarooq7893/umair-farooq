@@ -156,7 +156,7 @@ function ArchiveEmptyState({ activeCategory }: { activeCategory: CategoryFilter 
 export function PodcastLibrary({ podcasts }: PodcastLibraryProps) {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("All episodes");
   const featured = podcasts.find((episode) => episode.featured);
-  const showFeatured = activeCategory === "All episodes" || featured?.category === activeCategory;
+  const showFeatured = activeCategory === "All episodes";
   const filteredEpisodes = podcasts.filter((episode) =>
     (activeCategory === "All episodes" || episode.category === activeCategory) &&
     (!showFeatured || episode.slug !== featured?.slug),
