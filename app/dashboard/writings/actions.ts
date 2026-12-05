@@ -1,8 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
+import { requireAdmin } from '@/lib/supabase/admin'
 
 function readText(formData: FormData, name: string) {
   const value = formData.get(name)
@@ -10,15 +9,7 @@ function readText(formData: FormData, name: string) {
 }
 
 export async function createWriting(formData: FormData) {
-  const supabase = await createClient()
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser()
-
-  if (authError || !user) {
-    redirect('/login')
-  }
+  const { supabase } = await requireAdmin()
 
   const title = readText(formData, 'title')
   const content = readText(formData, 'content')

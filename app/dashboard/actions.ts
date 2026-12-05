@@ -1,18 +1,10 @@
 'use server'
 
 import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
+import { requireAdmin } from '@/lib/supabase/admin'
 
 export async function logout() {
-  const supabase = await createClient()
-  const {
-    data: { user },
-    error: userError,
-  } = await supabase.auth.getUser()
-
-  if (userError || !user) {
-    redirect('/login')
-  }
+  const { supabase } = await requireAdmin()
 
   const { error: signOutError } = await supabase.auth.signOut({ scope: 'local' })
 

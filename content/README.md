@@ -1,6 +1,6 @@
-# Writing content
+# Legacy local writing content
 
-Add published writing entries to `writings.json`. Each entry becomes available in the journal archive and at `/writings/<slug>`.
+`writings.json` is retained for components that explicitly import the local content helper. The public homepage, journal archive, and individual writing pages read published rows from Supabase; create and publish those writings from the admin dashboard. Entries added to this JSON file do not appear in those database-backed pages.
 
 Use this shape for each entry:
 
@@ -20,4 +20,4 @@ Use this shape for each entry:
 }
 ```
 
-Set `featured` to `true` for the single piece highlighted at the top of the journal. Use the `tags` field to group subjects such as social impact, philosophy, free will, society, or human emotion. Only add pieces that are ready to publish; entries in this file are public site content. Changes made in code are included on the next development refresh or production build and deployment.
+This shape is for legacy local-content consumers only. `featured` and the other fields do not affect the Supabase-backed public pages.

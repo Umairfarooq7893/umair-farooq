@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import { createClient } from "@/lib/supabase/server";
 import { connection } from "next/server";
+import Link from "next/link";
 
 export const metadata = pageMetadata("Writings & Thoughts", "Essays, reflections, opinions and short thoughts by Umair Farooq.");
 
@@ -61,7 +62,9 @@ export default async function WritingsPage() {
                     </time>
                   </header>
                   <h2 className="mt-6 font-serif text-3xl leading-tight tracking-[-.045em] text-[#1E1D1B] sm:text-4xl">
-                    {writing.title}
+                    <Link className="transition-colors hover:text-[#80674F]" href={`/writings/${writing.id}`}>
+                      {writing.title}
+                    </Link>
                   </h2>
                   <p className="mt-5 whitespace-pre-wrap break-words text-sm leading-7 text-[#514D46] sm:text-base sm:leading-8">
                     {writing.content}

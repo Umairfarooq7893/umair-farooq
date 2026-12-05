@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import { createClient } from "@/lib/supabase/server";
 import { connection } from "next/server";
+import Link from "next/link";
 
 export const metadata = pageMetadata("Podcasts", "Explore podcasts and conversations from Umair Farooq.");
 
@@ -48,7 +49,9 @@ export default async function PodcastsPage() {
                 <div>
                   <p className="eyebrow text-[#80674F]">Podcast conversation</p>
                   <h2 className="mt-3 font-serif text-3xl leading-tight tracking-[-.045em] text-[#1E1D1B] sm:text-4xl">
-                    {podcast.title}
+                    <Link className="transition-colors hover:text-[#80674F]" href={`/podcasts/${podcast.id}`}>
+                      {podcast.title}
+                    </Link>
                   </h2>
                   <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-7 text-[#514D46] sm:text-base sm:leading-8">
                     {podcast.description}

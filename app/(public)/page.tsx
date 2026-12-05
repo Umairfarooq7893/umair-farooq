@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowUpRight } from "@/components/icons";
 import { EmptyState } from "@/components/empty-state";
 import { HeroPortrait } from "@/components/uf-monogram";
-import { podcasts } from "@/lib/content";
-import { writings } from "@/lib/writings";
 import { pageMetadata } from "@/lib/seo";
+import { createClient } from "@/lib/supabase/server";
+import { connection } from "next/server";
 
 export const metadata = pageMetadata("Home", "Thoughtful conversations, podcasts, and perspectives from Umair Farooq.");
 
@@ -33,9 +34,6 @@ const pathways = [
 ];
 
 export default function HomePage() {
-  const selectedPodcasts = podcasts.filter((podcast) => podcast.featured).slice(0, 2);
-  const selectedWritings = writings.filter((writing) => writing.featured).slice(0, 2);
-
   return (
     <main className="min-h-screen overflow-hidden bg-[#F6F5F0] text-[#1E1D1B]">
       <section aria-labelledby="hero-title" className="hero-section mx-auto grid w-full max-w-[1440px] grid-cols-1 px-5 pb-14 sm:px-10 sm:pb-20 lg:min-h-[680px] lg:grid-cols-[minmax(0,1.06fr)_minmax(0,.94fr)] lg:items-center lg:px-16 lg:pb-20">
@@ -87,48 +85,85 @@ export default function HomePage() {
             <h2 id="selected-work-title" className="section-title font-serif">Selected work.</h2>
           </div>
         </div>
+        <Suspense fallback={<p className="text-sm leading-6 text-[#6D685F]">Loading recent work…</p>}>
+          <SelectedWork />
+        </Suspense>
+      </section>
+    </main>
+  );
+}
 
-        <div className="grid gap-10 md:grid-cols-2 md:gap-8">
-          <section aria-labelledby="featured-podcasts-title">
-            <div className="mb-5 flex items-center justify-between border-b border-[#E4DED5] pb-3">
-              <h3 id="featured-podcasts-title" className="font-serif text-2xl tracking-[-.04em]">Podcasts</h3>
-            </div>
-            {selectedPodcasts.length ? (
-              <div className="grid gap-3">
-                {selectedPodcasts.map((podcast) => (
-                  <Link key={podcast.slug} href={`/podcasts/${podcast.slug}`} className="content-card group">
-                    <span className="eyebrow text-[#80674F]">Conversation</span>
-                    <span className="mt-2 flex items-center justify-between gap-4 font-serif text-xl tracking-[-.035em]">{podcast.title}<ArrowUpRight /></span>
-                    <span className="mt-2 block text-sm leading-6 text-[#6D685F]">{podcast.summary}</span>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <EmptyState title="The first conversation is on its way." description="There are no published podcast entries to preview yet. Browse the podcast library for updates." href="/podcasts" linkLabel="Visit podcast library" />
-            )}
-          </section>
+async function SelectedWork() {
+  await connection();
+  const supabase = await createClient();
+  const [podcastsResult, writingsResult] = await Promise.all([
+    supabase
+      .from("podcasts")
+      .select("id, title, description")
+      .eq("published", true)
+      .order("created_at", { ascending: false })
+      .limit(2),
+    supabase
+      .from("writings")
+      .select("id, title, content")
+      .eq("published", true)
+      .order("created_at", { ascending: false })
+      .limit(2),
+  ]);
+  const selectedPodcasts = podcastsResult.data ?? [];
+  const selectedWritings = writingsResult.data ?? [];
 
-          <section aria-labelledby="featured-writings-title">
-            <div className="mb-5 flex items-center justify-between border-b border-[#E4DED5] pb-3">
-              <h3 id="featured-writings-title" className="font-serif text-2xl tracking-[-.04em]">Writings &amp; Thoughts</h3>
-            </div>
-            {selectedWritings.length ? (
-              <div className="grid gap-3">
-                {selectedWritings.map((writing) => (
-                  <Link key={writing.slug} href={`/writings/${writing.slug}`} className="content-card group">
-                    <span className="eyebrow text-[#80674F]">Writing</span>
-                    <span className="mt-2 flex items-center justify-between gap-4 font-serif text-xl tracking-[-.035em]">{writing.title}<ArrowUpRight /></span>
-                    <span className="mt-2 block text-sm leading-6 text-[#6D685F]">{writing.summary}</span>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <EmptyState title="Writing previews will appear here." description="There are no published pieces to feature yet. Visit Writings & Thoughts to see when new work is added." href="/writings" linkLabel="Visit Writings & Thoughts" />
-            )}
-          </section>
+  return (
+    <div className="grid gap-10 md:grid-cols-2 md:gap-8">
+      <section aria-labelledby="featured-podcasts-title">
+        <div className="mb-5 flex items-center justify-between border-b border-[#E4DED5] pb-3">
+          <h3 id="featured-podcasts-title" className="font-serif text-2xl tracking-[-.04em]">Podcasts</h3>
         </div>
+        {podcastsResult.error ? (
+          <p className="text-sm leading-6 text-[#6D685F]" role="alert">
+            Podcasts could not be loaded right now. Please try again later.
+          </p>
+        ) : selectedPodcasts.length ? (
+          <div className="grid gap-3">
+            {selectedPodcasts.map((podcast) => (
+              <Link key={podcast.id} href={`/podcasts/${podcast.id}`} className="content-card group">
+                <span className="eyebrow text-[#80674F]">Conversation</span>
+                <span className="mt-2 flex items-center justify-between gap-4 font-serif text-xl tracking-[-.035em]">{podcast.title}<ArrowUpRight /></span>
+                <span className="mt-2 block text-sm leading-6 text-[#6D685F]">{podcast.description}</span>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <EmptyState title="The first conversation is on its way." description="There are no published podcast entries to preview yet. Browse the podcast library for updates." href="/podcasts" linkLabel="Visit podcast library" />
+        )}
       </section>
 
-    </main>
+      <section aria-labelledby="featured-writings-title">
+        <div className="mb-5 flex items-center justify-between border-b border-[#E4DED5] pb-3">
+          <h3 id="featured-writings-title" className="font-serif text-2xl tracking-[-.04em]">Writings &amp; Thoughts</h3>
+        </div>
+        {writingsResult.error ? (
+          <p className="text-sm leading-6 text-[#6D685F]" role="alert">
+            Writings could not be loaded right now. Please try again later.
+          </p>
+        ) : selectedWritings.length ? (
+          <div className="grid gap-3">
+            {selectedWritings.map((writing) => (
+              <Link key={writing.id} href={`/writings/${writing.id}`} className="content-card group">
+                <span className="eyebrow text-[#80674F]">Writing</span>
+                <span className="mt-2 flex items-center justify-between gap-4 font-serif text-xl tracking-[-.035em]">{writing.title}<ArrowUpRight /></span>
+                <span className="mt-2 block text-sm leading-6 text-[#6D685F]">
+                  {writing.content.length > 180
+                    ? `${writing.content.slice(0, 180)}…`
+                    : writing.content}
+                </span>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <EmptyState title="Writing previews will appear here." description="There are no published pieces to feature yet. Visit Writings & Thoughts to see when new work is added." href="/writings" linkLabel="Visit Writings & Thoughts" />
+        )}
+      </section>
+    </div>
   );
 }

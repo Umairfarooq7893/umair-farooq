@@ -1,7 +1,6 @@
 import Link from 'next/link'
-import { redirect } from 'next/navigation'
 import { connection } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { requireAdmin } from '@/lib/supabase/admin'
 import { logout } from './actions'
 
 function formatLabel(value: string | null | undefined) {
@@ -40,15 +39,7 @@ function EmptyState({ children }: { children: string }) {
 export default async function DashboardPage() {
   await connection()
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser()
-
-  if (authError || !user) {
-    redirect('/login')
-  }
+  const { supabase, user } = await requireAdmin()
 
   const [bookingsResult, enquiriesResult] = await Promise.all([
     supabase
