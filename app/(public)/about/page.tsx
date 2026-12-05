@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("About", "About Umair Farooq and the conversations, ideas, and writing collected here.", "/about");
 
@@ -19,15 +19,15 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <figure className="relative mx-auto mt-2 aspect-[.88] w-full max-w-[560px] overflow-hidden rounded-t-[48%] rounded-b-[1.5rem] border border-[#B89B7A]/50 bg-[#D5C3AD] p-2 shadow-[0_24px_60px_rgba(54,43,32,0.12)] lg:mt-0 lg:justify-self-end">
-            <div className="relative h-full w-full overflow-hidden rounded-t-[48%] rounded-b-[1rem] bg-[#D5C3AD]">
+          <figure className="relative mx-auto mt-2 aspect-[3/4] w-full max-w-[560px] overflow-hidden rounded-2xl border border-[#B89B7A]/50 bg-[#D5C3AD] p-2 shadow-[0_24px_60px_rgba(54,43,32,0.12)] lg:mt-0 lg:justify-self-end">
+            <div className="relative h-full w-full overflow-hidden rounded-xl bg-[#D5C3AD]">
               <Image
-                src="/20261011_174517.jpg.jpeg"
+                src="/mypotrait2.jpg.jpeg"
                 alt="Umair Farooq seated at his desk"
                 fill
                 sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1023px) calc(100vw - 5rem), (max-width: 1439px) 45vw, 560px"
                 preload
-                className="object-cover object-[center_58%]"
+                className="object-contain object-top"
               />
             </div>
           </figure>

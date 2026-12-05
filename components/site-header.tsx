@@ -8,6 +8,7 @@ const navigation = [
   { label: "Podcasts", href: "/podcasts", path: "/podcasts" },
   { label: "Writings & Thoughts", href: "/writings", path: "/writings" },
   { label: "About", href: "/about", path: "/about" },
+  { label: "Contact", href: "/contact", path: "/contact" },
 ];
 
 export function SiteHeader() {
@@ -26,7 +27,7 @@ export function SiteHeader() {
     <header className="site-header w-full px-5 py-3 sm:px-8 lg:px-12">
       <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3">
         <Link href="/" aria-label="Umair Farooq, home" className="brand-mark font-serif">
-          umair<span aria-hidden="true">.</span>
+          Umair Farooq
         </Link>
 
         <button
@@ -51,7 +52,7 @@ export function SiteHeader() {
               <Link
                 key={item.label}
                 href={item.href}
-                aria-current={isActive ? "location" : undefined}
+                aria-current={isActive ? "page" : undefined}
                 className="nav-link rounded-full px-3 py-2.5 md:px-3 md:py-2"
                 onClick={() => setMenuOpen(false)}
               >

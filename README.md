@@ -38,3 +38,11 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Supabase admin setup
+
+Configure `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `ADMIN_EMAIL` in the local and deployment environments. Apply the migrations in `supabase/migrations/` to the Supabase project.
+
+The admin account must have `app_metadata.role` set to `admin` using a trusted Supabase admin interface or server-side Admin API. Do not set this claim from client-controlled user metadata. The account email must also match `ADMIN_EMAIL`. After changing app metadata, sign out and back in so the session JWT contains the updated claim.
+
+The public booking and contact forms are limited to their form columns by column-level `INSERT` grants, with RLS checks for required fields and allowed form choices.

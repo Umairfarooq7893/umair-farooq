@@ -1,9 +1,34 @@
 import { PodcastLibrary } from "@/components/podcast-library";
 import { pageMetadata } from "@/lib/seo";
+import { createClient } from "@/lib/supabase/server";
+import { connection } from "next/server";
+import type { Podcast } from "@/lib/content";
 
 export const metadata = pageMetadata("Podcasts", "Explore podcasts and conversations from Umair Farooq.", "/podcasts");
 
-export default function PodcastsPage() {
+function formatPublishedDate(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Recently published";
+  return new Intl.DateTimeFormat("en", { dateStyle: "long" }).format(date);
+}
+
+export default async function PodcastsPage() {
+  await connection();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("podcasts")
+    .select("id, title, description, created_at")
+    .eq("published", true)
+    .order("created_at", { ascending: false });
+
+  const podcasts: Podcast[] = (data ?? []).map((podcast, index) => ({
+    slug: podcast.id,
+    title: podcast.title,
+    summary: podcast.description,
+    publishedAt: formatPublishedDate(podcast.created_at),
+    featured: index === 0,
+  }));
+
   return (
     <main className="page-main">
       <div className="page-shell">
@@ -22,7 +47,13 @@ export default function PodcastsPage() {
           </div>
         </header>
         <div className="mt-14 sm:mt-16 lg:mt-20">
-          <PodcastLibrary />
+          {error ? (
+            <p className="border-y border-[#D8D0C4] py-8 text-sm leading-7 text-[#6D685F]" role="alert">
+              Podcasts could not be loaded right now. Please try again later.
+            </p>
+          ) : (
+            <PodcastLibrary podcasts={podcasts} />
+          )}
         </div>
       </div>
     </main>
