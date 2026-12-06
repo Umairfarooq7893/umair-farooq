@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
 export type InstagramReel = {
@@ -7,6 +8,7 @@ export type InstagramReel = {
   title: string
   url: string
   shortcode: string
+  thumbnailUrl: string
 }
 
 export function InstagramReelGallery({
@@ -42,36 +44,27 @@ export function InstagramReelGallery({
             Instagram Reels could not be loaded right now. Please try again later.
           </li>
         ) : reels.length ? (
-          reels.map((reel, index) => (
+          reels.map((reel) => (
             <li key={reel.id} className="w-[min(76vw,260px)] shrink-0 snap-start">
               <button
                 type="button"
                 onClick={() => setSelectedReel(reel)}
-                aria-label={`Play ${reel.title}`}
-                className="group relative block w-full overflow-hidden rounded-2xl border border-[#D5C3AD]/70 bg-[#1E1D1B] text-left shadow-[0_18px_45px_rgba(54,43,32,0.14)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F]"
+                aria-label={`Play Instagram Reel: ${reel.title}`}
+                className="group relative block w-full overflow-hidden rounded-2xl border border-[#D5C3AD]/70 shadow-[0_18px_45px_rgba(54,43,32,0.14)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F]"
               >
-                <span className="relative block aspect-[9/16] overflow-hidden bg-[radial-gradient(ellipse_at_75%_15%,rgba(184,155,122,.8),transparent_35%),linear-gradient(155deg,#80674F_0%,#493A2D_48%,#1E1D1B_100%)]">
-                  <span aria-hidden="true" className="absolute -right-10 top-12 size-52 rounded-full border border-white/15" />
-                  <span aria-hidden="true" className="absolute -right-2 top-20 size-36 rounded-full border border-white/20" />
-                  <span aria-hidden="true" className="absolute -right-2 top-28 size-20 rounded-full border border-white/25" />
-                  <span className="absolute inset-x-5 bottom-6">
-                    <span className="block text-[10px] font-semibold uppercase tracking-[.18em] text-[#E8D5BD]">
-                      Instagram Reel <span aria-hidden="true">/ {String(index + 1).padStart(2, '0')}</span>
-                    </span>
-                    <span className="mt-3 block font-serif text-2xl leading-tight tracking-[-.04em] text-white">
-                      {reel.title}
-                    </span>
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/20 group-focus-visible:bg-black/20 motion-reduce:transition-none"
+                <span className="relative block aspect-[9/16] overflow-hidden">
+                  <Image
+                    src={reel.thumbnailUrl}
+                    alt=""
+                    fill
+                    sizes="(max-width: 639px) 76vw, 260px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.035] group-focus-visible:scale-[1.035] motion-reduce:transition-none"
                   />
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 grid place-items-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
-                  >
-                    <span className="grid size-12 place-items-center rounded-full border border-white/80 bg-black/55 pl-1 text-xl text-white shadow-lg">
-                      ▶
+                  <span className="absolute inset-0 grid place-items-center">
+                    <span className="grid size-14 place-items-center rounded-full border border-white/75 bg-black/45 text-white shadow-lg backdrop-blur-sm transition-colors group-hover:bg-black/60">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-0.5 size-6 fill-current">
+                        <path d="M8.25 5.76c0-.76.83-1.23 1.49-.84l10.03 6.03a1.22 1.22 0 0 1 0 2.1L9.74 19.08a.97.97 0 0 1-1.49-.83V5.76Z" />
+                      </svg>
                     </span>
                   </span>
                 </span>
@@ -86,20 +79,7 @@ export function InstagramReelGallery({
               </a>
             </li>
           ))
-        ) : (
-          <li className="w-[min(76vw,260px)] shrink-0 snap-start">
-            <div className="relative grid aspect-[9/16] place-items-end overflow-hidden rounded-2xl border border-[#D5C3AD]/70 bg-[radial-gradient(ellipse_at_75%_15%,rgba(184,155,122,.8),transparent_35%),linear-gradient(155deg,#80674F_0%,#493A2D_48%,#1E1D1B_100%)] p-6 shadow-[0_18px_45px_rgba(54,43,32,0.14)]">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[.18em] text-[#E8D5BD]">
-                  Instagram Reels
-                </p>
-                <p className="mt-3 font-serif text-2xl leading-tight tracking-[-.04em] text-white">
-                  New highlights are on their way.
-                </p>
-              </div>
-            </div>
-          </li>
-        )}
+        ) : null}
       </ul>
 
       <dialog
