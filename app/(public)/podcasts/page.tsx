@@ -1,10 +1,25 @@
 import { PodcastLibrary } from "@/components/podcast-library";
 import { podcasts } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
+import { createClient } from "@/lib/supabase/server";
+import { connection } from "next/server";
+import { toPublishedPodcast } from "@/lib/podcasts";
 
 export const metadata = pageMetadata("Podcasts", "Explore podcasts and conversations from Umair Farooq.", "/podcasts");
 
-export default function PodcastsPage() {
+export default async function PodcastsPage() {
+  await connection();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("podcasts")
+    .select("id, title, description, youtube_url, category, created_at")
+    .eq("published", true)
+    .order("created_at", { ascending: false });
+
+  const publishedPodcasts = (data ?? [])
+    .map((podcast) => toPublishedPodcast(podcast))
+    .filter((podcast) => podcast !== null);
+
   return (
     <main className="page-main">
       <div className="page-shell">
@@ -23,7 +38,12 @@ export default function PodcastsPage() {
           </div>
         </header>
         <div className="mt-14 sm:mt-16 lg:mt-20">
-          <PodcastLibrary podcasts={podcasts} />
+          {error ? (
+            <p className="mb-8 border-y border-[#D5C3AD] py-5 text-sm leading-7 text-[#6D685F]" role="alert">
+              New podcasts could not be loaded right now. Please try again later.
+            </p>
+          ) : null}
+          <PodcastLibrary podcasts={[...publishedPodcasts, ...podcasts]} />
         </div>
       </div>
     </main>

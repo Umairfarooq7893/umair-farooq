@@ -9,7 +9,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
   const supabase = await createClient();
   const [podcastsResult, writingsResult] = await Promise.all([
-    supabase.from("podcasts").select("id, created_at").eq("published", true),
+    supabase
+      .from("podcasts")
+      .select("id, created_at")
+      .eq("published", true)
+      .not("youtube_url", "is", null)
+      .not("category", "is", null),
     supabase.from("writings").select("id, created_at").eq("published", true),
   ]);
 
