@@ -1,8 +1,10 @@
+import { metric } from "@vercel/functions";
 import { WritingLibrary } from "@/components/writing-library";
 import { pageMetadata } from "@/lib/seo";
 import { createClient } from "@/lib/supabase/server";
 import { connection } from "next/server";
 import type { Writing } from "@/lib/writings";
+import { isWritingCategory } from "@/lib/writing-categories";
 
 export const metadata = pageMetadata("Writings & Thoughts", "Essays, reflections, opinions and short thoughts by Umair Farooq.", "/writings");
 
@@ -12,14 +14,30 @@ function formatPublishedDate(value: string) {
   return new Intl.DateTimeFormat("en", { dateStyle: "long" }).format(date);
 }
 
-export default async function WritingsPage() {
+async function loadPublishedWritings() {
   await connection();
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("writings")
-    .select("id, title, content, created_at")
-    .eq("published", true)
-    .order("created_at", { ascending: false });
+  const startedAt = performance.now();
+  let outcome = "error";
+  try {
+    const result = await supabase
+      .from("writings")
+      .select("id, title, content, category, created_at")
+      .eq("published", true)
+      .order("created_at", { ascending: false });
+
+    outcome = result.error ? "error" : "success";
+    return result;
+  } finally {
+    metric("writings.fetch", 1, { outcome });
+    metric("writings.fetch.duration_ms", performance.now() - startedAt, {
+      outcome,
+    });
+  }
+}
+
+export default async function WritingsPage() {
+  const { data, error } = await loadPublishedWritings();
 
   const writings: Writing[] = (data ?? []).map((writing) => {
     const firstParagraph = writing.content.trim().split(/\n\s*\n/, 1)[0] ?? "";
@@ -27,6 +45,7 @@ export default async function WritingsPage() {
       slug: writing.id,
       title: writing.title,
       summary: firstParagraph.length > 240 ? `${firstParagraph.slice(0, 237)}...` : firstParagraph,
+      ...(isWritingCategory(writing.category) ? { category: writing.category } : {}),
       publishedAt: formatPublishedDate(writing.created_at),
     };
   });
