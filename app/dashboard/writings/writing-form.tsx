@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
+import { writingCategories } from '@/lib/writing-categories'
 import { createWriting } from './actions'
 
 export function WritingForm() {
@@ -18,10 +19,11 @@ export function WritingForm() {
     const formData = new FormData(form)
     const title = String(formData.get('title') ?? '').trim()
     const content = String(formData.get('content') ?? '').trim()
+    const category = String(formData.get('category') ?? '')
 
-    if (!title || !content) {
+    if (!title || !content || !writingCategories.some((option) => option === category)) {
       setSubmissionState('error')
-      setStatusMessage('Add a title and content before saving this writing.')
+      setStatusMessage('Add a title, content, and category before saving this writing.')
       return
     }
 
@@ -87,6 +89,32 @@ export function WritingForm() {
           required
           rows={14}
         />
+      </div>
+
+      <div className="space-y-2">
+        <label
+          className="block text-sm font-semibold text-[#403c36]"
+          htmlFor="writing-category"
+        >
+          Category
+        </label>
+        <select
+          className="min-h-12 w-full border border-[#d8d1c7] bg-white px-4 py-3 text-base text-[#1e1d1b] outline-none transition focus:border-[#9c8161] focus:ring-4 focus:ring-[#b89b7a]/15 disabled:opacity-60"
+          disabled={submissionState === 'pending'}
+          id="writing-category"
+          name="category"
+          required
+          defaultValue=""
+        >
+          <option value="" disabled>
+            Select a category
+          </option>
+          {writingCategories.map((category) => (
+            <option key={category} value={category}>
+              {category}
+            </option>
+          ))}
+        </select>
       </div>
 
       <label className="flex cursor-pointer items-center justify-between gap-5 rounded-xl border border-[#e4ded5] bg-white px-4 py-4">

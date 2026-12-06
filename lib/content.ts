@@ -1,3 +1,5 @@
+import type { WritingCategory } from "@/lib/writing-categories";
+
 export const podcastCategories = [
   "Education & Career",
   "CEOs & Entrepreneurs",
@@ -36,6 +38,7 @@ export type Writing = {
   slug: string;
   title: string;
   summary: string;
+  category?: WritingCategory;
   publishedAt?: string;
   body?: string[];
   featured?: boolean;

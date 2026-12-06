@@ -1,6 +1,8 @@
 'use server'
 
+import { metric } from '@vercel/functions'
 import { revalidatePath } from 'next/cache'
+import { isWritingCategory } from '@/lib/writing-categories'
 import { requireAdmin } from '@/lib/supabase/admin'
 
 function readText(formData: FormData, name: string) {
@@ -13,12 +15,13 @@ export async function createWriting(formData: FormData) {
 
   const title = readText(formData, 'title')
   const content = readText(formData, 'content')
+  const category = readText(formData, 'category')
   const published = formData.get('published') === 'true'
 
-  if (!title || !content) {
+  if (!title || !content || !isWritingCategory(category)) {
     return {
       ok: false,
-      message: 'Add a title and content before saving this writing.',
+      message: 'Add a title, content, and category before saving this writing.',
     }
   }
 
@@ -29,10 +32,14 @@ export async function createWriting(formData: FormData) {
     }
   }
 
+  const startedAt = performance.now()
+  let outcome = 'error'
+
   try {
     const { error } = await supabase.from('writings').insert({
       title,
       content,
+      category,
       published,
     })
 
@@ -43,6 +50,7 @@ export async function createWriting(formData: FormData) {
       }
     }
 
+    outcome = 'success'
     revalidatePath('/writings')
 
     return {
@@ -51,10 +59,10 @@ export async function createWriting(formData: FormData) {
         ? 'Writing published successfully.'
         : 'Writing saved as a draft.',
     }
-  } catch {
-    return {
-      ok: false,
-      message: 'We could not save this writing. Please try again later.',
-    }
+  } finally {
+    metric('writings.create', 1, { outcome })
+    metric('writings.create.duration_ms', performance.now() - startedAt, {
+      outcome,
+    })
   }
 }
