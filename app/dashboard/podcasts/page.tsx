@@ -26,7 +26,7 @@ export default async function NewPodcastPage() {
             New Podcast
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-[#6d685f] sm:text-base">
-            Add the episode details and audio link, then publish it when it is
+            Add the episode details and YouTube link, then publish it when it is
             ready for the public Podcasts page.
           </p>
         </header>

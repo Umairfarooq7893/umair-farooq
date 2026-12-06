@@ -1,15 +1,37 @@
 import type { Metadata } from "next";
+import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { PodcastEpisodeVideo } from "@/components/podcast-episode-video";
 import { getPodcast } from "@/lib/content";
+import { toPublishedPodcast } from "@/lib/podcasts";
 import { pageMetadata } from "@/lib/seo";
+import { createClient } from "@/lib/supabase/server";
 
 type PodcastPageProps = { params: Promise<{ slug: string }> };
 
+const getPublishedPodcast = cache(async (id: string) => {
+  await connection();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("podcasts")
+    .select("id, title, description, youtube_url, category, created_at")
+    .eq("id", id)
+    .eq("published", true)
+    .maybeSingle();
+
+  if (error) throw new Error("Unable to load podcast details.");
+  return data ? toPublishedPodcast(data) : null;
+});
+
+async function findPodcast(slug: string) {
+  return getPodcast(slug) ?? await getPublishedPodcast(slug);
+}
+
 export async function generateMetadata({ params }: PodcastPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const podcast = getPodcast(slug);
+  const podcast = await findPodcast(slug);
   return podcast
     ? pageMetadata(podcast.title, podcast.summary, `/podcasts/${podcast.slug}`)
     : { title: "Podcast not found", robots: { index: false, follow: false } };
@@ -17,7 +39,7 @@ export async function generateMetadata({ params }: PodcastPageProps): Promise<Me
 
 export default async function PodcastDetailPage({ params }: PodcastPageProps) {
   const { slug } = await params;
-  const podcast = getPodcast(slug);
+  const podcast = await findPodcast(slug);
   if (!podcast) notFound();
 
   return (

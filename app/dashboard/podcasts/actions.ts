@@ -1,6 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { getYoutubeVideoId, isPodcastCategory } from '@/lib/podcasts'
 import { requireAdmin } from '@/lib/supabase/admin'
 
 function readText(formData: FormData, name: string) {
@@ -13,13 +14,14 @@ export async function createPodcast(formData: FormData) {
 
   const title = readText(formData, 'title')
   const description = readText(formData, 'description')
-  const audioUrl = readText(formData, 'audio_url')
+  const youtubeUrl = readText(formData, 'youtube_url')
+  const category = readText(formData, 'category')
   const published = formData.get('published') === 'true'
 
-  if (!title || !description || !audioUrl) {
+  if (!title || !description || !youtubeUrl || !isPodcastCategory(category)) {
     return {
       ok: false,
-      message: 'Add a title, description, and audio URL before saving this podcast.',
+      message: 'Add a title, description, YouTube link, and category before saving this podcast.',
     }
   }
 
@@ -30,44 +32,38 @@ export async function createPodcast(formData: FormData) {
     }
   }
 
-  let parsedAudioUrl: URL
+  let parsedYoutubeUrl: URL
   try {
-    parsedAudioUrl = new URL(audioUrl)
+    parsedYoutubeUrl = new URL(youtubeUrl)
   } catch {
-    return { ok: false, message: 'Enter a valid audio URL.' }
+    return { ok: false, message: 'Enter a valid YouTube video link.' }
   }
 
-  if (parsedAudioUrl.protocol !== 'https:' && parsedAudioUrl.protocol !== 'http:') {
-    return { ok: false, message: 'The audio URL must use HTTP or HTTPS.' }
+  if (parsedYoutubeUrl.protocol !== 'https:' || !getYoutubeVideoId(youtubeUrl)) {
+    return { ok: false, message: 'Enter a valid HTTPS YouTube video link.' }
   }
 
-  try {
-    const { error } = await supabase.from('podcasts').insert({
-      title,
-      description,
-      audio_url: parsedAudioUrl.toString(),
-      published,
-    })
+  const { error } = await supabase.from('podcasts').insert({
+    title,
+    description,
+    youtube_url: parsedYoutubeUrl.toString(),
+    category,
+    published,
+  })
 
-    if (error) {
-      return {
-        ok: false,
-        message: 'We could not save this podcast. Please try again later.',
-      }
-    }
-
-    revalidatePath('/podcasts')
-
-    return {
-      ok: true,
-      message: published
-        ? 'Podcast published successfully.'
-        : 'Podcast saved as a draft.',
-    }
-  } catch {
+  if (error) {
     return {
       ok: false,
       message: 'We could not save this podcast. Please try again later.',
     }
+  }
+
+  revalidatePath('/podcasts')
+
+  return {
+    ok: true,
+    message: published
+      ? 'Podcast published successfully.'
+      : 'Podcast saved as a draft.',
   }
 }

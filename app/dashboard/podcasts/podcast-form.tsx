@@ -1,6 +1,8 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
+import { podcastCategories } from '@/lib/content'
+import { getYoutubeVideoId, isPodcastCategory } from '@/lib/podcasts'
 import { createPodcast } from './actions'
 
 export function PodcastForm() {
@@ -18,11 +20,18 @@ export function PodcastForm() {
     const formData = new FormData(form)
     const title = String(formData.get('title') ?? '').trim()
     const description = String(formData.get('description') ?? '').trim()
-    const audioUrl = String(formData.get('audio_url') ?? '').trim()
+    const youtubeUrl = String(formData.get('youtube_url') ?? '').trim()
+    const category = String(formData.get('category') ?? '')
 
-    if (!title || !description || !audioUrl) {
+    if (!title || !description || !youtubeUrl || !isPodcastCategory(category)) {
       setSubmissionState('error')
-      setStatusMessage('Add a title, description, and audio URL before saving this podcast.')
+      setStatusMessage('Add a title, description, YouTube link, and category before saving this podcast.')
+      return
+    }
+
+    if (!getYoutubeVideoId(youtubeUrl)) {
+      setSubmissionState('error')
+      setStatusMessage('Enter a valid YouTube video link.')
       return
     }
 
@@ -93,20 +102,46 @@ export function PodcastForm() {
       <div className="space-y-2">
         <label
           className="block text-sm font-semibold text-[#403c36]"
-          htmlFor="podcast-audio-url"
+          htmlFor="podcast-youtube-url"
         >
-          Audio URL
+          YouTube Link
         </label>
         <input
           autoComplete="url"
           className="min-h-12 w-full border border-[#d8d1c7] bg-white px-4 py-3 text-base text-[#1e1d1b] outline-none transition placeholder:text-[#9a9388] focus:border-[#9c8161] focus:ring-4 focus:ring-[#b89b7a]/15 disabled:opacity-60"
           disabled={submissionState === 'pending'}
-          id="podcast-audio-url"
-          name="audio_url"
-          placeholder="https://example.com/episode.mp3"
+          id="podcast-youtube-url"
+          name="youtube_url"
+          placeholder="https://www.youtube.com/watch?v=..."
           required
           type="url"
         />
+      </div>
+
+      <div className="space-y-2">
+        <label
+          className="block text-sm font-semibold text-[#403c36]"
+          htmlFor="podcast-category"
+        >
+          Category
+        </label>
+        <select
+          className="min-h-12 w-full border border-[#d8d1c7] bg-white px-4 py-3 text-base text-[#1e1d1b] outline-none transition focus:border-[#9c8161] focus:ring-4 focus:ring-[#b89b7a]/15 disabled:opacity-60"
+          disabled={submissionState === 'pending'}
+          id="podcast-category"
+          name="category"
+          required
+          defaultValue=""
+        >
+          <option value="" disabled>
+            Select a category
+          </option>
+          {podcastCategories.map((category) => (
+            <option key={category} value={category}>
+              {category}
+            </option>
+          ))}
+        </select>
       </div>
 
       <label className="flex cursor-pointer items-center justify-between gap-5 rounded-xl border border-[#e4ded5] bg-white px-4 py-4">
