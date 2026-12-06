@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowUpRight } from "@/components/icons";
-import { InstagramHighlights } from "@/components/instagram-highlights";
+import { InstagramHighlights, InstagramHighlightsFallback } from "@/components/instagram-highlights";
 import { HeroPortrait } from "@/components/uf-monogram";
 import { pageMetadata } from "@/lib/seo";
 
@@ -225,7 +226,9 @@ export default function HomePage() {
       </section>
 
       <div className="mx-auto max-w-[1440px] px-5 pb-16 sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
-        <InstagramHighlights />
+        <Suspense fallback={<InstagramHighlightsFallback />}>
+          <InstagramHighlights />
+        </Suspense>
       </div>
     </main>
   );

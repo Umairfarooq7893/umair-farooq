@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Suspense } from "react";
 import {
   FaGraduationCap,
   FaGlobe,
@@ -10,7 +11,7 @@ import {
   FaYoutube,
 } from "react-icons/fa6";
 import { ArrowUpRight } from "@/components/icons";
-import { InstagramHighlights } from "@/components/instagram-highlights";
+import { InstagramHighlights, InstagramHighlightsFallback } from "@/components/instagram-highlights";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("About", "Discover why Umair Farooq built a platform for meaningful stories, ideas, and conversations.", "/about");
@@ -149,7 +150,13 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <InstagramHighlights className="mt-24 sm:mt-32 lg:mt-40" />
+        <Suspense
+          fallback={
+            <InstagramHighlightsFallback className="mt-24 sm:mt-32 lg:mt-40" />
+          }
+        >
+          <InstagramHighlights className="mt-24 sm:mt-32 lg:mt-40" />
+        </Suspense>
 
         <section aria-labelledby="social-title" className="mt-24 sm:mt-32 lg:mt-40">
           <div className="mb-8 flex flex-col gap-3 border-b border-[#D5C3AD] pb-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
