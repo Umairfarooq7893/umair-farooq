@@ -20,7 +20,7 @@ const instagramProfileUrl = "https://www.instagram.com/mir_umair_farooq/";
 
 const focusAreas = [
   { name: "Leadership", icon: FaUserTie, className: "border-[#EBC7D1] bg-[#F9E4EA] text-[#803248]", labelClass: "font-semibold tracking-tight" },
-  { name: "Technology", icon: FaMicrochip, className: "border-[#BDD7F4] bg-[#E3F0FF] text-[#1E4F91]", labelClass: "font-bold uppercase tracking-[.08em]" },
+  { name: "Technology", icon: FaMicrochip, className: "border-[#BDD7F4] bg-[#E3F0FF] text-[#1E4F91]", labelClass: "font-bold" },
   { name: "Society", icon: FaGlobe, className: "border-[#B8DEC8] bg-[#E2F3E8] text-[#286344]", labelClass: "font-medium italic" },
   { name: "Education", icon: FaGraduationCap, className: "border-[#D5C4EF] bg-[#F0E8FC] text-[#5E3B91]", labelClass: "font-serif font-semibold" },
   { name: "Entrepreneurship", icon: FaRocket, className: "border-[#F0CF9F] bg-[#FFF0D8] text-[#8D4F13]", labelClass: "font-extrabold tracking-tight" },
@@ -96,9 +96,9 @@ export default function AboutPage() {
               const Icon = area.icon;
 
               return (
-                <li key={area.name} className={`flex min-h-16 items-center gap-3 rounded-full border px-4 py-3 ${area.className}`}>
+                <li key={area.name} className={`flex min-h-16 min-w-0 items-center gap-2 rounded-full border px-3 py-3 sm:gap-3 sm:px-4 ${area.className}`}>
                   <Icon aria-hidden="true" className="size-5 shrink-0" />
-                  <span className={`text-sm ${area.labelClass}`}>{area.name}</span>
+                  <span className={`min-w-0 break-words text-xs sm:text-sm ${area.labelClass}`}>{area.name}</span>
                 </li>
               );
             })}
