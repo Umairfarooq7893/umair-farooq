@@ -11,7 +11,7 @@ import {
   FaYoutube,
 } from "react-icons/fa6";
 import { ArrowUpRight } from "@/components/icons";
-import { InstagramHighlights, InstagramHighlightsFallback } from "@/components/instagram-highlights";
+import { InstagramHighlights } from "@/components/instagram-highlights";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("About", "Discover why Umair Farooq built a platform for meaningful stories, ideas, and conversations.", "/about");
@@ -151,9 +151,7 @@ export default function AboutPage() {
         </section>
 
         <Suspense
-          fallback={
-            <InstagramHighlightsFallback className="mt-24 sm:mt-32 lg:mt-40" />
-          }
+          fallback={null}
         >
           <InstagramHighlights className="mt-24 sm:mt-32 lg:mt-40" />
         </Suspense>

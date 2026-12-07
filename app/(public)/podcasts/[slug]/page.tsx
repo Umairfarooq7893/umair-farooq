@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cache } from "react";
+import { cache, Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -37,7 +37,15 @@ export async function generateMetadata({ params }: PodcastPageProps): Promise<Me
     : { title: "Podcast not found", robots: { index: false, follow: false } };
 }
 
-export default async function PodcastDetailPage({ params }: PodcastPageProps) {
+export default function PodcastDetailPage({ params }: PodcastPageProps) {
+  return (
+    <Suspense fallback={null}>
+      <PodcastDetails params={params} />
+    </Suspense>
+  );
+}
+
+async function PodcastDetails({ params }: PodcastPageProps) {
   const { slug } = await params;
   const podcast = await findPodcast(slug);
   if (!podcast) notFound();

@@ -1,4 +1,5 @@
 import { metric } from "@vercel/functions";
+import { Suspense } from "react";
 import { WritingLibrary } from "@/components/writing-library";
 import { pageMetadata } from "@/lib/seo";
 import { createClient } from "@/lib/supabase/server";
@@ -36,20 +37,7 @@ async function loadPublishedWritings() {
   }
 }
 
-export default async function WritingsPage() {
-  const { data, error } = await loadPublishedWritings();
-
-  const writings: Writing[] = (data ?? []).map((writing) => {
-    const firstParagraph = writing.content.trim().split(/\n\s*\n/, 1)[0] ?? "";
-    return {
-      slug: writing.id,
-      title: writing.title,
-      summary: firstParagraph.length > 240 ? `${firstParagraph.slice(0, 237)}...` : firstParagraph,
-      ...(isWritingCategory(writing.category) ? { category: writing.category } : {}),
-      publishedAt: formatPublishedDate(writing.created_at),
-    };
-  });
-
+export default function WritingsPage() {
   return (
     <main className="page-main">
       <div className="page-shell">
@@ -69,16 +57,37 @@ export default async function WritingsPage() {
             </p>
           </div>
         </header>
-        <section aria-label="Writing library" className="pt-10 sm:pt-14">
-          {error ? (
-            <p className="border-y border-[#D5C3AD] py-8 text-sm leading-7 text-[#6D685F]" role="alert">
-              Writings could not be loaded right now. Please try again later.
-            </p>
-          ) : (
-            <WritingLibrary writings={writings} />
-          )}
-        </section>
+        <Suspense fallback={null}>
+          <PublishedWritings />
+        </Suspense>
       </div>
     </main>
+  );
+}
+
+async function PublishedWritings() {
+  const { data, error } = await loadPublishedWritings();
+
+  const writings: Writing[] = (data ?? []).map((writing) => {
+    const firstParagraph = writing.content.trim().split(/\n\s*\n/, 1)[0] ?? "";
+    return {
+      slug: writing.id,
+      title: writing.title,
+      summary: firstParagraph.length > 240 ? `${firstParagraph.slice(0, 237)}...` : firstParagraph,
+      ...(isWritingCategory(writing.category) ? { category: writing.category } : {}),
+      publishedAt: formatPublishedDate(writing.created_at),
+    };
+  });
+
+  return (
+    <section aria-label="Writing library" className="pt-10 sm:pt-14">
+      {error ? (
+        <p className="border-y border-[#D5C3AD] py-8 text-sm leading-7 text-[#6D685F]" role="alert">
+          Writings could not be loaded right now. Please try again later.
+        </p>
+      ) : (
+        <WritingLibrary writings={writings} />
+      )}
+    </section>
   );
 }

@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: WritingPageProps): Promise<Me
 export default function WritingDetailPage({ params }: WritingPageProps) {
   return (
     <main className="page-main">
-      <Suspense fallback={<p className="page-shell text-[#6D685F]">Loading writing…</p>}>
+      <Suspense fallback={null}>
         <WritingDetail params={params} />
       </Suspense>
     </main>

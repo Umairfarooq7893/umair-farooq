@@ -1,3 +1,5 @@
+import { metric } from "@vercel/functions";
+import { Suspense } from "react";
 import { PodcastLibrary } from "@/components/podcast-library";
 import { podcasts } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
@@ -7,19 +9,7 @@ import { toPublishedPodcast } from "@/lib/podcasts";
 
 export const metadata = pageMetadata("Podcasts", "Explore podcasts and conversations from Umair Farooq.", "/podcasts");
 
-export default async function PodcastsPage() {
-  await connection();
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("podcasts")
-    .select("id, title, description, youtube_url, category, created_at")
-    .eq("published", true)
-    .order("created_at", { ascending: false });
-
-  const publishedPodcasts = (data ?? [])
-    .map((podcast) => toPublishedPodcast(podcast))
-    .filter((podcast) => podcast !== null);
-
+export default function PodcastsPage() {
   return (
     <main className="page-main">
       <div className="page-shell">
@@ -37,15 +27,50 @@ export default async function PodcastsPage() {
             </p>
           </div>
         </header>
-        <div className="mt-14 sm:mt-16 lg:mt-20">
-          {error ? (
-            <p className="mb-8 border-y border-[#D5C3AD] py-5 text-sm leading-7 text-[#6D685F]" role="alert">
-              New podcasts could not be loaded right now. Please try again later.
-            </p>
-          ) : null}
-          <PodcastLibrary podcasts={[...publishedPodcasts, ...podcasts]} />
-        </div>
+        <Suspense fallback={null}>
+          <PublishedPodcasts />
+        </Suspense>
       </div>
     </main>
   );
+}
+
+async function PublishedPodcasts() {
+  const { data, error } = await loadPublishedPodcasts();
+  const publishedPodcasts = (data ?? [])
+    .map((podcast) => toPublishedPodcast(podcast))
+    .filter((podcast) => podcast !== null);
+
+  return (
+    <div className="mt-14 sm:mt-16 lg:mt-20">
+      {error ? (
+        <p className="mb-8 border-y border-[#D5C3AD] py-5 text-sm leading-7 text-[#6D685F]" role="alert">
+          New podcasts could not be loaded right now. Please try again later.
+        </p>
+      ) : null}
+      <PodcastLibrary podcasts={[...publishedPodcasts, ...podcasts]} />
+    </div>
+  );
+}
+
+async function loadPublishedPodcasts() {
+  await connection();
+  const supabase = await createClient();
+  const startedAt = performance.now();
+  let outcome = "error";
+  try {
+    const result = await supabase
+      .from("podcasts")
+      .select("id, title, description, youtube_url, category, created_at")
+      .eq("published", true)
+      .order("created_at", { ascending: false });
+
+    outcome = result.error ? "error" : "success";
+    return result;
+  } finally {
+    metric("podcasts.fetch", 1, { outcome });
+    metric("podcasts.fetch.duration_ms", performance.now() - startedAt, {
+      outcome,
+    });
+  }
 }
