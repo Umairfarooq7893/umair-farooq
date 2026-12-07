@@ -35,13 +35,13 @@ export function InstagramReelGallery({
   return (
     <>
       {hasError ? (
-        <p className="mb-4 text-sm leading-7 text-[#6D685F]" role="alert">
+        <p className="mb-4 text-sm leading-7 text-[#B8AD9E]" role="alert">
           Instagram Reels could not be loaded right now. Please try again later.
         </p>
       ) : null}
       <ul
         aria-label="Instagram Reels"
-        className="hide-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F]"
+        className="hide-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A16D]"
         tabIndex={0}
       >
         {reels.map((reel) => (
@@ -50,7 +50,7 @@ export function InstagramReelGallery({
               type="button"
               onClick={() => setSelectedReel(reel)}
               aria-label={`Play Instagram Reel: ${reel.title}`}
-              className="group relative block w-full overflow-hidden rounded-2xl border border-[#D5C3AD]/70 shadow-[0_18px_45px_rgba(54,43,32,0.14)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F]"
+              className="group relative block w-full overflow-hidden rounded-2xl border border-[#40352B] shadow-[0_18px_45px_rgba(0,0,0,0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A16D]"
             >
               <span className="relative block aspect-[9/16] overflow-hidden">
                 <Image
@@ -73,7 +73,7 @@ export function InstagramReelGallery({
               href={reel.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex min-h-10 items-center gap-2 text-xs font-semibold uppercase tracking-[.12em] text-[#80674F] transition-colors hover:text-[#1E1D1B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F]"
+              className="mt-3 inline-flex min-h-10 items-center gap-2 text-xs font-semibold uppercase tracking-[.12em] text-[#D8BE9D] transition-colors hover:text-[#F3EEE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A16D]"
             >
               Open on Instagram <span aria-hidden="true">↗</span>
             </a>

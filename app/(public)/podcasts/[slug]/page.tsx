@@ -55,14 +55,14 @@ async function PodcastDetails({ params }: PodcastPageProps) {
       <article className="page-shell">
         <Link href="/podcasts" className="back-link">← All episodes</Link>
         <header className="page-intro mt-10">
-          <p className="eyebrow mb-5 text-[#80674F]">
-            Podcast episode <span aria-hidden="true" className="px-2 text-[#B89B7A]">/</span> {podcast.category}
+          <p className="eyebrow mb-5 text-[#D8BE9D]">
+            Podcast episode <span aria-hidden="true" className="px-2 text-[#C6A16D]">/</span> {podcast.category}
           </p>
           <h1 className="page-title font-serif">{podcast.title}</h1>
           {podcast.guest ? (
             <div className="mt-4">
-              <p className="text-lg font-medium text-[#4F4B45]">With {podcast.guest}</p>
-              {podcast.guestIntroduction ? <p className="mt-1 max-w-3xl text-sm leading-6 text-[#6D685F]">{podcast.guestIntroduction}</p> : null}
+              <p className="text-lg font-medium text-[#D4C9B9]">With {podcast.guest}</p>
+              {podcast.guestIntroduction ? <p className="mt-1 max-w-3xl text-sm leading-6 text-[#B8AD9E]">{podcast.guestIntroduction}</p> : null}
             </div>
           ) : null}
           <p className="page-description mt-5 max-w-3xl">{podcast.summary}</p>

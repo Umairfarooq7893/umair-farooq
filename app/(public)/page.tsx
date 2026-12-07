@@ -132,7 +132,7 @@ async function LatestEpisodes() {
   return (
     <div>
       {error ? (
-        <p className="mb-5 rounded-xl border border-[#D5C3AD] bg-[#FBFAF7] px-5 py-4 text-sm leading-6 text-[#6D685F]" role="alert">
+        <p className="mb-5 rounded-xl border border-[#40352B] bg-[#17130F] px-5 py-4 text-sm leading-6 text-[#B8AD9E]" role="alert">
           New episodes could not be loaded right now. Showing available conversations instead.
         </p>
       ) : null}
@@ -147,7 +147,7 @@ async function LatestEpisodes() {
           >
             <Link
               href={`/podcasts/${episode.slug}`}
-              className="group block h-full overflow-hidden rounded-2xl border border-[#D8CFC2] bg-[#FBFAF7] shadow-[0_8px_24px_rgba(47,37,27,0.07)] transition duration-300 hover:-translate-y-1.5 hover:border-[#B89B7A] hover:shadow-[0_20px_40px_rgba(47,37,27,0.14)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F]"
+              className="group block h-full overflow-hidden rounded-2xl border border-[#40352B] bg-[#17130F] shadow-[0_8px_24px_rgba(0,0,0,0.25)] transition duration-300 hover:-translate-y-1.5 hover:border-[#C6A16D] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A16D]"
             >
               {episode.youtubeVideoId ? (
                 <YouTubeThumbnail
@@ -162,16 +162,16 @@ async function LatestEpisodes() {
                 </div>
               )}
               <div className="flex min-h-[280px] flex-col p-5 sm:p-6">
-                <p className="eyebrow text-[#80674F]">
+                <p className="eyebrow text-[#D8BE9D]">
                   {episode.guest ?? episode.category ?? "Podcast episode"}
                 </p>
-                <h3 className="mt-3 font-serif text-2xl leading-tight tracking-[-.04em] text-[#211B18] transition-colors group-hover:text-[#80674F] sm:text-[1.7rem]">
+                <h3 className="mt-3 font-serif text-2xl leading-tight tracking-[-.04em] text-[#F3EEE6] transition-colors group-hover:text-[#E3C58F] sm:text-[1.7rem]">
                   {episode.title}
                 </h3>
-                <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#6D685F]">
+                <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#B8AD9E]">
                   {episode.summary}
                 </p>
-                <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[10px] font-semibold uppercase tracking-[.14em] text-[#80674F]">
+                <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[10px] font-semibold uppercase tracking-[.14em] text-[#D8BE9D]">
                   Explore episode <ArrowUpRight />
                 </span>
               </div>
@@ -211,7 +211,7 @@ async function LatestWriting() {
 
   if (error) {
     return (
-      <p className="rounded-xl border border-[#D5C3AD] bg-[#FBFAF7] px-5 py-4 text-sm leading-6 text-[#6D685F]" role="alert">
+      <p className="rounded-xl border border-[#40352B] bg-[#17130F] px-5 py-4 text-sm leading-6 text-[#B8AD9E]" role="alert">
         The latest writing could not be loaded right now.
       </p>
     );
@@ -227,9 +227,9 @@ async function LatestWriting() {
       : firstParagraph;
 
   return (
-    <section aria-labelledby="latest-writing-title" className="overflow-hidden rounded-3xl border border-[#D8CFC2] bg-[#FBFAF7] shadow-[0_18px_50px_rgba(47,37,27,0.08)]">
+    <section aria-labelledby="latest-writing-title" className="overflow-hidden rounded-3xl border border-[#40352B] bg-[#17130F] shadow-[0_18px_50px_rgba(0,0,0,0.32)]">
       <div className="grid md:grid-cols-[.65fr_1.35fr]">
-        <div className="flex flex-col justify-between bg-[#30251F] p-6 text-[#F6F1E8] sm:p-9">
+        <div className="flex flex-col justify-between bg-[#211A14] p-6 text-[#F6F1E8] sm:p-9">
           <p className="eyebrow text-[#D8BE9D]">From the journal</p>
           <h2 id="latest-writing-title" className="mt-8 font-serif text-3xl tracking-[-.045em] sm:text-4xl">
             Latest writing
@@ -238,12 +238,12 @@ async function LatestWriting() {
         <div className="p-6 sm:p-9">
           <Link
             href={`/writings/${writing.id}`}
-            className="group font-serif text-2xl leading-tight tracking-[-.035em] text-[#211B18] transition-colors hover:text-[#80674F] sm:text-3xl"
+            className="group font-serif text-2xl leading-tight tracking-[-.035em] text-[#F3EEE6] transition-colors hover:text-[#E3C58F] sm:text-3xl"
           >
             {writing.title}
             <ArrowUpRight className="ml-2 inline h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-[#6D685F] sm:text-base">
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-[#B8AD9E] sm:text-base">
             {summary}
           </p>
         </div>
@@ -254,7 +254,7 @@ async function LatestWriting() {
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#F3EFE8] text-[#211B18]">
+    <main className="min-h-screen overflow-hidden bg-[#0D0A08] text-[#F3EEE6]">
       <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-[#211B18] text-[#F6F1E8]">
         <div
           aria-hidden="true"
@@ -298,13 +298,13 @@ export default function HomePage() {
       </section>
 
       <section aria-label="Proof at a glance" className="relative z-10 mx-auto -mt-5 max-w-[1440px] px-5 sm:px-10 lg:-mt-8 lg:px-16">
-        <div className="grid grid-cols-3 divide-x divide-[#D8CFC2] rounded-2xl border border-[#D8CFC2] bg-[#FBFAF7] py-5 shadow-[0_20px_60px_rgba(47,37,27,0.12)] sm:py-7">
+        <div className="grid grid-cols-3 divide-x divide-[#40352B] rounded-2xl border border-[#40352B] bg-[#17130F] py-5 shadow-[0_20px_60px_rgba(0,0,0,0.38)] sm:py-7">
           {proofStats.map((stat) => (
             <div key={stat.label} className="flex flex-col items-center justify-center gap-1 px-2 text-center sm:flex-row sm:gap-3">
-              <span className="font-serif text-4xl leading-none tracking-[-.06em] text-[#80674F] sm:text-5xl">
+              <span className="font-serif text-4xl leading-none tracking-[-.06em] text-[#D8BE9D] sm:text-5xl">
                 {stat.value}
               </span>
-              <span className="eyebrow text-[8px] text-[#6D685F] sm:text-[10px]">
+              <span className="eyebrow text-[8px] text-[#B8AD9E] sm:text-[10px]">
                 {stat.label}
               </span>
             </div>
@@ -347,17 +347,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="institutions-title" className="border-y border-[#D8CFC2] bg-[#E9E1D6]">
+      <section aria-labelledby="institutions-title" className="border-y border-[#40352B] bg-[#12100E]">
         <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-10 sm:py-14 lg:px-16">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <h2 id="institutions-title" className="eyebrow text-[#80674F]">
+            <h2 id="institutions-title" className="eyebrow text-[#D8BE9D]">
               Institutions &amp; organizations
             </h2>
             <ul aria-label="Institutions" className="grid grid-cols-3 items-center gap-4 sm:min-w-[65%] sm:gap-8">
               {institutions.map((institution) => (
                 <li
                   key={institution}
-                  className="text-center font-serif text-2xl font-semibold tracking-[-.04em] text-[#30251F] transition-colors hover:text-[#80674F] sm:text-3xl"
+                  className="text-center font-serif text-2xl font-semibold tracking-[-.04em] text-[#F3EEE6] transition-colors hover:text-[#E3C58F] sm:text-3xl"
                 >
                   {institution}
                 </li>
@@ -370,10 +370,10 @@ export default function HomePage() {
       <section aria-labelledby="featured-conversation-title" className="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-5 sm:mb-10">
           <div>
-            <p className="eyebrow mb-3 text-[#80674F]">The latest feature</p>
+            <p className="eyebrow mb-3 text-[#D8BE9D]">The latest feature</p>
             <h2 id="featured-conversation-title" className="section-title font-serif">A conversation to begin with.</h2>
           </div>
-          <Link href="/podcasts" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.12em] text-[#80674F] transition-colors hover:text-[#1E1D1B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F]">
+          <Link href="/podcasts" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.12em] text-[#D8BE9D] transition-colors hover:text-[#F3EEE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A16D]">
             Explore all podcasts <ArrowUpRight />
           </Link>
         </div>
@@ -402,14 +402,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="latest-episodes-title" className="bg-[#E9E1D6]">
+      <section aria-labelledby="latest-episodes-title" className="bg-[#12100E]">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-5 sm:mb-10">
             <div>
-              <p className="eyebrow mb-3 text-[#80674F]">Keep listening</p>
+              <p className="eyebrow mb-3 text-[#D8BE9D]">Keep listening</p>
               <h2 id="latest-episodes-title" className="section-title font-serif">Latest episodes</h2>
             </div>
-            <Link href="/podcasts" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.12em] text-[#80674F] transition-colors hover:text-[#1E1D1B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F]">
+            <Link href="/podcasts" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.12em] text-[#D8BE9D] transition-colors hover:text-[#F3EEE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A16D]">
               All episodes <ArrowUpRight />
             </Link>
           </div>
@@ -419,16 +419,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="pull-quote-title" className="relative isolate overflow-hidden bg-[#D8C3A8] px-5 py-20 text-[#211B18] sm:px-10 sm:py-28 lg:px-16 lg:py-32">
-        <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[-.34em] -translate-x-1/2 select-none font-serif text-[24rem] leading-none text-[#80674F]/10 sm:text-[32rem]">
+      <section aria-labelledby="pull-quote-title" className="relative isolate overflow-hidden bg-[#211A14] px-5 py-20 text-[#F3EEE6] sm:px-10 sm:py-28 lg:px-16 lg:py-32">
+        <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[-.34em] -translate-x-1/2 select-none font-serif text-[24rem] leading-none text-[#D8BE9D]/10 sm:text-[32rem]">
           “
         </span>
         <div className="relative mx-auto max-w-6xl text-center">
-          <p id="pull-quote-title" className="eyebrow text-[#70583E]">A belief worth returning to</p>
+          <p id="pull-quote-title" className="eyebrow text-[#D8BE9D]">A belief worth returning to</p>
           <blockquote className="mx-auto mt-7 max-w-5xl font-serif text-[clamp(2.4rem,6.1vw,6rem)] italic leading-[1.03] tracking-[-.06em]">
             “We are all stories in the end; let’s take the time to read them.”
           </blockquote>
-          <p className="mt-8 text-xs font-semibold uppercase tracking-[.16em] text-[#70583E]">
+          <p className="mt-8 text-xs font-semibold uppercase tracking-[.16em] text-[#D8BE9D]">
             Umair Farooq
           </p>
         </div>
@@ -463,19 +463,19 @@ export default function HomePage() {
 
       <div className="mx-auto max-w-5xl px-5 pb-10 sm:px-10 lg:px-16">
         <Suspense fallback={null}>
-          <InstagramHighlights className="mt-8 border-t border-[#D5C3AD]/80 pt-8 opacity-75" />
+          <InstagramHighlights className="mt-8 border-t border-[#40352B] pt-8 opacity-80" />
         </Suspense>
       </div>
 
       <section aria-labelledby="newsletter-title" className="mx-auto max-w-[1440px] px-5 pb-16 sm:px-10 sm:pb-20 lg:px-16">
-        <div className="flex flex-col gap-4 rounded-2xl border border-[#D8CFC2] bg-[#FBFAF7] px-6 py-7 shadow-[0_14px_38px_rgba(47,37,27,0.06)] sm:flex-row sm:items-center sm:justify-between sm:px-9 sm:py-9">
+        <div className="flex flex-col gap-4 rounded-2xl border border-[#40352B] bg-[#17130F] px-6 py-7 shadow-[0_14px_38px_rgba(0,0,0,0.28)] sm:flex-row sm:items-center sm:justify-between sm:px-9 sm:py-9">
           <div>
-            <p className="eyebrow text-[#80674F]">Stay in the loop</p>
-            <h2 id="newsletter-title" className="mt-2 font-serif text-2xl tracking-[-.04em] text-[#211B18] sm:text-3xl">
+            <p className="eyebrow text-[#D8BE9D]">Stay in the loop</p>
+            <h2 id="newsletter-title" className="mt-2 font-serif text-2xl tracking-[-.04em] text-[#F3EEE6] sm:text-3xl">
               Newsletter
             </h2>
           </div>
-          <p className="text-sm leading-6 text-[#6D685F]">Newsletter coming soon.</p>
+          <p className="text-sm leading-6 text-[#B8AD9E]">Newsletter coming soon.</p>
         </div>
       </section>
     </main>
