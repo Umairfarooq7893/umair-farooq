@@ -35,7 +35,7 @@ export function InstagramReelGallery({
   return (
     <>
       {hasError ? (
-        <p className="mb-4 text-sm leading-7 text-[#B8AD9E]" role="alert">
+        <p className="mb-4 text-sm leading-7 text-[#CBB99F]" role="alert">
           Instagram Reels could not be loaded right now. Please try again later.
         </p>
       ) : null}

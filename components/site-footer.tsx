@@ -15,8 +15,8 @@ export function SiteFooter() {
         <Link href="/" className="footer-brand font-serif">
           Umair Farooq<span aria-hidden="true">.</span>
         </Link>
-        <p className="hidden text-sm text-[#C3B9AA] lg:block">Good conversations begin with curiosity.</p>
-        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#B8AD9E] sm:gap-x-6">
+        <p className="hidden text-sm text-[#D8C8B2] lg:block">Good conversations begin with curiosity.</p>
+        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#CBB99F] sm:gap-x-6">
           {footerLinks.map((item) => (
             <Link key={item.href} className="footer-link" href={item.href}>
               {item.label}
@@ -28,7 +28,7 @@ export function SiteFooter() {
         </Link>
       </div>
       <div className="mx-auto max-w-[1440px] px-5 pb-5 sm:px-10 lg:px-16">
-        <p className="text-[11px] leading-5 text-[#B8AD9E]">© 2026 Umair Farooq</p>
+        <p className="text-[11px] leading-5 text-[#CBB99F]">© 2026 Umair Farooq</p>
       </div>
     </footer>
   );

@@ -36,7 +36,7 @@ export function ShareWritingButton({ title }: ShareWritingButtonProps) {
       >
         Share this piece <span aria-hidden="true">↗</span>
       </button>
-      <p className="min-h-5 text-xs text-[#B8AD9E]" role="status" aria-live="polite">{message}</p>
+      <p className="min-h-5 text-xs text-[#CBB99F]" role="status" aria-live="polite">{message}</p>
     </div>
   );
 }

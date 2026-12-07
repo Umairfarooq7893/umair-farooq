@@ -25,7 +25,7 @@ export default function ContactPage() {
             </h1>
           </div>
           <div className="max-w-xl lg:justify-self-end lg:pb-2">
-            <p className="text-base leading-7 text-[#C3B9AA] sm:text-lg sm:leading-8">
+            <p className="text-base leading-7 text-[#D8C8B2] sm:text-lg sm:leading-8">
               For visitors, organisations, podcast guests, and potential collaborators, this is a place to get in touch and share what you have in mind.
             </p>
             <Link href="/book-me" className="text-link mt-6 inline-flex items-center gap-3">
@@ -38,7 +38,7 @@ export default function ContactPage() {
           <aside aria-label="Contact channels" className="min-w-0 lg:pt-2">
             <div className="mb-5 flex items-center justify-between border-b border-[#40352B] pb-3">
               <h2 className="eyebrow text-[#D8BE9D]">Find me here</h2>
-              <span className="text-[0.65rem] uppercase tracking-[.16em] text-[#B8AD9E]">Direct channels</span>
+              <span className="text-[0.65rem] uppercase tracking-[.16em] text-[#CBB99F]">Direct channels</span>
             </div>
             <ul className="grid gap-3">
               {contactChannels.map((channel) => {

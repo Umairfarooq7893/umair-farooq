@@ -102,12 +102,12 @@ export async function InstagramHighlights({ className = '' }: { className?: stri
             Instagram highlights
           </h2>
         </div>
-        <p className="max-w-sm text-sm leading-6 text-[#B8AD9E] sm:text-right">
+        <p className="max-w-sm text-sm leading-6 text-[#CBB99F] sm:text-right">
           Select a cover to watch its Reel here, or open it directly on Instagram.
         </p>
       </div>
       {!hasError && reels.length === 0 ? (
-        <p className="text-sm leading-6 text-[#B8AD9E]" role="status">
+        <p className="text-sm leading-6 text-[#CBB99F]" role="status">
           No published Instagram Reels are available yet.
         </p>
       ) : null}

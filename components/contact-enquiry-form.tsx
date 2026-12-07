@@ -5,8 +5,8 @@ import { submitContactEnquiry } from "@/app/contact/actions";
 import { validateForm, type FormErrors } from "@/lib/form-validation";
 
 type EnquiryErrorKey = "name" | "email" | "subject" | "enquiryType" | "message";
-const fieldClass = "grid min-w-0 gap-2 text-xs font-semibold tracking-[.02em] text-[#D4C9B9]";
-const controlClass = "min-h-12 w-full rounded-none border border-[#514437] bg-[#0D0A08] px-4 py-3 text-base font-normal text-[#F3EEE6] placeholder:text-[#A99C8A] transition-colors hover:border-[#C6A16D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A16D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17130F] motion-reduce:transition-none";
+const fieldClass = "grid min-w-0 gap-2 text-xs font-semibold tracking-[.02em] text-[#F3EEE6]";
+const controlClass = "min-h-12 w-full rounded-none border border-[#514437] bg-[#0D0A08] px-4 py-3 text-base font-normal text-[#F3EEE6] placeholder:text-[#BCA98C] transition-colors hover:border-[#D1AE78] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D1AE78] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17130F] motion-reduce:transition-none";
 const enquiryTypes = ["general", "podcast", "collaboration", "organisation"];
 
 function ErrorText({ id, children }: { id: string; children?: string }) {
@@ -76,7 +76,7 @@ export function ContactEnquiryForm() {
           <p className="eyebrow text-[#D8BE9D]">A note to Umair</p>
           <h2 id="enquiry-title" className="mt-2 font-serif text-[clamp(1.8rem,4vw,2.55rem)] tracking-[-.045em] text-[#F3EEE6]">What would you like to discuss?</h2>
         </div>
-        <p className="text-xs text-[#B8AD9E]"><span aria-hidden="true" className="text-[#D8BE9D]">*</span> Required</p>
+        <p className="text-xs text-[#CBB99F]"><span aria-hidden="true" className="text-[#D8BE9D]">*</span> Required</p>
       </div>
 
       <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2 sm:gap-y-6">
@@ -117,9 +117,9 @@ export function ContactEnquiryForm() {
         <button type="submit" disabled={submissionState === "pending"} className="inline-flex min-h-12 items-center justify-center gap-5 border border-[#C6A16D] bg-[#C6A16D] px-5 py-3 text-xs font-semibold uppercase tracking-[.12em] text-[#1A130D] transition-colors hover:border-[#E3C58F] hover:bg-[#E3C58F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A16D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17130F] motion-reduce:transition-none">
           {submissionState === "pending" ? "Sending..." : "Submit enquiry"} <span aria-hidden="true">↗</span>
         </button>
-        <p className="max-w-sm text-xs leading-6 text-[#B8AD9E]">Fields marked with an asterisk are required.</p>
+        <p className="max-w-sm text-xs leading-6 text-[#CBB99F]">Fields marked with an asterisk are required.</p>
       </div>
-      <p className={`mt-4 min-h-5 text-xs leading-5 ${submissionState === "success" ? "text-emerald-300" : submissionState === "error" ? "text-red-300" : "text-[#D4C9B9]"}`} role={submissionState === "error" ? "alert" : "status"} aria-live="polite">{status}</p>
+      <p className={`mt-4 min-h-5 text-xs leading-5 ${submissionState === "success" ? "text-emerald-300" : submissionState === "error" ? "text-red-300" : "text-[#E0D2BD]"}`} role={submissionState === "error" ? "alert" : "status"} aria-live="polite">{status}</p>
     </form>
   );
 }

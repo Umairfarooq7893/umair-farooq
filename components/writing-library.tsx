@@ -66,7 +66,7 @@ export function WritingLibrary({ writings }: WritingLibraryProps) {
               className={`rounded-full border px-4 py-2 text-[13px] font-medium tracking-[.01em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8E7457] motion-reduce:transition-none ${
                 isActive
                   ? "border-[#C6A16D] bg-[#C6A16D] text-[#1A130D]"
-                  : "border-transparent bg-transparent text-[#C3B9AA] hover:border-[#61503B] hover:bg-[#211A14]"
+                  : "border-transparent bg-transparent text-[#D8C8B2] hover:border-[#61503B] hover:bg-[#211A14]"
               }`}
             >
               {category}
@@ -96,7 +96,7 @@ export function WritingLibrary({ writings }: WritingLibraryProps) {
                 ? "A space for considered perspectives."
                 : "No writing in this category yet."}
             </h2>
-            <p className="mt-4 max-w-lg text-sm leading-7 text-[#B8AD9E] sm:text-base">
+            <p className="mt-4 max-w-lg text-sm leading-7 text-[#CBB99F] sm:text-base">
               {activeCategory === "All writings"
                 ? "No writing has been published here yet. Essays, reflections, opinions and shorter thoughts will appear when they are ready to share."
                 : `There are no published pieces in ${activeCategory} yet. Browse all writings to see the complete journal.`}
@@ -121,7 +121,7 @@ export function WritingLibrary({ writings }: WritingLibraryProps) {
               </div>
               <Link
                 href={`/writings/${featured.slug}`}
-                className="group flex flex-col justify-center p-7 transition-colors hover:bg-white/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#C6A16D] sm:p-10 md:p-14"
+                className="group flex flex-col justify-center p-7 transition-colors hover:bg-[#D1AE78]/[0.05] focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#D1AE78] sm:p-10 md:p-14"
               >
                 <div className="flex flex-wrap items-center gap-3">
                   <p className="eyebrow text-[#D8BE9D]">
@@ -137,7 +137,7 @@ export function WritingLibrary({ writings }: WritingLibraryProps) {
                 </h2>
                 <p
                   {...languageProps(featured.language)}
-                  className="mt-5 max-w-xl text-sm leading-7 text-[#B8AD9E] sm:text-base"
+                  className="mt-5 max-w-xl text-sm leading-7 text-[#CBB99F] sm:text-base"
                 >
                   {featured.summary}
                 </p>
@@ -163,7 +163,7 @@ export function WritingLibrary({ writings }: WritingLibraryProps) {
                   <li key={writing.slug}>
                     <Link
                       href={`/writings/${writing.slug}`}
-                      className="group grid gap-3 py-7 transition-colors hover:bg-white/[0.035] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C6A16D] sm:grid-cols-[5rem_1fr_auto] sm:items-start sm:gap-6 sm:px-3 sm:py-8"
+                      className="group grid gap-3 py-7 transition-colors hover:bg-[#D1AE78]/[0.05] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D1AE78] sm:grid-cols-[5rem_1fr_auto] sm:items-start sm:gap-6 sm:px-3 sm:py-8"
                     >
                       <span
                         aria-hidden="true"
@@ -186,7 +186,7 @@ export function WritingLibrary({ writings }: WritingLibraryProps) {
                         </h3>
                         <p
                           {...languageProps(writing.language)}
-                          className="mt-2 max-w-2xl text-sm leading-6 text-[#B8AD9E]"
+                          className="mt-2 max-w-2xl text-sm leading-6 text-[#CBB99F]"
                         >
                           {writing.summary}
                         </p>

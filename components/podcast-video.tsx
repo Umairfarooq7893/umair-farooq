@@ -18,7 +18,7 @@ export function PodcastVideo({
 
   if (play) {
     return (
-      <div className="relative aspect-video overflow-hidden bg-[#1E1D1B]">
+      <div className="relative aspect-video overflow-hidden bg-[#17130F]">
         <iframe
           className="absolute inset-0 h-full w-full"
           src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1`}
@@ -32,7 +32,7 @@ export function PodcastVideo({
   }
 
   return (
-    <div className="group relative grid aspect-video place-items-center overflow-hidden bg-[#292724]">
+    <div className="group relative grid aspect-video place-items-center overflow-hidden bg-[#17130F]">
       {poster ? <Image src={poster} alt={`Cover image for ${title}`} fill sizes={sizes} className="object-cover transition-[filter] duration-300 group-hover:brightness-90 motion-reduce:transition-none" /> : null}
       <button
         type="button"
@@ -40,7 +40,7 @@ export function PodcastVideo({
         aria-label={`Play video: ${title}`}
         className="absolute inset-0 z-[1] grid place-items-center focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D5C3AD]"
       >
-        <span aria-hidden="true" className="grid size-14 place-items-center rounded-full border border-white/80 bg-[#1E1D1B]/70 pl-1 text-xl text-white transition-transform group-hover:scale-105 motion-reduce:transition-none">▶</span>
+        <span aria-hidden="true" className="grid size-14 place-items-center rounded-full border border-[#D1AE78]/80 bg-[#0D0A08]/85 pl-1 text-xl text-white transition-transform group-hover:scale-105 motion-reduce:transition-none">▶</span>
       </button>
     </div>
   );

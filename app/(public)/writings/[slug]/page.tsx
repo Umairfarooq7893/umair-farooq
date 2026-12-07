@@ -88,14 +88,14 @@ async function WritingDetail({ params }: WritingPageProps) {
           </p>
         ) : null}
         <h1 className="font-serif text-4xl leading-[1.08] tracking-[-.05em] text-[#F3EEE6] sm:text-5xl md:text-6xl">{writing.title}</h1>
-        <p className="mt-6 max-w-2xl text-base leading-7 text-[#B8AD9E] sm:text-lg sm:leading-8">
+        <p className="mt-6 max-w-2xl text-base leading-7 text-[#CBB99F] sm:text-lg sm:leading-8">
           {paragraphs[0]?.slice(0, 240) ?? ""}
         </p>
         <div className="mt-8"><ShareWritingButton title={writing.title} /></div>
       </header>
 
       <div className="article-reading mx-auto max-w-[68ch] pt-10 sm:pt-14">
-        <div className="space-y-7 text-base leading-8 text-[#D4C9B9] sm:text-lg sm:leading-9">
+        <div className="space-y-7 text-base leading-8 text-[#E0D2BD] sm:text-lg sm:leading-9">
           {paragraphs.map((paragraph, index) => (
             <p key={`${writing.id}-paragraph-${index}`} className="whitespace-pre-line">{paragraph}</p>
           ))}

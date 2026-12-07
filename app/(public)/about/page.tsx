@@ -19,11 +19,11 @@ export const metadata = pageMetadata("About", "Discover why Umair Farooq built a
 const instagramProfileUrl = "https://www.instagram.com/mir_umair_farooq/";
 
 const focusAreas = [
-  { name: "Leadership", icon: FaUserTie, className: "border-[#754655] bg-[#2D1C22] text-[#F0B7C7]", labelClass: "font-semibold tracking-tight" },
-  { name: "Technology", icon: FaMicrochip, className: "border-[#3D5A78] bg-[#192431] text-[#A7C9F0]", labelClass: "font-bold" },
-  { name: "Society", icon: FaGlobe, className: "border-[#3E674E] bg-[#19271E] text-[#A9D7B7]", labelClass: "font-medium italic" },
-  { name: "Education", icon: FaGraduationCap, className: "border-[#5B4776] bg-[#251D30] text-[#D0B8F2]", labelClass: "font-serif font-semibold" },
-  { name: "Entrepreneurship", icon: FaRocket, className: "border-[#796039] bg-[#2D2316] text-[#F0CC96]", labelClass: "font-extrabold tracking-tight" },
+  { name: "Leadership", icon: FaUserTie, className: "border-[#76562D] bg-[#261B0F] text-[#F0CC8C]", labelClass: "font-semibold tracking-tight" },
+  { name: "Technology", icon: FaMicrochip, className: "border-[#6D4D27] bg-[#21180F] text-[#E6BE76]", labelClass: "font-bold" },
+  { name: "Society", icon: FaGlobe, className: "border-[#5C4424] bg-[#21190F] text-[#DBC39A]", labelClass: "font-medium italic" },
+  { name: "Education", icon: FaGraduationCap, className: "border-[#7A5A31] bg-[#2B1E10] text-[#F3D28F]", labelClass: "font-serif font-semibold" },
+  { name: "Entrepreneurship", icon: FaRocket, className: "border-[#8A6330] bg-[#30200E] text-[#F5D99A]", labelClass: "font-extrabold tracking-tight" },
 ];
 
 const socialLinks = [
@@ -63,7 +63,7 @@ export default function AboutPage() {
             <h1 id="about-title" className="max-w-[10ch] font-serif text-[clamp(3.5rem,6.8vw,7rem)] leading-[.92] tracking-[-.07em] text-[#F3EEE6]">
               Curiosity is where it begins.
             </h1>
-            <p className="mt-7 max-w-xl text-base leading-7 text-[#C3B9AA] sm:text-lg sm:leading-8">
+            <p className="mt-7 max-w-xl text-base leading-7 text-[#D8C8B2] sm:text-lg sm:leading-8">
               I’m Umair Farooq — a host, writer, and curious mind driven by a deep interest in people, ideas, and the stories that shape our world.
             </p>
             <p className="mt-8 font-serif text-lg italic text-[#D8BE9D]">Host <span className="px-2 text-[#D8BE9D]">/</span> Writer <span className="px-2 text-[#D8BE9D]">/</span> Curious mind</p>
@@ -89,7 +89,7 @@ export default function AboutPage() {
               <p className="eyebrow text-[#D8BE9D]">At a glance</p>
               <h2 id="focus-title" className="mt-3 font-serif text-3xl tracking-[-.045em] text-[#F3EEE6] sm:text-4xl">Focus areas</h2>
             </div>
-            <p className="max-w-md text-sm leading-6 text-[#B8AD9E] sm:text-right">Ideas and perspectives that keep the conversation moving.</p>
+            <p className="max-w-md text-sm leading-6 text-[#CBB99F] sm:text-right">Ideas and perspectives that keep the conversation moving.</p>
           </div>
           <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {focusAreas.map((area) => {
@@ -112,7 +112,7 @@ export default function AboutPage() {
           </div>
           <blockquote className="relative max-w-4xl border-l-2 border-[#C6A16D] pl-6 sm:pl-10">
             <span aria-hidden="true" className="-ml-2 block h-12 font-serif text-7xl leading-[.8] text-[#C6A16D]">“</span>
-            <div className="space-y-6 text-base leading-7 text-[#D4C9B9] sm:text-lg sm:leading-8">
+            <div className="space-y-6 text-base leading-7 text-[#E0D2BD] sm:text-lg sm:leading-8">
               <p>I started this platform with a simple thought: there are countless stories worth telling, ideas worth exploring, and perspectives worth sharing, yet many of them never find the right space or audience.</p>
               <p>I wanted to create a space that goes beyond ordinary conversations — a place where people from different walks of life can share their journeys, experiences, challenges, and ideas. From entrepreneurs and business leaders to educators, professionals, and individuals creating change, I believe everyone has something valuable to contribute.</p>
             </div>
@@ -144,7 +144,7 @@ export default function AboutPage() {
             <p className="font-serif text-2xl leading-snug tracking-[-.025em] text-[#F3EEE6] sm:text-3xl">
               I envision this platform growing into a space for conversations, knowledge, research, creativity, and collaboration — where curiosity leads to learning, ideas lead to action, and stories connect people.
             </p>
-            <p className="mt-6 text-base leading-7 text-[#C3B9AA] sm:text-lg sm:leading-8">
+            <p className="mt-6 text-base leading-7 text-[#D8C8B2] sm:text-lg sm:leading-8">
               I&apos;m still learning, building, and figuring things out along the way. But the purpose remains simple: to give meaningful stories a voice and meaningful ideas a place to grow.
             </p>
           </div>
@@ -162,7 +162,7 @@ export default function AboutPage() {
               <p className="eyebrow text-[#D8BE9D]">Beyond the page</p>
               <h2 id="social-title" className="mt-3 font-serif text-3xl tracking-[-.045em] text-[#F3EEE6] sm:text-4xl">Continue the conversation</h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-[#B8AD9E] sm:text-right">Follow along for new stories, ideas, and conversations.</p>
+            <p className="max-w-sm text-sm leading-6 text-[#CBB99F] sm:text-right">Follow along for new stories, ideas, and conversations.</p>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {socialLinks.map((social) => {
@@ -184,11 +184,11 @@ export default function AboutPage() {
                     >
                       <Icon aria-hidden="true" className="size-5" focusable="false" style={{ color: social.iconColor }} />
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#B8AD9E] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                    <ArrowUpRight className="h-4 w-4 text-[#CBB99F] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </div>
                   <div className="mt-8">
                     <h3 className="font-serif text-2xl tracking-[-.035em] text-[#F3EEE6]">{social.name}</h3>
-                    <p className="mt-1 text-sm text-[#B8AD9E]">{social.detail}</p>
+                    <p className="mt-1 text-sm text-[#CBB99F]">{social.detail}</p>
                   </div>
                 </a>
               );

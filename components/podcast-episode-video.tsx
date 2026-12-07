@@ -10,7 +10,7 @@ export function PodcastEpisodeVideo({ videoId, title }: PodcastEpisodeVideoProps
 
   return (
     <div>
-      <div className="relative aspect-video overflow-hidden bg-[#1E1D1B]">
+      <div className="relative aspect-video overflow-hidden bg-[#17130F]">
         <iframe
           className="absolute inset-0 h-full w-full"
           src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}`}

@@ -67,12 +67,12 @@ function PodcastCard({ episode }: { episode: Podcast }) {
       <div className="flex flex-1 flex-col border-b border-[#40352B] px-1 pb-6 pt-5 transition-colors group-hover:border-[#C6A16D] motion-reduce:transition-none">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {episode.category ? <span className="inline-flex w-fit rounded-full border border-[#695538] bg-[#2A2119] px-3 py-1 text-[10px] font-semibold uppercase tracking-[.12em] text-[#E8D2AF]">{episode.category}</span> : null}
-          {episode.publishedAt ? <span className="text-[10px] uppercase tracking-[.12em] text-[#B8AD9E]">{episode.publishedAt}</span> : null}
+          {episode.publishedAt ? <span className="text-[10px] uppercase tracking-[.12em] text-[#CBB99F]">{episode.publishedAt}</span> : null}
         </div>
         <h3 className="mt-4 font-serif text-[1.65rem] leading-[1.1] tracking-[-.045em] text-[#F3EEE6] transition-colors group-hover:text-[#E3C58F] sm:text-3xl motion-reduce:transition-none">{episode.title}</h3>
-        {episode.guest ? <p className="mt-2 text-sm font-medium text-[#D4C9B9]">With {episode.guest}</p> : null}
-        {episode.guestIntroduction ? <p className="mt-1 text-xs leading-5 text-[#B8AD9E]">{episode.guestIntroduction}</p> : null}
-        <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#B8AD9E]">{episode.summary}</p>
+        {episode.guest ? <p className="mt-2 text-sm font-medium text-[#E0D2BD]">With {episode.guest}</p> : null}
+        {episode.guestIntroduction ? <p className="mt-1 text-xs leading-5 text-[#CBB99F]">{episode.guestIntroduction}</p> : null}
+        <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#CBB99F]">{episode.summary}</p>
         <Link href={`/podcasts/${episode.slug}`} className="text-link mt-5 inline-flex w-fit items-center gap-2">
           Episode details <ArrowUpRight />
         </Link>
@@ -93,8 +93,8 @@ function FeaturedPodcast({ episode }: { episode: Podcast }) {
           <Link className="transition-colors hover:text-[#D8BE9D]" href={`/podcasts/${episode.slug}`}>{episode.title}</Link>
         </h3>
         {episode.guest ? <p className="mt-3 text-sm font-medium text-[#E1D9CE]">With {episode.guest}</p> : null}
-        {episode.guestIntroduction ? <p className="mt-1 text-xs leading-5 text-[#C8C2B9]">{episode.guestIntroduction}</p> : null}
-        <p className="mt-5 text-sm leading-6 text-[#C8C2B9]">{episode.summary}</p>
+        {episode.guestIntroduction ? <p className="mt-1 text-xs leading-5 text-[#D4C3A8]">{episode.guestIntroduction}</p> : null}
+        <p className="mt-5 text-sm leading-6 text-[#D4C3A8]">{episode.summary}</p>
         <Link href={`/podcasts/${episode.slug}`} className="mt-8 inline-flex w-fit items-center gap-2 text-[10px] font-semibold uppercase tracking-[.15em] text-[#D8BE9D] transition-colors hover:text-white">
           Episode details <ArrowUpRight />
         </Link>
@@ -111,12 +111,12 @@ function FeaturedEmptyState() {
         <span className="absolute h-[68%] aspect-square rounded-full border border-[#C6A16D]/35" />
         <span className="absolute h-[48%] aspect-square rounded-full border border-[#C6A16D]/45" />
         <span className="font-serif text-[clamp(8rem,20vw,15rem)] leading-none tracking-[-.14em] text-[#E6D2B0]">UF</span>
-        <span className="absolute bottom-5 left-5 text-[9px] font-semibold uppercase tracking-[.18em] text-[#D4C9B9] sm:bottom-7 sm:left-7">Umair Farooq <span aria-hidden="true">/</span> Podcast library</span>
+        <span className="absolute bottom-5 left-5 text-[9px] font-semibold uppercase tracking-[.18em] text-[#E0D2BD] sm:bottom-7 sm:left-7">Umair Farooq <span aria-hidden="true">/</span> Podcast library</span>
       </div>
       <div className="flex flex-col justify-center px-6 py-8 text-[#F3EEE6] sm:px-9 sm:py-10 lg:col-span-5 lg:px-10 lg:py-12">
         <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-[#D8BE9D]">Featured <span aria-hidden="true" className="px-1 text-[#C6A16D]">/</span> 01</p>
         <h3 className="mt-5 max-w-[13ch] font-serif text-3xl leading-[1.04] tracking-[-.055em] sm:text-4xl">A conversation to begin with.</h3>
-        <p className="mt-5 max-w-md text-sm leading-6 text-[#C8C2B9]">A featured conversation is one selected episode highlighted at the top of the library. No episodes have been published yet; this space will fill when one is ready to share.</p>
+        <p className="mt-5 max-w-md text-sm leading-6 text-[#D4C3A8]">A featured conversation is one selected episode highlighted at the top of the library. No episodes have been published yet; this space will fill when one is ready to share.</p>
         <Link href="/book-me" className="podcast-propose-button mt-8 inline-flex w-fit items-center justify-center gap-3">
           Propose a conversation <span aria-hidden="true" className="podcast-propose-icon"><ArrowUpRight /></span>
         </Link>
@@ -135,7 +135,7 @@ function ArchiveEmptyState({ activeCategory }: { activeCategory: CategoryFilter 
           <h3 className="mt-2 font-serif text-2xl leading-tight tracking-[-.04em] text-[#F3EEE6]">
             {activeCategory === "All episodes" ? "The library is taking shape." : "No episodes found in this category."}
           </h3>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#B8AD9E]">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#CBB99F]">
             {activeCategory === "All episodes" ? "There are no published conversations to browse just yet. New episodes will appear here when they are ready to share." : `There are no published episodes in ${activeCategory} yet. Browse all topics to see the complete library.`}
           </p>
         </div>
@@ -165,7 +165,7 @@ export function PodcastLibrary({ podcasts }: PodcastLibraryProps) {
               <p className="eyebrow mb-2 text-[#D8BE9D]">01 <span aria-hidden="true" className="px-1 text-[#C6A16D]">/</span> In focus</p>
               <h2 id="featured-podcast-heading" className="font-serif text-3xl tracking-[-.05em] text-[#F3EEE6] sm:text-4xl">Featured conversation</h2>
             </div>
-            <span className="hidden pb-1 text-[10px] font-medium uppercase tracking-[.14em] text-[#B8AD9E] sm:block">A closer listen</span>
+            <span className="hidden pb-1 text-[10px] font-medium uppercase tracking-[.14em] text-[#CBB99F] sm:block">A closer listen</span>
           </div>
           {featured ? <FeaturedPodcast episode={featured} /> : <FeaturedEmptyState />}
         </section>
@@ -187,7 +187,7 @@ export function PodcastLibrary({ podcasts }: PodcastLibraryProps) {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setActiveCategory(category)}
-                    className={`rounded-full border px-4 py-2 text-[13px] font-medium tracking-[.01em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A16D] motion-reduce:transition-none ${isActive ? "border-[#C6A16D] bg-[#C6A16D] text-[#1A130D]" : "border-transparent bg-transparent text-[#C3B9AA] hover:border-[#61503B] hover:bg-[#211A14]"}`}
+                    className={`rounded-full border px-4 py-2 text-[13px] font-medium tracking-[.01em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D1AE78] motion-reduce:transition-none ${isActive ? "border-[#D1AE78] bg-[#D1AE78] text-[#1A130D]" : "border-transparent bg-transparent text-[#D8C8B2] hover:border-[#72552D] hover:bg-[#211A14]"}`}
                   >
                     {category}
                   </button>

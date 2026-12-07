@@ -49,7 +49,7 @@ export default function WritingsPage() {
             </h1>
           </div>
           <div className="max-w-md md:justify-self-end md:pb-2">
-            <p className="text-base leading-7 text-[#C3B9AA] sm:text-lg sm:leading-8">
+            <p className="text-base leading-7 text-[#D8C8B2] sm:text-lg sm:leading-8">
               Essays, reflections, opinions and shorter thoughts on society, relationships, human behaviour, consciousness, existence, philosophy and free will.
             </p>
             <p className="mt-8 border-t border-[#40352B] pt-4 text-[0.68rem] uppercase tracking-[.2em] text-[#D8BE9D]">
@@ -82,7 +82,7 @@ async function PublishedWritings() {
   return (
     <section aria-label="Writing library" className="pt-10 sm:pt-14">
       {error ? (
-        <p className="border-y border-[#40352B] py-8 text-sm leading-7 text-[#B8AD9E]" role="alert">
+        <p className="border-y border-[#40352B] py-8 text-sm leading-7 text-[#CBB99F]" role="alert">
           Writings could not be loaded right now. Please try again later.
         </p>
       ) : (

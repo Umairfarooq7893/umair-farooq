@@ -22,7 +22,7 @@ export default function PodcastsPage() {
           </div>
           <div className="lg:col-span-4 lg:col-start-9 lg:pb-2">
             <p className="mb-3 text-[10px] font-semibold uppercase tracking-[.16em] text-[#D8BE9D]">A listening room for ideas</p>
-            <p className="max-w-md border-l border-[#C6A16D] pl-5 text-base leading-7 text-[#C3B9AA] sm:text-lg sm:leading-8">
+            <p className="max-w-md border-l border-[#D1AE78] pl-5 text-base leading-7 text-[#D8C8B2] sm:text-lg sm:leading-8">
               A home for unhurried conversations with people and ideas that invite a closer listen.
             </p>
           </div>
@@ -44,7 +44,7 @@ async function PublishedPodcasts() {
   return (
     <div className="mt-14 sm:mt-16 lg:mt-20">
       {error ? (
-        <p className="mb-8 border-y border-[#40352B] py-5 text-sm leading-7 text-[#B8AD9E]" role="alert">
+        <p className="mb-8 border-y border-[#40352B] py-5 text-sm leading-7 text-[#CBB99F]" role="alert">
           New podcasts could not be loaded right now. Please try again later.
         </p>
       ) : null}

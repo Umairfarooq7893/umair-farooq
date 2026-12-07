@@ -61,8 +61,8 @@ async function PodcastDetails({ params }: PodcastPageProps) {
           <h1 className="page-title font-serif">{podcast.title}</h1>
           {podcast.guest ? (
             <div className="mt-4">
-              <p className="text-lg font-medium text-[#D4C9B9]">With {podcast.guest}</p>
-              {podcast.guestIntroduction ? <p className="mt-1 max-w-3xl text-sm leading-6 text-[#B8AD9E]">{podcast.guestIntroduction}</p> : null}
+              <p className="text-lg font-medium text-[#E0D2BD]">With {podcast.guest}</p>
+              {podcast.guestIntroduction ? <p className="mt-1 max-w-3xl text-sm leading-6 text-[#CBB99F]">{podcast.guestIntroduction}</p> : null}
             </div>
           ) : null}
           <p className="page-description mt-5 max-w-3xl">{podcast.summary}</p>
