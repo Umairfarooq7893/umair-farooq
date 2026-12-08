@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { isAuthorizedAdmin } from '@/lib/supabase/admin'
 
 export async function proxy(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request })
@@ -30,6 +31,31 @@ export async function proxy(request: NextRequest) {
       },
     }
   )
+
+  const pathname = request.nextUrl.pathname
+  const isDashboardRoute =
+    pathname === '/dashboard' || pathname.startsWith('/dashboard/')
+
+  if (isDashboardRoute) {
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser()
+
+    if (error || !isAuthorizedAdmin(user)) {
+      const loginUrl = new URL('/login', request.url)
+      const redirectResponse = NextResponse.redirect(loginUrl)
+
+      supabaseResponse.cookies.getAll().forEach((cookie) => {
+        redirectResponse.cookies.set(cookie)
+      })
+      redirectResponse.headers.set('Cache-Control', 'private, no-store, max-age=0')
+      return redirectResponse
+    }
+
+    supabaseResponse.headers.set('Cache-Control', 'private, no-store, max-age=0')
+    return supabaseResponse
+  }
 
   await supabase.auth.getClaims()
 
