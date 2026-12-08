@@ -20,7 +20,6 @@ const quickFacts = [
   { label: "Full name", value: "Umair Farooq" },
   { label: "Age", value: "19" },
   { label: "Birthplace", value: "Kashmir, India" },
-  { label: "Hometown", value: "Kashmir, India" },
   { label: "Current base", value: "Hyderabad, India" },
   { label: "Education", value: "IT Engineering Student, CBIT Hyderabad" },
   { label: "Profession", value: "Entrepreneur, Podcaster, Writer, Engineering Student" },
