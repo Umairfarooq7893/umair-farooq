@@ -83,13 +83,7 @@ export default function FAQPage() {
         </header>
 
         <section aria-label="Frequently asked questions" className="mx-auto mt-10 max-w-4xl sm:mt-14">
-          <Suspense
-            fallback={
-              <p className="animate-pulse border-y border-[#40352B] py-8 text-sm text-[#D8C8B2]" role="status">
-                Loading questions…
-              </p>
-            }
-          >
+          <Suspense fallback={null}>
             <FAQContent />
           </Suspense>
         </section>
