@@ -175,14 +175,14 @@ export default function AboutPage() {
             </div>
             <p className="max-w-md text-sm leading-6 text-[#CBB99F] sm:text-right">Ideas and perspectives that keep the conversation moving.</p>
           </div>
-          <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <ul className="mt-8 flex flex-wrap gap-2.5 sm:gap-3 xl:grid xl:grid-cols-5">
             {focusAreas.map((area) => {
               const Icon = area.icon;
 
               return (
-                <li key={area.name} className={`flex min-h-16 min-w-0 items-center gap-2 rounded-full border px-3 py-3 sm:gap-3 sm:px-4 ${area.className}`}>
-                  <Icon aria-hidden="true" className="size-5 shrink-0" />
-                  <span className={`min-w-0 break-words text-xs sm:text-sm ${area.labelClass}`}>{area.name}</span>
+                <li key={area.name} className={`flex min-h-12 max-w-full items-center gap-2.5 rounded-full border px-4 py-2.5 sm:min-h-14 sm:gap-3 sm:px-5 sm:py-3 ${area.className}`}>
+                  <Icon aria-hidden="true" className="size-4 shrink-0 sm:size-5" />
+                  <span className={`whitespace-nowrap text-[13px] sm:text-sm ${area.labelClass}`}>{area.name}</span>
                 </li>
               );
             })}
