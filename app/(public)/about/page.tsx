@@ -254,13 +254,7 @@ export default function AboutPage() {
               Key moments, chapters, and turning points that shaped this work.
             </p>
           </div>
-          <Suspense
-            fallback={
-              <p className="animate-pulse text-sm text-[#B8AEA0]" role="status">
-                Loading timeline…
-              </p>
-            }
-          >
+          <Suspense fallback={null}>
             <TimelineContent />
           </Suspense>
         </section>

@@ -109,13 +109,7 @@ export default function BiographyPage() {
             </p>
           </div>
         </header>
-        <Suspense
-          fallback={
-            <p className="mt-12 animate-pulse text-sm text-[#D8C8B2]" role="status">
-              Loading biography…
-            </p>
-          }
-        >
+        <Suspense fallback={null}>
           <BiographyStory />
         </Suspense>
       </div>

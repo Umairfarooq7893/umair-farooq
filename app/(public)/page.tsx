@@ -9,6 +9,7 @@ import { podcasts, type Podcast } from "@/lib/content";
 import { toPublishedPodcast } from "@/lib/podcasts";
 import { pageMetadata } from "@/lib/seo";
 import { createClient } from "@/lib/supabase/server";
+import { isWritingCategory } from "@/lib/writing-categories";
 
 export const metadata = pageMetadata(
   "Home",
@@ -189,9 +190,10 @@ async function loadPublishedWritings() {
   try {
     const result = await supabase
       .from("writings")
-      .select("id, title, content, created_at")
+      .select("id, title, content, category, created_at")
       .eq("published", true)
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })
+      .limit(3);
 
     outcome = result.error ? "error" : "success";
     return result;
@@ -203,7 +205,13 @@ async function loadPublishedWritings() {
   }
 }
 
-async function LatestWriting() {
+function formatWritingDate(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Writings & Thoughts";
+  return new Intl.DateTimeFormat("en", { dateStyle: "long" }).format(date);
+}
+
+async function LatestWritings() {
   const { data, error } = await loadPublishedWritings();
 
   if (error) {
@@ -212,49 +220,54 @@ async function LatestWriting() {
         className="rounded border border-[#2A221A] bg-[#14100C] px-5 py-4 text-sm leading-6 text-[#CBB99F]"
         role="alert"
       >
-        The latest writing could not be loaded right now.
+        The latest writings could not be loaded right now.
       </p>
     );
   }
 
-  const writing = (data ?? []).find((item) => item.content.trim().length > 0);
-  if (!writing) return null;
-
-  const firstParagraph = writing.content.trim().split(/\n\s*\n/, 1)[0] ?? "";
-  const summary =
-    firstParagraph.length > 220
-      ? `${firstParagraph.slice(0, 217)}...`
-      : firstParagraph;
+  const latestWritings = (data ?? [])
+    .filter((item) => item.content.trim().length > 0)
+    .slice(0, 3);
+  if (latestWritings.length === 0) return null;
 
   return (
-    <section
-      aria-labelledby="latest-writing-title"
-      className="overflow-hidden rounded-md border border-[#241D16] bg-[#110D0A]"
-    >
-      <div className="grid md:grid-cols-[.65fr_1.35fr]">
-        <div className="flex flex-col justify-between border-b border-[#241D16] bg-[#16110D] p-6 md:border-b-0 md:border-r sm:p-9">
-          <p className="eyebrow text-[#D1AE78]">From the journal</p>
-          <h2
-            id="latest-writing-title"
-            className="mt-8 font-serif text-3xl tracking-[-.03em] text-[#F3EEE6] sm:text-4xl"
-          >
-            Latest writing
-          </h2>
-        </div>
-        <div className="p-6 sm:p-9">
+    <div className="grid gap-5 md:grid-cols-3 md:gap-6">
+      {latestWritings.map((writing) => {
+        const firstParagraph = writing.content.trim().split(/\n\s*\n/, 1)[0] ?? "";
+        const summary =
+          firstParagraph.length > 200
+            ? `${firstParagraph.slice(0, 197)}...`
+            : firstParagraph;
+
+        return (
           <Link
+            key={writing.id}
             href={`/writings/${writing.id}`}
-            className="group font-serif text-2xl leading-tight tracking-[-.025em] text-[#F3EEE6] transition-colors hover:text-[#D1AE78] sm:text-3xl"
+            className="group flex h-full flex-col rounded-md border border-[#241D16] bg-[#110D0A] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#D1AE78]/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D1AE78]"
           >
-            {writing.title}
-            <ArrowUpRight className="ml-2 inline h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="eyebrow text-[#D1AE78]">
+                {formatWritingDate(writing.created_at)}
+              </p>
+              {isWritingCategory(writing.category) ? (
+                <span className="border border-[#695538] bg-[#2A2119] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[.1em] text-[#E8D2AF]">
+                  {writing.category}
+                </span>
+              ) : null}
+            </div>
+            <h3 className="mt-4 font-serif text-2xl leading-tight tracking-[-.03em] text-[#F3EEE6] transition-colors group-hover:text-[#D1AE78]">
+              {writing.title}
+            </h3>
+            <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#A89E91]">
+              {summary}
+            </p>
+            <span className="mt-auto inline-flex items-center gap-2 pt-5 text-xs font-medium text-[#D1AE78]">
+              Read piece <ArrowUpRight />
+            </span>
           </Link>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-[#A89E91] sm:text-base">
-            {summary}
-          </p>
-        </div>
-      </div>
-    </section>
+        );
+      })}
+    </div>
   );
 }
 
@@ -473,11 +486,31 @@ export default function HomePage() {
         </Suspense>
       </section>
 
-      <div className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-10 sm:pb-20 lg:px-12">
+      <section
+        aria-labelledby="latest-writings-title"
+        className="mx-auto max-w-[1280px] border-t border-[#221B15] px-5 py-16 sm:px-10 sm:py-20 lg:px-12"
+      >
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-5 sm:mb-10">
+          <div>
+            <p className="eyebrow mb-3 text-[#D1AE78]">From the journal</p>
+            <h2
+              id="latest-writings-title"
+              className="font-serif text-3xl tracking-[-.03em] text-white sm:text-4xl"
+            >
+              Latest writings
+            </h2>
+          </div>
+          <Link
+            href="/writings"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#D1AE78] transition-colors hover:text-[#E3C58F]"
+          >
+            All writings <ArrowUpRight />
+          </Link>
+        </div>
         <Suspense fallback={null}>
-          <LatestWriting />
+          <LatestWritings />
         </Suspense>
-      </div>
+      </section>
 
       <div className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-10 lg:px-12">
         <Suspense fallback={null}>

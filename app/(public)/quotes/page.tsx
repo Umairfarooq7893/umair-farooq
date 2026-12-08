@@ -121,16 +121,7 @@ export default function QuotesPage() {
         </header>
 
         <section aria-label="Quotes collection" className="mt-12 sm:mt-16">
-          <Suspense
-            fallback={
-              <p
-                className="animate-pulse border-y border-[#221B15] py-8 text-sm text-[#A89E91]"
-                role="status"
-              >
-                Loading quotes…
-              </p>
-            }
-          >
+          <Suspense fallback={null}>
             <QuotesContent />
           </Suspense>
         </section>
