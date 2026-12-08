@@ -18,18 +18,16 @@ export const metadata = pageMetadata(
 
 const quickFacts = [
   { label: "Full name", value: "Umair Farooq" },
-  { label: "Date of birth", value: "04-08-2007" },
   { label: "Age", value: "19" },
-  { label: "Birthplace", value: "Srinagar, Kashmir" },
-  { label: "Hometown", value: "Parigam" },
-  { label: "Current base", value: "Kokapet, Hyderabad" },
+  { label: "Birthplace", value: "Kashmir, India" },
+  { label: "Hometown", value: "Kashmir, India" },
+  { label: "Current base", value: "Hyderabad, India" },
   { label: "Education", value: "IT Engineering Student, CBIT Hyderabad" },
-  { label: "Profession", value: "Entrepreneur, writer, podcaster" },
+  { label: "Profession", value: "Entrepreneur, Podcaster, Writer, Engineering Student" },
   { label: "Father", value: "Farooq Ahmad Mir" },
-  { label: "Mother's name", value: "Kulsuma" },
   { label: "Family business", value: "R/F Traders" },
   { label: "Podcast", value: "Curiosity with Umair Farooq" },
-  { label: "Book", value: "Upcoming" },
+  { label: "Book", value: "In Progress" },
   { label: "Religion", value: "Islam" },
   { label: "Languages", value: "English, Hindi, Urdu" },
 ] as const;
