@@ -1,5 +1,7 @@
+import { metric } from "@vercel/functions";
 import Image from "next/image";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import {
   FaGraduationCap,
   FaGlobe,
@@ -13,6 +15,8 @@ import {
 import { ArrowUpRight } from "@/components/icons";
 import { InstagramHighlights } from "@/components/instagram-highlights";
 import { pageMetadata } from "@/lib/seo";
+import { createClient } from "@/lib/supabase/server";
+import type { TimelineEntry } from "@/lib/timeline";
 
 export const metadata = pageMetadata("About", "Discover why Umair Farooq built a platform for meaningful stories, ideas, and conversations.", "/about");
 
@@ -52,6 +56,86 @@ const socialLinks = [
     iconBackground: "#FCECEC",
   },
 ];
+
+async function loadTimelineEntries() {
+  await connection();
+  const supabase = await createClient();
+  const startedAt = performance.now();
+  let outcome = "error";
+
+  try {
+    const result = await supabase
+      .from("timeline")
+      .select("id, year, title, description, display_order, created_at")
+      .order("display_order", { ascending: true })
+      .order("created_at", { ascending: true });
+
+    outcome = result.error ? "error" : "success";
+    return result;
+  } finally {
+    metric("timeline.fetch", 1, { outcome });
+    metric("timeline.fetch.duration_ms", performance.now() - startedAt, {
+      outcome,
+    });
+  }
+}
+
+async function TimelineContent() {
+  const { data, error } = await loadTimelineEntries();
+
+  if (error) {
+    return (
+      <p
+        className="border-y border-[#40352B] py-6 text-sm leading-7 text-[#CBB99F]"
+        role="alert"
+      >
+        Timeline milestones could not be loaded right now. Please try again later.
+      </p>
+    );
+  }
+
+  const entries = (data ?? []) as TimelineEntry[];
+
+  if (entries.length === 0) {
+    return (
+      <p className="border-l-2 border-[#D1AE78] pl-5 text-base leading-8 text-[#B8AEA0]">
+        Milestones are being added. Check back soon.
+      </p>
+    );
+  }
+
+  return (
+    <ol className="relative space-y-12 pl-8 sm:space-y-14 sm:pl-12">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-2 left-[7px] top-3 w-px bg-gradient-to-b from-[#D1AE78]/80 via-[#40352B] to-transparent"
+      />
+      {entries.map((entry) => (
+        <li key={entry.id} className="relative">
+          <span
+            aria-hidden="true"
+            className="absolute -left-8 top-2 flex size-4 items-center justify-center rounded-full border border-[#D1AE78] bg-[#0D0A08] ring-4 ring-[#0D0A08] sm:-left-12 sm:top-2.5"
+          >
+            <span className="size-1.5 rounded-full bg-[#D1AE78]" />
+          </span>
+          <div className="grid gap-2 md:grid-cols-[150px_1fr] md:items-baseline md:gap-10">
+            <p className="font-serif text-3xl font-medium leading-none tracking-[-.04em] text-[#D1AE78] tabular-nums sm:text-4xl">
+              {entry.year}
+            </p>
+            <div>
+              <h3 className="font-serif text-2xl leading-snug tracking-[-.03em] text-white sm:text-3xl">
+                {entry.title}
+              </h3>
+              <p className="mt-3 max-w-2xl whitespace-pre-line text-sm leading-7 text-[#B8AEA0] sm:text-base sm:leading-8">
+                {entry.description}
+              </p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export default function AboutPage() {
   return (
@@ -148,6 +232,37 @@ export default function AboutPage() {
               I&apos;m still learning, building, and figuring things out along the way. But the purpose remains simple: to give meaningful stories a voice and meaningful ideas a place to grow.
             </p>
           </div>
+        </section>
+
+        <section
+          aria-labelledby="timeline-title"
+          className="mt-24 border-b border-[#40352B] pb-16 sm:mt-32 sm:pb-24 lg:pb-28"
+        >
+          <div className="mb-12 grid gap-4 lg:grid-cols-[.55fr_1.45fr] lg:items-end lg:gap-16">
+            <div>
+              <p className="eyebrow text-[#D1AE78]">
+                04 <span className="px-2">/</span> The timeline
+              </p>
+              <h2
+                id="timeline-title"
+                className="mt-4 font-serif text-4xl tracking-[-.05em] text-white sm:text-5xl"
+              >
+                Milestones along the way
+              </h2>
+            </div>
+            <p className="max-w-2xl text-sm leading-7 text-[#B8AEA0] sm:text-base">
+              Key moments, chapters, and turning points that shaped this work.
+            </p>
+          </div>
+          <Suspense
+            fallback={
+              <p className="animate-pulse text-sm text-[#B8AEA0]" role="status">
+                Loading timeline…
+              </p>
+            }
+          >
+            <TimelineContent />
+          </Suspense>
         </section>
 
         <Suspense
