@@ -59,14 +59,12 @@ async function loadPublishedReels() {
         (thumbnail) => thumbnail.shortcode === parsedUrl.shortcode,
       )?.thumbnailUrl
 
-      if (!thumbnailUrl) return []
-
       return [{
         id: reel.id,
         title: reel.title,
         url: parsedUrl.url,
         shortcode: parsedUrl.shortcode,
-        thumbnailUrl,
+        ...(thumbnailUrl ? { thumbnailUrl } : {}),
       }]
     })
     const configuredReels = reelThumbnails

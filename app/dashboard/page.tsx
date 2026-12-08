@@ -339,6 +339,23 @@ export default async function DashboardPage() {
                   Open editor
                 </span>
               </Link>
+
+              <Link
+                className="group flex min-h-40 items-start justify-between gap-4 rounded-2xl border border-[#e4ded5] bg-[#fbfaf7] p-5 transition hover:border-[#cdb99f] hover:bg-white sm:p-6"
+                href="/dashboard/quotes"
+              >
+                <div>
+                  <h3 className="font-serif text-xl tracking-[-0.035em] text-[#292722]">
+                    Manage Quotes
+                  </h3>
+                  <p className="mt-2 max-w-sm text-sm leading-6 text-[#6d685f]">
+                    Add and remove philosophical quotes on your public Quotes page.
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full border border-[#d5c3ad]/70 bg-[#f6f1e9] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#6b543b] transition group-hover:bg-[#efe5d6]">
+                  Open editor
+                </span>
+              </Link>
             </div>
           </section>
         </div>

@@ -5,6 +5,7 @@ const footerLinks = [
   { label: "FAQ", href: "/faq" },
   { label: "Biography", href: "/biography" },
   { label: "Podcasts", href: "/podcasts" },
+  { label: "Quotes", href: "/quotes" },
   { label: "Writings & Thoughts", href: "/writings" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
