@@ -9,9 +9,9 @@ export default function BookMePage() {
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-start gap-12 px-5 py-14 sm:px-10 sm:py-20 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-24 lg:px-16 lg:py-28">
         <section aria-labelledby="book-me-title" className="self-start pt-2">
           <p className="text-[10px] font-semibold uppercase leading-relaxed tracking-[.16em] text-[#D5C3AD]">Podcast · Collaboration · Conversation</p>
-          <h1 id="book-me-title" className="mt-6 max-w-[10ch] font-serif text-[clamp(2.7rem,6.3vw,6.2rem)] font-normal leading-[.98] tracking-[-.065em]">Let’s start a conversation.</h1>
+          <h1 id="book-me-title" className="mt-6 max-w-[10ch] font-serif text-[clamp(2.7rem,6.3vw,6.2rem)] font-normal leading-[.98] tracking-[-.065em]">Have a story worth telling?</h1>
           <p className="mt-6 max-w-[36rem] text-base leading-[1.85] text-[#E0D2BD] sm:text-lg">
-            Whether you have a story to share, an idea to collaborate on, or an institutional conversation in mind, I’d be glad to hear from you.
+            Whether you want to share a story, an idea, or an institutional conversation, I’d be glad to hear from you.
           </p>
 
           <aside className="mt-10 max-w-[29rem] border-l-2 border-[#D1AE78] bg-[#17130F] px-5 py-5">

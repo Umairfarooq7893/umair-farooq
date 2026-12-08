@@ -40,7 +40,7 @@ export function BookingRequestForm() {
       email: "Email address",
       requestType: "Request type",
       preferredLocation: "Preferred location",
-      topic: "Topic / Purpose",
+      topic: "What is your story or pitch?",
     });
 
     if (!requestTypes.some((option) => option.value === values.get("requestType"))) {
@@ -146,7 +146,7 @@ export function BookingRequestForm() {
           <input className={inputClass} name="preferredDate" type="date" />
         </label>
         <label className={`${fieldClass} col-span-full`}>
-          <span>Topic / Purpose <span aria-hidden="true" className="text-[#D5C3AD]">*</span></span>
+          <span>What is your story or pitch? <span aria-hidden="true" className="text-[#D5C3AD]">*</span></span>
           <textarea className={`${inputClass} min-h-[9rem] resize-y leading-relaxed`} name="topic" rows={5} placeholder="What would you like to discuss?" required aria-invalid={Boolean(errors.topic)} aria-describedby={errors.topic ? "booking-topic-error" : undefined} onChange={() => clearError("topic")} />
           <ErrorText id="booking-topic-error">{errors.topic}</ErrorText>
         </label>
@@ -154,7 +154,7 @@ export function BookingRequestForm() {
 
       <div className="mt-7 flex flex-wrap items-center gap-4">
         <button type="submit" disabled={submissionState === "pending"} className="inline-flex min-h-[3.1rem] items-center justify-center gap-6 border border-[#D1AE78] bg-[#D1AE78] px-5 py-3 text-xs font-bold uppercase tracking-[.08em] text-[#1A130D] transition-colors hover:border-[#E3C58F] hover:bg-[#E3C58F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3EEE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17130F] motion-reduce:transition-none">
-          {submissionState === "pending" ? "Sending..." : "Send Request"} <span aria-hidden="true">↗</span>
+          {submissionState === "pending" ? "Sending..." : "Submit Pitch"} <span aria-hidden="true">↗</span>
         </button>
         <p className="text-xs leading-relaxed text-[#D4C3A8]">All requests are subject to confirmation.</p>
       </div>
