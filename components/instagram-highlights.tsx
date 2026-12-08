@@ -6,11 +6,6 @@ import { InstagramReelGallery, type InstagramReel } from './instagram-reel-galle
 
 const reelThumbnails = [
   {
-    shortcode: 'DaadeF4tiDE',
-    title: 'Insights from an Educational Leader',
-    thumbnailUrl: '/instagram/reel-01.jpg',
-  },
-  {
     shortcode: 'DZ7Xn9-xNoO',
     title: 'Prof C V Narasimulu, Principal CBIT Hyderabad',
     thumbnailUrl: '/instagram/reel-02.jpg',
@@ -53,10 +48,12 @@ async function loadPublishedReels() {
     const publishedReels = (data ?? []).flatMap((reel) => {
       const parsedUrl = parseInstagramReelUrl(reel.reel_url)
       if (!parsedUrl) return []
-      publishedShortcodes.add(parsedUrl.shortcode)
+      const normalizedShortcode = parsedUrl.shortcode.toLowerCase()
+      publishedShortcodes.add(normalizedShortcode)
 
       const thumbnailUrl = reelThumbnails.find(
-        (thumbnail) => thumbnail.shortcode === parsedUrl.shortcode,
+        (thumbnail) =>
+          thumbnail.shortcode.toLowerCase() === normalizedShortcode,
       )?.thumbnailUrl
 
       return [{
@@ -68,7 +65,7 @@ async function loadPublishedReels() {
       }]
     })
     const configuredReels = reelThumbnails
-      .filter((reel) => !publishedShortcodes.has(reel.shortcode))
+      .filter((reel) => !publishedShortcodes.has(reel.shortcode.toLowerCase()))
       .map((reel) => ({
         id: `featured-${reel.shortcode}`,
         title: reel.title,
