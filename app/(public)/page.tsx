@@ -294,7 +294,7 @@ export default function HomePage() {
                 href="/book-me"
                 className="inline-flex min-h-12 items-center justify-center rounded-[4px] border border-[#D1AE78]/45 bg-transparent px-6 py-3 text-sm font-medium text-[#F3EEE6] transition-colors hover:border-[#D1AE78] hover:bg-[#D1AE78]/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D1AE78]"
               >
-                Request a Booking
+                Book a Podcast
               </Link>
             </div>
           </div>

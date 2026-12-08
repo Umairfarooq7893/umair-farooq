@@ -9,7 +9,7 @@ const navigation = [
   { label: "About", href: "/about", matchPrefix: true },
   { label: "Podcast", href: "/podcasts", matchPrefix: true },
   { label: "Quotes", href: "/quotes", matchPrefix: true },
-  { label: "Be a Guest", href: "/book-me", matchPrefix: true },
+  { label: "Book a Podcast", href: "/book-me", matchPrefix: true },
   { label: "FAQ", href: "/faq", matchPrefix: true },
   { label: "Contact", href: "/contact", matchPrefix: true },
 ];
