@@ -79,21 +79,21 @@ export function InstagramReelGallery({
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="flex h-full w-full flex-col justify-between bg-[linear-gradient(155deg,#2A1F14_0%,#17130F_55%,#0D0A08_100%)] p-5 text-left"
+                    className="flex h-full w-full flex-col bg-[linear-gradient(155deg,#2A1F14_0%,#17130F_55%,#0D0A08_100%)] p-5 text-left"
                   >
                     <span className="relative z-[1] flex shrink-0 items-center justify-between text-[9px] font-semibold uppercase tracking-[.16em] text-[#D8BE9D]">
                       <span>Instagram Reel</span>
                       <span className="font-serif text-xs tracking-[-.08em] text-[#D1AE78]">UF</span>
                     </span>
-                    <span className="relative my-2 flex flex-1 items-center justify-center">
-                      <span className="pointer-events-none absolute aspect-square w-[92%] rounded-full border border-[#D1AE78]/15" />
-                      <span className="pointer-events-none absolute aspect-square w-[64%] rounded-full border border-[#D1AE78]/25" />
+                    <span className="relative z-[1] mt-4 line-clamp-3 shrink-0 pb-6 font-serif text-base leading-snug tracking-[-.02em] text-[#F3EEE6] sm:text-lg">
+                      {reel.title}
+                    </span>
+                    <span className="relative flex flex-1 items-center justify-center">
+                      <span className="pointer-events-none absolute aspect-square w-[82%] rounded-full border border-[#D1AE78]/15" />
+                      <span className="pointer-events-none absolute aspect-square w-[56%] rounded-full border border-[#D1AE78]/25" />
                       <span className="relative z-[1]">
                         <ReelPlayBadge />
                       </span>
-                    </span>
-                    <span className="relative z-[1] line-clamp-3 shrink-0 pt-2 font-serif text-base leading-snug tracking-[-.02em] text-[#F3EEE6] sm:text-lg">
-                      {reel.title}
                     </span>
                   </span>
                 )}
