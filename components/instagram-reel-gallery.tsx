@@ -11,6 +11,16 @@ export type InstagramReel = {
   thumbnailUrl?: string
 }
 
+function ReelPlayBadge() {
+  return (
+    <span className="grid size-14 place-items-center rounded-full border border-white/75 bg-black/45 text-white shadow-lg backdrop-blur-sm transition-colors group-hover:bg-black/60">
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-0.5 size-6 fill-current">
+        <path d="M8.25 5.76c0-.76.83-1.23 1.49-.84l10.03 6.03a1.22 1.22 0 0 1 0 2.1L9.74 19.08a.97.97 0 0 1-1.49-.83V5.76Z" />
+      </svg>
+    </span>
+  )
+}
+
 export function InstagramReelGallery({
   reels,
   hasError,
@@ -54,36 +64,39 @@ export function InstagramReelGallery({
             >
               <span className="relative block aspect-[9/16] overflow-hidden bg-[#17130F]">
                 {reel.thumbnailUrl ? (
-                  <Image
-                    src={reel.thumbnailUrl}
-                    alt=""
-                    fill
-                    sizes="(max-width: 639px) 76vw, 260px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.035] group-focus-visible:scale-[1.035] motion-reduce:transition-none"
-                  />
+                  <>
+                    <Image
+                      src={reel.thumbnailUrl}
+                      alt=""
+                      fill
+                      sizes="(max-width: 639px) 76vw, 260px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.035] group-focus-visible:scale-[1.035] motion-reduce:transition-none"
+                    />
+                    <span className="absolute inset-0 grid place-items-center">
+                      <ReelPlayBadge />
+                    </span>
+                  </>
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 flex flex-col justify-between bg-[linear-gradient(155deg,#2A1F14_0%,#17130F_55%,#0D0A08_100%)] p-5 text-left"
+                    className="flex h-full w-full flex-col justify-between bg-[linear-gradient(155deg,#2A1F14_0%,#17130F_55%,#0D0A08_100%)] p-5 text-left"
                   >
-                    <span className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[110%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D1AE78]/15" />
-                    <span className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[74%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D1AE78]/25" />
-                    <span className="relative flex items-center justify-between text-[9px] font-semibold uppercase tracking-[.16em] text-[#D8BE9D]">
+                    <span className="relative z-[1] flex shrink-0 items-center justify-between text-[9px] font-semibold uppercase tracking-[.16em] text-[#D8BE9D]">
                       <span>Instagram Reel</span>
                       <span className="font-serif text-xs tracking-[-.08em] text-[#D1AE78]">UF</span>
                     </span>
-                    <span className="relative line-clamp-3 font-serif text-lg leading-snug tracking-[-.025em] text-[#F3EEE6]">
+                    <span className="relative my-2 flex flex-1 items-center justify-center">
+                      <span className="pointer-events-none absolute aspect-square w-[92%] rounded-full border border-[#D1AE78]/15" />
+                      <span className="pointer-events-none absolute aspect-square w-[64%] rounded-full border border-[#D1AE78]/25" />
+                      <span className="relative z-[1]">
+                        <ReelPlayBadge />
+                      </span>
+                    </span>
+                    <span className="relative z-[1] line-clamp-3 shrink-0 pt-2 font-serif text-base leading-snug tracking-[-.02em] text-[#F3EEE6] sm:text-lg">
                       {reel.title}
                     </span>
                   </span>
                 )}
-                <span className="absolute inset-0 grid place-items-center">
-                  <span className="grid size-14 place-items-center rounded-full border border-white/75 bg-black/45 text-white shadow-lg backdrop-blur-sm transition-colors group-hover:bg-black/60">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-0.5 size-6 fill-current">
-                      <path d="M8.25 5.76c0-.76.83-1.23 1.49-.84l10.03 6.03a1.22 1.22 0 0 1 0 2.1L9.74 19.08a.97.97 0 0 1-1.49-.83V5.76Z" />
-                    </svg>
-                  </span>
-                </span>
               </span>
             </button>
             <a
