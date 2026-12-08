@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const navigation = [
+  { label: "Biography", href: "/biography", path: "/biography" },
   { label: "Podcasts", href: "/podcasts", path: "/podcasts" },
   { label: "Writings & Thoughts", href: "/writings", path: "/writings" },
   { label: "About", href: "/about", path: "/about" },
