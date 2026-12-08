@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 
 const footerLinks = [
+  { label: "FAQ", href: "/faq" },
   { label: "Biography", href: "/biography" },
   { label: "Podcasts", href: "/podcasts" },
   { label: "Writings & Thoughts", href: "/writings" },
