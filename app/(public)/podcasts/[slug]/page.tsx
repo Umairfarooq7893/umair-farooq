@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cache } from "react";
+import { cache, Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -37,7 +37,15 @@ export async function generateMetadata({ params }: PodcastPageProps): Promise<Me
     : { title: "Podcast not found", robots: { index: false, follow: false } };
 }
 
-export default async function PodcastDetailPage({ params }: PodcastPageProps) {
+export default function PodcastDetailPage({ params }: PodcastPageProps) {
+  return (
+    <Suspense fallback={null}>
+      <PodcastDetails params={params} />
+    </Suspense>
+  );
+}
+
+async function PodcastDetails({ params }: PodcastPageProps) {
   const { slug } = await params;
   const podcast = await findPodcast(slug);
   if (!podcast) notFound();
@@ -47,14 +55,14 @@ export default async function PodcastDetailPage({ params }: PodcastPageProps) {
       <article className="page-shell">
         <Link href="/podcasts" className="back-link">← All episodes</Link>
         <header className="page-intro mt-10">
-          <p className="eyebrow mb-5 text-[#80674F]">
-            Podcast episode <span aria-hidden="true" className="px-2 text-[#B89B7A]">/</span> {podcast.category}
+          <p className="eyebrow mb-5 text-[#D8BE9D]">
+            Podcast episode <span aria-hidden="true" className="px-2 text-[#C6A16D]">/</span> {podcast.category}
           </p>
           <h1 className="page-title font-serif">{podcast.title}</h1>
           {podcast.guest ? (
             <div className="mt-4">
-              <p className="text-lg font-medium text-[#4F4B45]">With {podcast.guest}</p>
-              {podcast.guestIntroduction ? <p className="mt-1 max-w-3xl text-sm leading-6 text-[#6D685F]">{podcast.guestIntroduction}</p> : null}
+              <p className="text-lg font-medium text-[#E0D2BD]">With {podcast.guest}</p>
+              {podcast.guestIntroduction ? <p className="mt-1 max-w-3xl text-sm leading-6 text-[#CBB99F]">{podcast.guestIntroduction}</p> : null}
             </div>
           ) : null}
           <p className="page-description mt-5 max-w-3xl">{podcast.summary}</p>

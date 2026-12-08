@@ -8,7 +8,7 @@ export type InstagramReel = {
   title: string
   url: string
   shortcode: string
-  thumbnailUrl: string
+  thumbnailUrl?: string
 }
 
 export function InstagramReelGallery({
@@ -34,25 +34,26 @@ export function InstagramReelGallery({
 
   return (
     <>
+      {hasError ? (
+        <p className="mb-4 text-sm leading-7 text-[#CBB99F]" role="alert">
+          Instagram Reels could not be loaded right now. Please try again later.
+        </p>
+      ) : null}
       <ul
         aria-label="Instagram Reels"
-        className="hide-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F]"
+        className="hide-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A16D]"
         tabIndex={0}
       >
-        {hasError ? (
-          <li className="w-full border-y border-[#D5C3AD] py-6 text-sm leading-7 text-[#6D685F]" role="alert">
-            Instagram Reels could not be loaded right now. Please try again later.
-          </li>
-        ) : reels.length ? (
-          reels.map((reel) => (
-            <li key={reel.id} className="w-[min(76vw,260px)] shrink-0 snap-start">
-              <button
-                type="button"
-                onClick={() => setSelectedReel(reel)}
-                aria-label={`Play Instagram Reel: ${reel.title}`}
-                className="group relative block w-full overflow-hidden rounded-2xl border border-[#D5C3AD]/70 shadow-[0_18px_45px_rgba(54,43,32,0.14)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F]"
-              >
-                <span className="relative block aspect-[9/16] overflow-hidden">
+        {reels.map((reel) => (
+          <li key={reel.id} className="w-[min(76vw,260px)] shrink-0 snap-start">
+            <button
+              type="button"
+              onClick={() => setSelectedReel(reel)}
+              aria-label={`Play Instagram Reel: ${reel.title}`}
+              className="group relative block w-full overflow-hidden rounded-2xl border border-[#40352B] shadow-[0_18px_45px_rgba(0,0,0,0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A16D]"
+            >
+              <span className="relative block aspect-[9/16] overflow-hidden bg-[#17130F]">
+                {reel.thumbnailUrl ? (
                   <Image
                     src={reel.thumbnailUrl}
                     alt=""
@@ -60,26 +61,41 @@ export function InstagramReelGallery({
                     sizes="(max-width: 639px) 76vw, 260px"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.035] group-focus-visible:scale-[1.035] motion-reduce:transition-none"
                   />
-                  <span className="absolute inset-0 grid place-items-center">
-                    <span className="grid size-14 place-items-center rounded-full border border-white/75 bg-black/45 text-white shadow-lg backdrop-blur-sm transition-colors group-hover:bg-black/60">
-                      <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-0.5 size-6 fill-current">
-                        <path d="M8.25 5.76c0-.76.83-1.23 1.49-.84l10.03 6.03a1.22 1.22 0 0 1 0 2.1L9.74 19.08a.97.97 0 0 1-1.49-.83V5.76Z" />
-                      </svg>
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 flex flex-col justify-between bg-[linear-gradient(155deg,#2A1F14_0%,#17130F_55%,#0D0A08_100%)] p-5 text-left"
+                  >
+                    <span className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[110%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D1AE78]/15" />
+                    <span className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[74%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D1AE78]/25" />
+                    <span className="relative flex items-center justify-between text-[9px] font-semibold uppercase tracking-[.16em] text-[#D8BE9D]">
+                      <span>Instagram Reel</span>
+                      <span className="font-serif text-xs tracking-[-.08em] text-[#D1AE78]">UF</span>
+                    </span>
+                    <span className="relative line-clamp-3 font-serif text-lg leading-snug tracking-[-.025em] text-[#F3EEE6]">
+                      {reel.title}
                     </span>
                   </span>
+                )}
+                <span className="absolute inset-0 grid place-items-center">
+                  <span className="grid size-14 place-items-center rounded-full border border-white/75 bg-black/45 text-white shadow-lg backdrop-blur-sm transition-colors group-hover:bg-black/60">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-0.5 size-6 fill-current">
+                      <path d="M8.25 5.76c0-.76.83-1.23 1.49-.84l10.03 6.03a1.22 1.22 0 0 1 0 2.1L9.74 19.08a.97.97 0 0 1-1.49-.83V5.76Z" />
+                    </svg>
+                  </span>
                 </span>
-              </button>
-              <a
-                href={reel.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex min-h-10 items-center gap-2 text-xs font-semibold uppercase tracking-[.12em] text-[#80674F] transition-colors hover:text-[#1E1D1B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F]"
-              >
-                Open on Instagram <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-          ))
-        ) : null}
+              </span>
+            </button>
+            <a
+              href={reel.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex min-h-10 items-center gap-2 text-xs font-semibold uppercase tracking-[.12em] text-[#D8BE9D] transition-colors hover:text-[#F3EEE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A16D]"
+            >
+              Open on Instagram <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
       </ul>
 
       <dialog

@@ -3,7 +3,7 @@ import { siteUrl } from "@/lib/seo";
 import { createClient } from "@/lib/supabase/server";
 import { connection } from "next/server";
 
-const publicPaths = ["", "/podcasts", "/writings", "/about", "/book-me", "/contact"];
+const publicPaths = ["", "/faq", "/biography", "/podcasts", "/quotes", "/writings", "/about", "/book-me", "/contact"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();

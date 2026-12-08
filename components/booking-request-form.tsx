@@ -15,8 +15,8 @@ const locations = [
   { value: "podcast-studio", title: "At a podcast studio", detail: "Studio setting" },
 ];
 const fieldClass = "grid min-w-0 content-start gap-2 text-xs font-semibold text-[#E6E1D9]";
-const inputClass = "min-h-[3.2rem] w-full rounded-none border border-[#555047] bg-[#201F1D] px-4 py-3 text-base font-normal text-[#F6F5F0] placeholder:text-[#AAA49A] transition-colors hover:border-[#B89B7A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5C3AD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#252421] motion-reduce:transition-none";
-const optionCardClass = "flex min-h-[6.25rem] w-full flex-col justify-between gap-3 border border-[#555047] bg-[#201F1D] p-4 transition-colors hover:border-[#B89B7A] peer-checked:border-[#D5C3AD] peer-checked:bg-[#35312B] peer-checked:ring-1 peer-checked:ring-[#B89B7A] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#D5C3AD] motion-reduce:transition-none";
+const inputClass = "min-h-[3.2rem] w-full rounded-none border border-[#5A4328] bg-[#0D0A08] px-4 py-3 text-base font-normal text-[#F3EEE6] placeholder:text-[#BCA98C] transition-colors hover:border-[#D1AE78] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D1AE78] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17130F] motion-reduce:transition-none";
+const optionCardClass = "flex min-h-[6.25rem] w-full flex-col justify-between gap-3 border border-[#5A4328] bg-[#0D0A08] p-4 transition-colors hover:border-[#D1AE78] peer-checked:border-[#D1AE78] peer-checked:bg-[#2A1F14] peer-checked:ring-1 peer-checked:ring-[#D1AE78] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#D1AE78] motion-reduce:transition-none";
 
 type BookingErrorKey = "fullName" | "email" | "phone" | "requestType" | "preferredLocation" | "topic";
 
@@ -85,13 +85,13 @@ export function BookingRequestForm() {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} aria-busy={submissionState === "pending"} className="min-w-0 border border-[#423E37] bg-[#252421] p-5 shadow-2xl shadow-black/20 sm:p-8 lg:p-10">
-      <div className="mb-8 flex flex-col gap-3 border-b border-[#423E37] pb-5 sm:flex-row sm:items-end sm:justify-between">
+    <form noValidate onSubmit={handleSubmit} aria-busy={submissionState === "pending"} className="min-w-0 border border-[#40352B] bg-[#17130F] p-5 shadow-2xl shadow-black/30 sm:p-8 lg:p-10">
+      <div className="mb-8 flex flex-col gap-3 border-b border-[#40352B] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-[9px] font-semibold uppercase leading-relaxed tracking-[.15em] text-[#D5C3AD]">Booking request</p>
           <h2 className="mt-2 font-serif text-[clamp(1.8rem,3vw,2.55rem)] font-normal leading-tight tracking-[-.055em] text-[#F6F5F0]">Tell me a little more.</h2>
         </div>
-        <p className="text-xs text-[#C8C2B9]"><span aria-hidden="true" className="text-[#D5C3AD]">*</span> Required fields</p>
+        <p className="text-xs text-[#D4C3A8]"><span aria-hidden="true" className="text-[#D1AE78]">*</span> Required fields</p>
       </div>
 
       <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
@@ -121,7 +121,7 @@ export function BookingRequestForm() {
             {requestTypes.map((type) => (
               <label className="relative flex min-w-0 cursor-pointer" key={type.value}>
                 <input className="peer sr-only" type="radio" name="requestType" value={type.value} required onChange={() => clearError("requestType")} />
-                <span className={optionCardClass}><span className="font-serif text-[.95rem] leading-snug text-[#F6F5F0]">{type.title}</span><span className="text-[.7rem] leading-relaxed text-[#C8C2B9]">{type.detail}</span></span>
+                <span className={optionCardClass}><span className="font-serif text-[.95rem] leading-snug text-white">{type.title}</span><span className="text-[.7rem] leading-relaxed text-[#D4C3A8]">{type.detail}</span></span>
               </label>
             ))}
           </div>
@@ -134,7 +134,7 @@ export function BookingRequestForm() {
             {locations.map((location) => (
               <label className="relative flex min-w-0 cursor-pointer" key={location.value}>
                 <input className="peer sr-only" type="radio" name="preferredLocation" value={location.value} required onChange={() => clearError("preferredLocation")} />
-                <span className={optionCardClass}><span className="font-serif text-[.95rem] leading-snug text-[#F6F5F0]">{location.title}</span><span className="text-[.7rem] leading-relaxed text-[#C8C2B9]">{location.detail}</span></span>
+                <span className={optionCardClass}><span className="font-serif text-[.95rem] leading-snug text-white">{location.title}</span><span className="text-[.7rem] leading-relaxed text-[#D4C3A8]">{location.detail}</span></span>
               </label>
             ))}
           </div>
@@ -142,7 +142,7 @@ export function BookingRequestForm() {
         </fieldset>
 
         <label className={fieldClass}>
-          <span>Preferred date <span className="font-normal text-[#AAA49A]">(optional)</span></span>
+          <span>Preferred date <span className="font-normal text-[#BCA98C]">(optional)</span></span>
           <input className={inputClass} name="preferredDate" type="date" />
         </label>
         <label className={`${fieldClass} col-span-full`}>
@@ -153,12 +153,12 @@ export function BookingRequestForm() {
       </div>
 
       <div className="mt-7 flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={submissionState === "pending"} className="inline-flex min-h-[3.1rem] items-center justify-center gap-6 border border-[#D5C3AD] bg-[#D5C3AD] px-5 py-3 text-xs font-semibold uppercase tracking-[.08em] text-[#1E1D1B] transition-colors hover:border-[#E5D7C5] hover:bg-[#E5D7C5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6F5F0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#252421] motion-reduce:transition-none">
+        <button type="submit" disabled={submissionState === "pending"} className="inline-flex min-h-[3.1rem] items-center justify-center gap-6 border border-[#D1AE78] bg-[#D1AE78] px-5 py-3 text-xs font-bold uppercase tracking-[.08em] text-[#1A130D] transition-colors hover:border-[#E3C58F] hover:bg-[#E3C58F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3EEE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17130F] motion-reduce:transition-none">
           {submissionState === "pending" ? "Sending..." : "Send Request"} <span aria-hidden="true">↗</span>
         </button>
-        <p className="text-xs leading-relaxed text-[#C8C2B9]">All requests are subject to confirmation.</p>
+        <p className="text-xs leading-relaxed text-[#D4C3A8]">All requests are subject to confirmation.</p>
       </div>
-      <p className={`mt-6 border-t border-[#423E37] pt-4 text-xs leading-relaxed ${submissionState === "success" ? "text-emerald-300" : submissionState === "error" ? "text-red-300" : "text-[#D0CBC2]"}`} role={submissionState === "error" ? "alert" : "status"} aria-live="polite">{status}</p>
+      <p className={`mt-6 border-t border-[#40352B] pt-4 text-xs leading-relaxed ${submissionState === "success" ? "text-emerald-300" : submissionState === "error" ? "text-red-300" : "text-[#E0D2BD]"}`} role={submissionState === "error" ? "alert" : "status"} aria-live="polite">{status}</p>
     </form>
   );
 }

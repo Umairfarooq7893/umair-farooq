@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: WritingPageProps): Promise<Me
 export default function WritingDetailPage({ params }: WritingPageProps) {
   return (
     <main className="page-main">
-      <Suspense fallback={<p className="page-shell text-[#6D685F]">Loading writing…</p>}>
+      <Suspense fallback={null}>
         <WritingDetail params={params} />
       </Suspense>
     </main>
@@ -78,29 +78,29 @@ async function WritingDetail({ params }: WritingPageProps) {
   return (
     <article className="page-shell pb-16 sm:pb-24">
       <Link href="/writings" className="back-link">← All writings</Link>
-      <header className="mx-auto mt-12 max-w-3xl border-b border-[#D5C3AD]/80 pb-10 sm:mt-16 sm:pb-14">
-        <p className="eyebrow mb-5 text-[#80674F]">{formatPublishedDate(writing.created_at)}</p>
+      <header className="mx-auto mt-12 max-w-3xl border-b border-[#40352B] pb-10 sm:mt-16 sm:pb-14">
+        <p className="eyebrow mb-5 text-[#D8BE9D]">{formatPublishedDate(writing.created_at)}</p>
         {isWritingCategory(writing.category) ? (
           <p className="mt-4">
-            <span className="inline-flex w-fit border border-[#C9B594] bg-[#EAE1D4] px-3 py-1 text-[10px] font-semibold uppercase tracking-[.12em] text-[#463626]">
+            <span className="inline-flex w-fit border border-[#695538] bg-[#2A2119] px-3 py-1 text-[10px] font-semibold uppercase tracking-[.12em] text-[#E8D2AF]">
               {writing.category}
             </span>
           </p>
         ) : null}
-        <h1 className="font-serif text-4xl leading-[1.08] tracking-[-.05em] text-[#1E1D1B] sm:text-5xl md:text-6xl">{writing.title}</h1>
-        <p className="mt-6 max-w-2xl text-base leading-7 text-[#6D685F] sm:text-lg sm:leading-8">
+        <h1 className="font-serif text-4xl leading-[1.08] tracking-[-.05em] text-[#F3EEE6] sm:text-5xl md:text-6xl">{writing.title}</h1>
+        <p className="mt-6 max-w-2xl text-base leading-7 text-[#CBB99F] sm:text-lg sm:leading-8">
           {paragraphs[0]?.slice(0, 240) ?? ""}
         </p>
         <div className="mt-8"><ShareWritingButton title={writing.title} /></div>
       </header>
 
       <div className="article-reading mx-auto max-w-[68ch] pt-10 sm:pt-14">
-        <div className="space-y-7 text-base leading-8 text-[#393631] sm:text-lg sm:leading-9">
+        <div className="space-y-7 text-base leading-8 text-[#E0D2BD] sm:text-lg sm:leading-9">
           {paragraphs.map((paragraph, index) => (
             <p key={`${writing.id}-paragraph-${index}`} className="whitespace-pre-line">{paragraph}</p>
           ))}
         </div>
-        <div className="mt-12 border-t border-[#D5C3AD]/80 pt-7 sm:mt-16">
+        <div className="mt-12 border-t border-[#40352B] pt-7 sm:mt-16">
           <Link href="/writings" className="text-link inline-flex min-h-11 items-center">← Return to the journal</Link>
         </div>
       </div>

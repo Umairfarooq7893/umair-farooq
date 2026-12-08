@@ -1,56 +1,46 @@
+import { metric } from "@vercel/functions";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { ArrowUpRight } from "@/components/icons";
-import { InstagramHighlights, InstagramHighlightsFallback } from "@/components/instagram-highlights";
-import { HeroPortrait } from "@/components/uf-monogram";
+import { InstagramHighlights } from "@/components/instagram-highlights";
+import { podcasts, type Podcast } from "@/lib/content";
+import { toPublishedPodcast } from "@/lib/podcasts";
 import { pageMetadata } from "@/lib/seo";
+import { createClient } from "@/lib/supabase/server";
 
-export const metadata = pageMetadata("Home", "Thoughtful conversations, podcasts, and perspectives from Umair Farooq.");
+export const metadata = pageMetadata(
+  "Home",
+  "Umair Farooq — entrepreneur, writer, and host of Curiosity. Explore his biography, podcasts, writings, and ventures.",
+);
+
+const quickFacts = [
+  { label: "Full name", value: "Umair Farooq" },
+  { label: "Date of birth", value: "04-08-2007" },
+  { label: "Age", value: "19" },
+  { label: "Birthplace", value: "Srinagar, Kashmir" },
+  { label: "Hometown", value: "Parigam" },
+  { label: "Current base", value: "Kokapet, Hyderabad" },
+  { label: "Education", value: "IT Engineering Student, CBIT Hyderabad" },
+  { label: "Profession", value: "Entrepreneur, writer, podcaster" },
+  { label: "Father", value: "Farooq Ahmad Mir" },
+  { label: "Mother's name", value: "Kulsuma" },
+  { label: "Family business", value: "R/F Traders" },
+  { label: "Podcast", value: "Curiosity with Umair Farooq" },
+  { label: "Book", value: "Upcoming" },
+  { label: "Religion", value: "Islam" },
+  { label: "Languages", value: "English, Hindi, Urdu" },
+] as const;
 
 const featuredConversation = {
+  slug: "from-ibm-to-quantum-with-dr-l-venkata-subramaniam",
   videoId: "pm0gvJWfBE4",
   title: "From IBM to Quantum: Building India’s Deep-Tech Future",
   guest: "Dr. L. Venkata Subramaniam",
-  summary: "A conversation about building India’s deep-tech ecosystem, turning research into real-world innovation, and the engineering that can shape what comes next.",
+  summary:
+    "A conversation about building India’s deep-tech ecosystem, turning research into real-world innovation, and the engineering that can shape what comes next.",
 };
-
-const latestPodcasts = [
-  {
-    videoId: "wlHrOZOMsMQ",
-    title: "Cracking CBIT Placements & Core vs. Tech Careers",
-    guest: "Dr. N. L. N. Reddy",
-  },
-  {
-    videoId: "GkqFZ2jytWY",
-    title: "Experiential Learning, AI & The Future of Engineering",
-    guest: "Prof. G. Chandramohan Reddy",
-  },
-];
-
-const pathways = [
-  {
-    number: "01",
-    eyebrow: "Listen",
-    title: "Explore podcasts",
-    description: "“Every meaningful conversation begins with a question worth asking.”",
-    href: "/podcasts",
-  },
-  {
-    number: "02",
-    eyebrow: "Connect",
-    title: "Book a podcast",
-    description: "“A good conversation can change how we see a story.”",
-    href: "/book-me",
-  },
-  {
-    number: "03",
-    eyebrow: "Read",
-    title: "Writings & Thoughts",
-    description: "“Some ideas stay with us long after the page is turned.”",
-    href: "/writings",
-  },
-];
 
 function YouTubeThumbnail({
   videoId,
@@ -64,7 +54,7 @@ function YouTubeThumbnail({
   className?: string;
 }) {
   return (
-    <div className={`group relative aspect-video overflow-hidden bg-[#292724] ${className}`}>
+    <div className={`group relative aspect-video overflow-hidden bg-[#14100C] ${className}`}>
       <Image
         src={`https://img.youtube.com/vi/${videoId}/hqdefault.jpg`}
         alt={`YouTube thumbnail for ${title}`}
@@ -72,9 +62,12 @@ function YouTubeThumbnail({
         sizes={sizes}
         className="object-cover transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transition-none"
       />
-      <span aria-hidden="true" className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/15 motion-reduce:transition-none" />
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/15 motion-reduce:transition-none"
+      />
       <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
-        <span className="grid size-14 place-items-center rounded-full border border-white/80 bg-[#1E1D1B]/75 pl-1 text-2xl text-white shadow-lg transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+        <span className="grid size-14 place-items-center rounded-full border border-[#D1AE78]/80 bg-[#0D0A08]/85 pl-1 text-2xl text-white shadow-lg transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
           ▶
         </span>
       </span>
@@ -82,154 +75,442 @@ function YouTubeThumbnail({
   );
 }
 
+async function loadPublishedPodcasts() {
+  await connection();
+  const supabase = await createClient();
+  const startedAt = performance.now();
+  let outcome = "error";
+
+  try {
+    const result = await supabase
+      .from("podcasts")
+      .select("id, title, description, youtube_url, category, created_at")
+      .eq("published", true)
+      .order("created_at", { ascending: false });
+
+    outcome = result.error ? "error" : "success";
+    return result;
+  } finally {
+    metric("home.podcasts.fetch", 1, { outcome });
+    metric("home.podcasts.fetch.duration_ms", performance.now() - startedAt, {
+      outcome,
+    });
+  }
+}
+
+async function LatestEpisodes() {
+  const { data, error } = await loadPublishedPodcasts();
+  const publishedEpisodes = (data ?? [])
+    .map((episode) => toPublishedPodcast(episode))
+    .filter((episode): episode is Podcast => episode !== null);
+  const publishedVideoIds = new Set(
+    publishedEpisodes.flatMap((episode) =>
+      episode.youtubeVideoId ? [episode.youtubeVideoId] : [],
+    ),
+  );
+  const episodes = [
+    ...publishedEpisodes.filter(
+      (episode) => episode.youtubeVideoId !== featuredConversation.videoId,
+    ),
+    ...podcasts.filter(
+      (episode) =>
+        episode.slug !== featuredConversation.slug &&
+        (!episode.youtubeVideoId ||
+          !publishedVideoIds.has(episode.youtubeVideoId)),
+    ),
+  ].slice(0, 3);
+
+  return (
+    <div>
+      {error ? (
+        <p
+          className="mb-5 rounded border border-[#2A221A] bg-[#14100C] px-5 py-4 text-sm leading-6 text-[#CBB99F]"
+          role="alert"
+        >
+          New episodes could not be loaded right now. Showing available conversations instead.
+        </p>
+      ) : null}
+      <ul
+        aria-label="Latest podcast episodes"
+        className="hide-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5 md:gap-6"
+      >
+        {episodes.map((episode) => (
+          <li
+            key={episode.slug}
+            className="w-[min(86vw,360px)] shrink-0 snap-start md:w-[calc((100%_-_3rem)/3)]"
+          >
+            <Link
+              href={`/podcasts/${episode.slug}`}
+              className="group block h-full overflow-hidden rounded-md border border-[#241D16] bg-[#110D0A] transition duration-300 hover:-translate-y-1 hover:border-[#D1AE78]/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D1AE78]"
+            >
+              {episode.youtubeVideoId ? (
+                <YouTubeThumbnail
+                  videoId={episode.youtubeVideoId}
+                  title={episode.title}
+                  sizes="(max-width: 767px) 86vw, (max-width: 1199px) 42vw, 30vw"
+                  className="aspect-video"
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="grid aspect-video place-items-center bg-[#14100C] font-serif text-lg italic text-[#D1AE78]"
+                >
+                  A conversation to remember
+                </div>
+              )}
+              <div className="flex min-h-[260px] flex-col p-5 sm:p-6">
+                <p className="eyebrow text-[#D1AE78]">
+                  {episode.guest ?? episode.category ?? "Podcast episode"}
+                </p>
+                <h3 className="mt-3 font-serif text-2xl leading-tight tracking-[-.03em] text-[#F3EEE6] transition-colors group-hover:text-[#D1AE78]">
+                  {episode.title}
+                </h3>
+                <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#A89E91]">
+                  {episode.summary}
+                </p>
+                <span className="mt-auto inline-flex items-center gap-2 pt-5 text-xs font-medium text-[#D1AE78]">
+                  Explore episode <ArrowUpRight />
+                </span>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+async function loadPublishedWritings() {
+  await connection();
+  const supabase = await createClient();
+  const startedAt = performance.now();
+  let outcome = "error";
+
+  try {
+    const result = await supabase
+      .from("writings")
+      .select("id, title, content, created_at")
+      .eq("published", true)
+      .order("created_at", { ascending: false });
+
+    outcome = result.error ? "error" : "success";
+    return result;
+  } finally {
+    metric("home.writings.fetch", 1, { outcome });
+    metric("home.writings.fetch.duration_ms", performance.now() - startedAt, {
+      outcome,
+    });
+  }
+}
+
+async function LatestWriting() {
+  const { data, error } = await loadPublishedWritings();
+
+  if (error) {
+    return (
+      <p
+        className="rounded border border-[#2A221A] bg-[#14100C] px-5 py-4 text-sm leading-6 text-[#CBB99F]"
+        role="alert"
+      >
+        The latest writing could not be loaded right now.
+      </p>
+    );
+  }
+
+  const writing = (data ?? []).find((item) => item.content.trim().length > 0);
+  if (!writing) return null;
+
+  const firstParagraph = writing.content.trim().split(/\n\s*\n/, 1)[0] ?? "";
+  const summary =
+    firstParagraph.length > 220
+      ? `${firstParagraph.slice(0, 217)}...`
+      : firstParagraph;
+
+  return (
+    <section
+      aria-labelledby="latest-writing-title"
+      className="overflow-hidden rounded-md border border-[#241D16] bg-[#110D0A]"
+    >
+      <div className="grid md:grid-cols-[.65fr_1.35fr]">
+        <div className="flex flex-col justify-between border-b border-[#241D16] bg-[#16110D] p-6 md:border-b-0 md:border-r sm:p-9">
+          <p className="eyebrow text-[#D1AE78]">From the journal</p>
+          <h2
+            id="latest-writing-title"
+            className="mt-8 font-serif text-3xl tracking-[-.03em] text-[#F3EEE6] sm:text-4xl"
+          >
+            Latest writing
+          </h2>
+        </div>
+        <div className="p-6 sm:p-9">
+          <Link
+            href={`/writings/${writing.id}`}
+            className="group font-serif text-2xl leading-tight tracking-[-.025em] text-[#F3EEE6] transition-colors hover:text-[#D1AE78] sm:text-3xl"
+          >
+            {writing.title}
+            <ArrowUpRight className="ml-2 inline h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </Link>
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-[#A89E91] sm:text-base">
+            {summary}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function HomePage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#F6F5F0] text-[#1E1D1B]">
-      <section aria-labelledby="hero-title" className="hero-section mx-auto grid w-full max-w-[1440px] grid-cols-1 px-5 pb-14 sm:px-10 sm:pb-20 lg:min-h-[680px] lg:grid-cols-[minmax(0,1.06fr)_minmax(0,.94fr)] lg:items-center lg:px-16 lg:pb-20">
-        <div className="hero-copy relative z-[1] min-w-0 pt-9 sm:pt-12 lg:py-20">
-          <h1 id="hero-title" className="hero-heading max-w-[20ch] font-serif">
-            <span className="block">We are all <em>stories</em> in the</span>
-            <span className="block">end. Let’s take the time to</span>
-            <span className="block">read them.</span>
-          </h1>
-          <div className="hero-intro mt-8 max-w-[470px] border-l border-[#D5C3AD] pl-5 sm:mt-10 sm:pl-7">
-            <p>I’m a host, writer, and curious mind drawn to the stories behind the people and ideas shaping our world.</p>
-            <p className="mt-2">Here, thoughtful conversations find room to breathe.</p>
+    <main className="min-h-screen overflow-hidden bg-[#0D0A08] text-[#F3EEE6]">
+      <section aria-labelledby="hero-title" className="border-b border-[#221B15] bg-[#0D0A08]">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 px-5 pb-20 pt-12 sm:px-10 sm:pb-24 sm:pt-16 lg:grid-cols-[1.15fr_.85fr] lg:gap-16 lg:px-12 lg:py-24">
+          <div className="min-w-0">
+            <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[.2em] text-[#9A8E80]">
+              <span aria-hidden="true" className="h-px w-6 bg-[#D1AE78]/65" />
+              ENTREPRENEUR · INVESTOR · PODCASTER
+            </p>
+            <h1
+              id="hero-title"
+              className="mt-6 font-serif text-[clamp(2.7rem,5.2vw,4.65rem)] font-medium leading-[1.03] tracking-[-.035em] text-white"
+            >
+              Umair Farooq —{" "}
+              <span className="text-[#D1AE78]">entrepreneur, writer</span>{" "}
+              and host of Curiosity.
+            </h1>
+            <p className="mt-7 max-w-[34rem] text-[15px] leading-[1.75] text-[#A89E91] sm:text-base">
+              <strong className="font-semibold text-white">Umair Farooq</strong>{" "}
+              is an entrepreneur, writer, and host of{" "}
+              <em className="italic text-[#D8C8B2]">Curiosity</em> — a platform
+              for thoughtful conversations with founders, educators, and builders.
+              Explore his biography, writings, ventures, and podcast episodes.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <Link
+                href="/podcasts"
+                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-[4px] bg-[#D1AE78] px-6 py-3 text-sm font-semibold text-[#0D0A08] transition-colors hover:bg-[#E3C58F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D1AE78]"
+              >
+                Watch the Podcast <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href="/book-me"
+                className="inline-flex min-h-12 items-center justify-center rounded-[4px] border border-[#D1AE78]/45 bg-transparent px-6 py-3 text-sm font-medium text-[#F3EEE6] transition-colors hover:border-[#D1AE78] hover:bg-[#D1AE78]/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D1AE78]"
+              >
+                Request a Booking
+              </Link>
+            </div>
           </div>
-        </div>
 
-        <HeroPortrait />
+          <figure className="relative mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden border border-[#221B15] bg-[#0D0A08] lg:mx-0 lg:justify-self-end">
+            <Image
+              src="/mypotrait2.jpg.jpeg"
+              alt="Cinematic portrait of Umair Farooq"
+              fill
+              preload
+              sizes="(min-width: 1024px) 460px, (min-width: 640px) 70vw, 100vw"
+              className="object-cover object-top brightness-[0.68] contrast-[1.24] saturate-[0.72]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_62%_34%,rgba(209,174,120,0.22),rgba(13,10,8,0.68)_62%,#0D0A08_96%)]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0A08] via-transparent to-[#0D0A08]/65"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0D0A08]/90 via-transparent to-[#0D0A08]/75"
+            />
+          </figure>
+        </div>
       </section>
 
-      <section aria-labelledby="featured-conversation-title" className="mx-auto w-full max-w-[1440px] px-5 pb-16 sm:px-10 sm:pb-20 lg:px-16">
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
+      <section
+        id="quick-facts"
+        aria-labelledby="quick-facts-title"
+        className="mx-auto max-w-[1280px] px-5 py-16 sm:px-10 sm:py-24 lg:px-12"
+      >
+        <h2
+          id="quick-facts-title"
+          className="max-w-3xl font-serif text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.1] tracking-[-.03em] text-white"
+        >
+          Umair Farooq: Age, Biography, Wiki, Podcast &amp; Book
+        </h2>
+        <p className="mt-4 max-w-3xl text-sm leading-7 text-[#9E9487] sm:text-[15px]">
+          Quick answers to the most searched questions about Umair Farooq: his
+          age, background, biography, the{" "}
+          <Link
+            href="/podcasts"
+            className="text-[#D8C8B2] underline decoration-[#D1AE78]/60 underline-offset-4 transition-colors hover:text-[#D1AE78]"
+          >
+            Curiosity podcast
+          </Link>
+          , his{" "}
+          <Link
+            href="/writings"
+            className="text-[#D8C8B2] underline decoration-[#D1AE78]/60 underline-offset-4 transition-colors hover:text-[#D1AE78]"
+          >
+            writings
+          </Link>
+          , and upcoming ventures.
+        </p>
+
+        <div className="mt-5 flex flex-wrap items-center gap-6 text-xs font-medium text-[#D1AE78]">
+          <Link
+            href="/biography"
+            className="inline-flex items-center gap-2 transition-colors hover:text-[#E3C58F]"
+          >
+            Full biography <span aria-hidden="true">→</span>
+          </Link>
+          <Link
+            href="/faq"
+            className="inline-flex items-center gap-2 transition-colors hover:text-[#E3C58F]"
+          >
+            Umair Farooq FAQ <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+
+        <div className="mt-8 overflow-hidden rounded-md border border-[#241D16] bg-[#110D0A]">
+          <table className="w-full border-collapse text-left">
+            <tbody className="divide-y divide-[#201913]">
+              {quickFacts.map((fact) => (
+                <tr key={fact.label} className="transition-colors hover:bg-[#17120E]">
+                  <th
+                    scope="row"
+                    className="w-[38%] px-5 py-3.5 text-xs font-normal text-[#8E8375] sm:w-[260px] sm:px-6 sm:text-[13px]"
+                  >
+                    {fact.label}
+                  </th>
+                  <td className="px-5 py-3.5 text-xs font-medium text-[#EFEAE2] sm:px-6 sm:text-[13px]">
+                    {fact.value}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="featured-conversation-title"
+        className="mx-auto w-full max-w-[1280px] border-t border-[#221B15] px-5 py-16 sm:px-10 sm:py-20 lg:px-12"
+      >
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-5 sm:mb-10">
           <div>
-            <p className="eyebrow mb-3 text-[#80674F]">In the spotlight</p>
-            <h2 id="featured-conversation-title" className="section-title font-serif">Featured conversation.</h2>
+            <p className="eyebrow mb-3 text-[#D1AE78]">The latest feature</p>
+            <h2
+              id="featured-conversation-title"
+              className="font-serif text-3xl tracking-[-.03em] text-white sm:text-4xl"
+            >
+              A conversation to begin with.
+            </h2>
           </div>
-          <Link href="/podcasts" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.12em] text-[#80674F] transition-colors hover:text-[#1E1D1B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F]">
+          <Link
+            href="/podcasts"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#D1AE78] transition-colors hover:text-[#E3C58F]"
+          >
             Explore all podcasts <ArrowUpRight />
           </Link>
         </div>
-        <div className="grid overflow-hidden rounded-2xl bg-[#1E1D1B] shadow-[0_20px_55px_rgba(30,29,27,0.12)] md:grid-cols-12">
+        <div className="grid overflow-hidden rounded-md border border-[#241D16] bg-[#110D0A] md:grid-cols-12">
           <Link
-            href="/podcasts"
-            aria-label={`Open ${featuredConversation.title} on Podcasts`}
-            className="group block focus-visible:outline-2 focus-visible:outline-[#D5C3AD] md:col-span-7"
+            href={`/podcasts/${featuredConversation.slug}`}
+            aria-label={`Open episode: ${featuredConversation.title}`}
+            className="group block focus-visible:outline-2 focus-visible:outline-[#D1AE78] md:col-span-7"
           >
             <YouTubeThumbnail
               videoId={featuredConversation.videoId}
               title={featuredConversation.title}
-              sizes="(max-width: 767px) 100vw, (max-width: 1439px) 58vw, 812px"
-              className="md:aspect-auto md:h-full md:min-h-[380px]"
+              sizes="(max-width: 767px) 100vw, (max-width: 1279px) 58vw, 740px"
+              className="md:aspect-auto md:h-full md:min-h-[400px]"
             />
           </Link>
-          <div className="flex flex-col justify-center px-6 py-8 text-[#F6F5F0] sm:px-9 sm:py-10 md:col-span-5 lg:px-11">
-            <p className="eyebrow text-[#D5C3AD]">Latest conversation <span aria-hidden="true" className="px-1 text-[#B89B7A]">/</span> Deep tech</p>
-            <h3 className="mt-5 font-serif text-3xl leading-[1.06] tracking-[-.05em] sm:text-4xl">{featuredConversation.title}</h3>
-            <p className="mt-4 text-sm font-medium text-[#E1D9CE]">{featuredConversation.guest}</p>
-            <p className="mt-4 text-sm leading-7 text-[#C8C2B9]">{featuredConversation.summary}</p>
-            <Link href="/podcasts" className="mt-7 inline-flex w-fit items-center gap-2 text-xs font-semibold uppercase tracking-[.12em] text-[#D5C3AD] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-              Watch the conversation <ArrowUpRight />
+          <div className="flex flex-col justify-center px-6 py-8 sm:px-9 sm:py-10 md:col-span-5 lg:px-10">
+            <p className="eyebrow text-[#D1AE78]">
+              Featured conversation <span aria-hidden="true" className="px-1 text-[#8E8375]">/</span> Deep tech
+            </p>
+            <h3 className="mt-4 font-serif text-2xl leading-snug tracking-[-.025em] text-white sm:text-3xl">
+              {featuredConversation.title}
+            </h3>
+            <p className="mt-3 text-sm font-medium text-[#D8C8B2]">
+              {featuredConversation.guest}
+            </p>
+            <p className="mt-4 text-sm leading-7 text-[#A89E91]">
+              {featuredConversation.summary}
+            </p>
+            <Link
+              href={`/podcasts/${featuredConversation.slug}`}
+              className="mt-7 inline-flex w-fit items-center gap-2 text-xs font-medium text-[#D1AE78] transition-colors hover:text-[#E3C58F]"
+            >
+              View episode details <ArrowUpRight />
             </Link>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="pathways-title" className="border-y border-[#E4DED5] bg-[#EEEAE2]">
-        <div className="section-shell mx-auto w-full max-w-[1440px] px-5 py-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-          <div className="mb-8 flex items-end justify-between gap-6 sm:mb-10">
-            <div>
-              <h2 id="pathways-title" className="section-title font-serif">Stay a while.</h2>
-            </div>
-          </div>
-          <div className="pathway-grid grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
-            {pathways.map((pathway) => (
-              <Link key={pathway.number} href={pathway.href} className="pathway-card group flex min-h-[210px] flex-col justify-between px-6 pt-6 pb-8 sm:min-h-[235px] sm:px-8 sm:pt-8 sm:pb-10">
-                <span className="pathway-number text-[9px] tracking-[.15em] text-[#928B82]">
-                  <span>{pathway.number} / 03</span>
-                </span>
-                <span>
-                  <span className="pathway-eyebrow eyebrow mb-3 block text-[#80674F]">{pathway.eyebrow}</span>
-                  <span className="pathway-title block font-serif text-[1.8rem] leading-tight tracking-[-.045em] sm:text-[1.95rem]">
-                    {pathway.title}
-                  </span>
-                  <span className="pathway-description mt-3 block max-w-[300px] text-sm leading-6 text-[#6D685F]">{pathway.description}</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section aria-label="Latest podcasts and writings" className="mx-auto max-w-[1440px] px-5 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
-        <div className="mb-9 flex flex-wrap items-end justify-between gap-5 sm:mb-12">
+      <section
+        aria-labelledby="latest-episodes-title"
+        className="mx-auto max-w-[1280px] border-t border-[#221B15] px-5 py-16 sm:px-10 sm:py-20 lg:px-12"
+      >
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-5 sm:mb-10">
           <div>
-            <p className="eyebrow mb-3 text-[#80674F]">Listen <span aria-hidden="true" className="px-1 text-[#B89B7A]">/</span> Read</p>
-            <h2 className="section-title font-serif">Latest from the studio.</h2>
+            <p className="eyebrow mb-3 text-[#D1AE78]">Keep listening</p>
+            <h2
+              id="latest-episodes-title"
+              className="font-serif text-3xl tracking-[-.03em] text-white sm:text-4xl"
+            >
+              Latest episodes
+            </h2>
           </div>
+          <Link
+            href="/podcasts"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#D1AE78] transition-colors hover:text-[#E3C58F]"
+          >
+            All episodes <ArrowUpRight />
+          </Link>
         </div>
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <section aria-labelledby="latest-podcasts-title" className="lg:col-span-8">
-            <div className="mb-5 flex items-end justify-between gap-4 border-b border-[#E4DED5] pb-3">
-              <div>
-                <p className="eyebrow mb-2 text-[#80674F]">Listen</p>
-                <h3 id="latest-podcasts-title" className="font-serif text-2xl tracking-[-.04em]">Latest podcasts</h3>
-              </div>
-              <Link href="/podcasts" className="inline-flex shrink-0 items-center gap-2 text-[10px] font-semibold uppercase tracking-[.12em] text-[#80674F] transition-colors hover:text-[#1E1D1B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F]">
-                All episodes <ArrowUpRight />
-              </Link>
-            </div>
-            <div className="grid gap-6 sm:grid-cols-2">
-              {latestPodcasts.map((episode) => (
-                <Link
-                  key={episode.videoId}
-                  href="/podcasts"
-                  aria-label={`Open ${episode.title} on Podcasts`}
-                  className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F]"
-                >
-                  <YouTubeThumbnail
-                    videoId={episode.videoId}
-                    title={episode.title}
-                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  />
-                  <h4 className="mt-4 font-serif text-xl leading-tight tracking-[-.035em] text-[#1E1D1B] transition-colors group-hover:text-[#80674F] sm:text-2xl">
-                    {episode.title}
-                  </h4>
-                  <p className="mt-2 text-sm text-[#6D685F]">{episode.guest}</p>
-                </Link>
-              ))}
-            </div>
-          </section>
-
-          <section aria-labelledby="latest-writings-title" className="flex flex-col lg:col-span-4">
-            <div className="mb-5 border-b border-[#E4DED5] pb-3">
-              <p className="eyebrow mb-2 text-[#80674F]">Read</p>
-              <h3 id="latest-writings-title" className="font-serif text-2xl tracking-[-.04em]">Latest writings</h3>
-            </div>
-            <div className="flex flex-1 flex-col justify-between gap-8 rounded-2xl border border-[#D5C3AD]/70 bg-[#EEEAE2] p-6 sm:p-8">
-              <div>
-                <p className="eyebrow text-[#80674F]">Coming soon</p>
-                <h4 className="mt-4 max-w-[15ch] font-serif text-3xl leading-tight tracking-[-.045em] text-[#1E1D1B]">
-                  My first essay is on its way.
-                </h4>
-                <p className="mt-4 text-sm leading-7 text-[#6D685F]">
-                  New writing will appear here as soon as it is ready to share.
-                </p>
-              </div>
-              <Link href="/writings" className="inline-flex w-fit items-center gap-2 text-xs font-semibold uppercase tracking-[.12em] text-[#80674F] transition-colors hover:text-[#1E1D1B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80674F]">
-                Visit Writings &amp; Thoughts <ArrowUpRight />
-              </Link>
-            </div>
-          </section>
-        </div>
+        <Suspense fallback={null}>
+          <LatestEpisodes />
+        </Suspense>
       </section>
 
-      <div className="mx-auto max-w-[1440px] px-5 pb-16 sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
-        <Suspense fallback={<InstagramHighlightsFallback />}>
-          <InstagramHighlights />
+      <div className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-10 sm:pb-20 lg:px-12">
+        <Suspense fallback={null}>
+          <LatestWriting />
         </Suspense>
       </div>
+
+      <div className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-10 lg:px-12">
+        <Suspense fallback={null}>
+          <InstagramHighlights className="border-t border-[#221B15] pt-12" />
+        </Suspense>
+      </div>
+
+      <section aria-labelledby="guest-pitch-title" className="border-y border-[#221B15] bg-[#0D0A08]">
+        <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-8 px-5 py-16 sm:px-10 sm:py-24 lg:flex-row lg:items-center lg:px-12">
+          <div className="max-w-xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[.18em] text-[#D1AE78]">
+              BE A GUEST
+            </p>
+            <h2
+              id="guest-pitch-title"
+              className="mt-4 font-serif text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.08] tracking-[-.03em] text-white"
+            >
+              Have a story worth telling on Curiosity?
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-[#9E9487] sm:text-[15px]">
+              We’re selective. Pitches are reviewed by the editorial team — the
+              best ones move quickly. If you’ve built, broken, or rebuilt
+              something real, we want to hear from you.
+            </p>
+          </div>
+          <Link
+            href="/book-me"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-[4px] bg-[#D1AE78] px-6 py-3 text-sm font-semibold text-[#0D0A08] transition-colors hover:bg-[#E3C58F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D1AE78]"
+          >
+            Submit a Pitch <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }

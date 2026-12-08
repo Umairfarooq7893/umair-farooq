@@ -5,10 +5,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const navigation = [
-  { label: "Podcasts", href: "/podcasts", path: "/podcasts" },
-  { label: "Writings & Thoughts", href: "/writings", path: "/writings" },
-  { label: "About", href: "/about", path: "/about" },
-  { label: "Contact", href: "/contact", path: "/contact" },
+  { label: "Home", href: "/", matchPrefix: false },
+  { label: "About", href: "/about", matchPrefix: true },
+  { label: "Podcast", href: "/podcasts", matchPrefix: true },
+  { label: "Quotes", href: "/quotes", matchPrefix: true },
+  { label: "Be a Guest", href: "/book-me", matchPrefix: true },
+  { label: "FAQ", href: "/faq", matchPrefix: true },
+  { label: "Contact", href: "/contact", matchPrefix: true },
 ];
 
 export function SiteHeader() {
@@ -24,15 +27,19 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="site-header w-full px-5 py-3 sm:px-8 lg:px-12">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3">
-        <Link href="/" aria-label="Umair Farooq, home" className="brand-mark font-serif">
+    <header className="site-header w-full px-5 py-4 sm:px-8 lg:px-12">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-4 md:justify-center">
+        <Link
+          href="/"
+          aria-label="Umair Farooq, home"
+          className="font-serif text-lg tracking-[-.03em] text-[#F3EEE6] md:hidden"
+        >
           Umair Farooq
         </Link>
 
         <button
           type="button"
-          className="mobile-menu-toggle inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] md:hidden"
+          className="mobile-menu-toggle inline-flex h-10 w-10 items-center justify-center rounded border border-[#2A221A] text-[#F3EEE6] md:hidden"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
           aria-controls="primary-navigation"
@@ -44,16 +51,23 @@ export function SiteHeader() {
         <nav
           id="primary-navigation"
           aria-label="Main navigation"
-          className={`${menuOpen ? "flex" : "hidden"} site-nav order-3 w-full flex-col items-stretch gap-1 border-t border-[var(--line)] pt-3 md:order-2 md:flex md:w-auto md:flex-row md:items-center md:gap-1 md:border-0 md:pt-0`}
+          className={`${menuOpen ? "flex" : "hidden"} order-3 w-full flex-col items-stretch gap-1 border-t border-[#221B15] pt-3 md:order-1 md:flex md:w-auto md:flex-row md:items-center md:justify-center md:gap-7 md:border-0 md:pt-0 lg:gap-9`}
         >
           {navigation.map((item) => {
-            const isActive = pathname === item.path || pathname.startsWith(`${item.path}/`);
+            const isActive = item.matchPrefix
+              ? pathname === item.href || pathname.startsWith(`${item.href}/`)
+              : pathname === item.href;
+
             return (
               <Link
                 key={item.label}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className="nav-link rounded-full px-3 py-2.5 md:px-3 md:py-2"
+                className={`py-2 text-sm font-medium tracking-[.01em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D1AE78] md:py-1 ${
+                  isActive
+                    ? "text-[#F3EEE6]"
+                    : "text-[#A89E91] hover:text-[#F3EEE6]"
+                }`}
                 onClick={() => setMenuOpen(false)}
               >
                 {item.label}
@@ -61,7 +75,6 @@ export function SiteHeader() {
             );
           })}
         </nav>
-        <Link className="nav-contact order-2 md:order-3" href="/book-me">Let’s Talk</Link>
       </div>
     </header>
   );

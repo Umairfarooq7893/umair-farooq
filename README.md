@@ -46,3 +46,7 @@ Configure `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, an
 The admin account must have `app_metadata.role` set to `admin` using a trusted Supabase admin interface or server-side Admin API. Do not set this claim from client-controlled user metadata. The account email must also match `ADMIN_EMAIL`. After changing app metadata, sign out and back in so the session JWT contains the updated claim.
 
 The public booking and contact forms are limited to their form columns by column-level `INSERT` grants, with RLS checks for required fields and allowed form choices.
+
+The biography migration creates the public `biography` image bucket with admin-only upload and delete policies. The `/dashboard/biography` editor can then publish biography text and up to 20 images.
+
+The FAQs migration creates the `faqs` table with public read and admin-only insert/delete policies. Apply `supabase/migrations/20261208000001_faqs.sql` before managing content at `/dashboard/faqs` or displaying it at `/faq`.

@@ -10,7 +10,7 @@ export function PodcastEpisodeVideo({ videoId, title }: PodcastEpisodeVideoProps
 
   return (
     <div>
-      <div className="relative aspect-video overflow-hidden bg-[#1E1D1B]">
+      <div className="relative aspect-video overflow-hidden bg-[#17130F]">
         <iframe
           className="absolute inset-0 h-full w-full"
           src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}`}
@@ -22,7 +22,7 @@ export function PodcastEpisodeVideo({ videoId, title }: PodcastEpisodeVideoProps
         />
       </div>
       <a
-        className="mt-4 inline-flex min-h-11 items-center gap-3 rounded-full bg-[#80674F] px-5 py-3 text-xs font-semibold uppercase tracking-[.12em] text-[#F6F5F0] transition-colors hover:bg-[#1E1D1B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8E7457] motion-reduce:transition-none"
+        className="mt-4 inline-flex min-h-11 items-center gap-3 rounded-full bg-[#C6A16D] px-5 py-3 text-xs font-semibold uppercase tracking-[.12em] text-[#1A130D] transition-colors hover:bg-[#E3C58F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A16D] motion-reduce:transition-none"
         href={watchUrl}
         target="_blank"
         rel="noopener noreferrer"

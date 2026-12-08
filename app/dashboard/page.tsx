@@ -257,6 +257,40 @@ export default async function DashboardPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <Link
                 className="group flex min-h-40 items-start justify-between gap-4 rounded-2xl border border-[#e4ded5] bg-[#fbfaf7] p-5 transition hover:border-[#cdb99f] hover:bg-white sm:p-6"
+                href="/dashboard/faqs"
+              >
+                <div>
+                  <h3 className="font-serif text-xl tracking-[-0.035em] text-[#292722]">
+                    Manage FAQs
+                  </h3>
+                  <p className="mt-2 max-w-sm text-sm leading-6 text-[#6d685f]">
+                    Add, order, and remove answers on your public FAQ page.
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full border border-[#d5c3ad]/70 bg-[#f6f1e9] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#6b543b] transition group-hover:bg-[#efe5d6]">
+                  Open editor
+                </span>
+              </Link>
+
+              <Link
+                className="group flex min-h-40 items-start justify-between gap-4 rounded-2xl border border-[#e4ded5] bg-[#fbfaf7] p-5 transition hover:border-[#cdb99f] hover:bg-white sm:p-6"
+                href="/dashboard/biography"
+              >
+                <div>
+                  <h3 className="font-serif text-xl tracking-[-0.035em] text-[#292722]">
+                    Manage Biography
+                  </h3>
+                  <p className="mt-2 max-w-sm text-sm leading-6 text-[#6d685f]">
+                    Edit your public story and manage its photography.
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full border border-[#d5c3ad]/70 bg-[#f6f1e9] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#6b543b] transition group-hover:bg-[#efe5d6]">
+                  Open editor
+                </span>
+              </Link>
+
+              <Link
+                className="group flex min-h-40 items-start justify-between gap-4 rounded-2xl border border-[#e4ded5] bg-[#fbfaf7] p-5 transition hover:border-[#cdb99f] hover:bg-white sm:p-6"
                 href="/dashboard/writings"
               >
                 <div>
@@ -299,6 +333,40 @@ export default async function DashboardPage() {
                   </h3>
                   <p className="mt-2 max-w-sm text-sm leading-6 text-[#6d685f]">
                     Add Reels and publish them to your public highlights.
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full border border-[#d5c3ad]/70 bg-[#f6f1e9] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#6b543b] transition group-hover:bg-[#efe5d6]">
+                  Open editor
+                </span>
+              </Link>
+
+              <Link
+                className="group flex min-h-40 items-start justify-between gap-4 rounded-2xl border border-[#e4ded5] bg-[#fbfaf7] p-5 transition hover:border-[#cdb99f] hover:bg-white sm:p-6"
+                href="/dashboard/quotes"
+              >
+                <div>
+                  <h3 className="font-serif text-xl tracking-[-0.035em] text-[#292722]">
+                    Manage Quotes
+                  </h3>
+                  <p className="mt-2 max-w-sm text-sm leading-6 text-[#6d685f]">
+                    Add and remove philosophical quotes on your public Quotes page.
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full border border-[#d5c3ad]/70 bg-[#f6f1e9] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#6b543b] transition group-hover:bg-[#efe5d6]">
+                  Open editor
+                </span>
+              </Link>
+
+              <Link
+                className="group flex min-h-40 items-start justify-between gap-4 rounded-2xl border border-[#e4ded5] bg-[#fbfaf7] p-5 transition hover:border-[#cdb99f] hover:bg-white sm:p-6"
+                href="/dashboard/timeline"
+              >
+                <div>
+                  <h3 className="font-serif text-xl tracking-[-0.035em] text-[#292722]">
+                    Manage Timeline
+                  </h3>
+                  <p className="mt-2 max-w-sm text-sm leading-6 text-[#6d685f]">
+                    Add, order, and remove milestones on your public About page.
                   </p>
                 </div>
                 <span className="shrink-0 rounded-full border border-[#d5c3ad]/70 bg-[#f6f1e9] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#6b543b] transition group-hover:bg-[#efe5d6]">
